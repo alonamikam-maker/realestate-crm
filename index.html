@@ -2228,12 +2228,19 @@ function openSellerModal(id){
   const s=id?state.sellers[id]:null;
   document.getElementById('seller-modal-title').textContent=id?'Edit Seller':'Add Seller';
   document.getElementById('seller-modal').dataset.editId=id||'';
-  ['name','phone','email','address','area'].forEach(f=>{
-    const el=document.getElementById('sl-'+f);if(el)el.value=s?.[f]||'';
-  });
-  ['beds','baths','sqft','asking','arv-flip','reno-flip','arv-brrr','reno-brrr'].forEach(f=>{
-    const el=document.getElementById('sl-'+f);if(el)el.value=s?.[f]||'';
-  });
+  document.getElementById('sl-name').value=s?.name||'';
+  document.getElementById('sl-phone').value=s?.phone||'';
+  document.getElementById('sl-email').value=s?.email||'';
+  document.getElementById('sl-address').value=s?.address||'';
+  document.getElementById('sl-area').value=s?.area||'';
+  document.getElementById('sl-beds').value=s?.beds||'';
+  document.getElementById('sl-baths').value=s?.baths||'';
+  document.getElementById('sl-sqft').value=s?.sqft||'';
+  document.getElementById('sl-asking').value=s?.asking||'';
+  document.getElementById('sl-arv-flip').value=s?.arvFlip||'';
+  document.getElementById('sl-reno-flip').value=s?.renoFlip||'';
+  document.getElementById('sl-arv-brrr').value=s?.arvBrrr||'';
+  document.getElementById('sl-reno-brrr').value=s?.renoBrrr||'';
   const stEl=document.getElementById('sl-status');if(stEl)stEl.value=s?.pipelineStatus||'new';
   const owEl=document.getElementById('sl-owner');if(owEl)owEl.value=s?.addedBy||'Alon';
   const tyEl=document.getElementById('sl-type');if(tyEl)tyEl.value=s?.propType||'SFR';
@@ -2320,6 +2327,72 @@ function clearSellerReminderPopover(sellerId){
   saveSellerReminder(sellerId);
 }
 
+function sendSellerSMS(sellerId,text,btnEl,onDone){
+  if(!currentUser.name){showToast('⚠ Please select a user first');return;}
+  const seller=state.sellers[sellerId];
+  if(!seller||!seller.phone){showToast('⚠ This seller has no phone number');return;}
+  if(!text||!text.trim()){showToast('⚠ Message cannot be empty');return;}
+  if(btnEl){btnEl.disabled=true;btnEl.style.opacity='0.6';}
+  fetch(SEND_MESSAGE_URL,{
+    method:'POST',
+    headers:{'Content-Type':'application/json'},
+    body:JSON.stringify({to:seller.phone,text:text.trim(),sender:currentUser.name,brokerId:sellerId})
+  })
+  .then(r=>r.json())
+  .then(data=>{
+    if(btnEl){btnEl.disabled=false;btnEl.style.opacity='1';}
+    if(data.success){showToast('✓ Message sent');if(onDone)onDone();}
+    else{showToast('⚠ Failed: '+(data.error||'unknown error'));}
+  })
+  .catch(()=>{if(btnEl){btnEl.disabled=false;btnEl.style.opacity='1';}showToast('⚠ Network error');});
+}
+function toggleSellerMessageBox(sellerId){
+  const el=document.getElementById('seller-msgbox-'+sellerId);
+  if(!el)return;
+  const isOpen=el.style.display==='block';
+  el.style.display=isOpen?'none':'block';
+  if(!isOpen){const ta=document.getElementById('seller-msgbox-text-'+sellerId);if(ta){ta.value='';setTimeout(()=>ta.focus(),50);}}
+}
+function sendSellerMessage(sellerId){
+  const ta=document.getElementById('seller-msgbox-text-'+sellerId);
+  const btn=document.getElementById('seller-msgbox-send-'+sellerId);
+  sendSellerSMS(sellerId,ta?.value||'',btn,()=>{ta.value='';document.getElementById('seller-msgbox-'+sellerId).style.display='none';});
+}
+function toggleSellerTrackDaysPopover(sellerId,btnEl){
+  const popId='seller-track-days-'+sellerId;
+  document.querySelectorAll('[id^="seller-track-days-"]').forEach(p=>{if(p.id!==popId)p.style.display='none';});
+  const pop=document.getElementById(popId);
+  if(!pop)return;
+  const isOpen=pop.style.display==='block';
+  pop.style.display=isOpen?'none':'block';
+  if(!isOpen&&btnEl){const r=btnEl.getBoundingClientRect();pop.style.top=(r.bottom+window.scrollY+4)+'px';pop.style.left=r.left+'px';}
+}
+function pickSellerTrackDays(sellerId,days){
+  db.ref('sellers/'+sellerId).update({trackReplies:true,trackRepliesDays:days,trackRepliesStart:Date.now()}).then(()=>{
+    showToast('Tracking replies for '+sellerId);
+    const pop=document.getElementById('seller-track-days-'+sellerId);
+    if(pop)pop.style.display='none';
+  });
+}
+function toggleSellerTrackReplies(sellerId,on){
+  db.ref('sellers/'+sellerId).update({trackReplies:on||false,trackRepliesDays:null,trackRepliesStart:null}).then(()=>{showToast(on?'Tracking enabled':'Tracking disabled');});
+}
+function addSellerNote(sellerId){
+  const ta=document.getElementById('seller-note-input-'+sellerId);
+  const text=ta?.value?.trim();
+  if(!text)return;
+  const note={text,createdAt:Date.now(),type:'manual',createdBy:currentUser.name||'Manual'};
+  db.ref('sellers/'+sellerId+'/notesList').push(note).then(()=>{ta.value='';showToast('Note saved');});
+}
+function toggleSellerNotes(sellerId){
+  const panel=document.getElementById('seller-notes-panel-'+sellerId);
+  const toggle=document.getElementById('seller-notes-toggle-'+sellerId);
+  if(!panel)return;
+  const isOpen=panel.classList.contains('open');
+  panel.classList.toggle('open',!isOpen);
+  if(toggle)toggle.classList.toggle('open',!isOpen);
+}
+
 function renderSellers(){
   const search=(document.getElementById('seller-search')||{}).value?.toLowerCase()||'';
   const statusFilter=(document.getElementById('seller-status-filter')||{}).value||'';
@@ -2363,6 +2436,8 @@ function renderSellers(){
           </div>
           <div style="display:flex;align-items:center;gap:7px;margin-top:10px;flex-wrap:wrap">
             ${s.phone?`<button onclick="(function(){const num='${(s.phone||'').replace(/\D/g,'')}';const isMobile=/iPhone|iPad|iPod|Android/i.test(navigator.userAgent);if(isMobile){window.location.href='openphone://dial?number='+num+'&action=call';}else{window.location.href='tel:'+num;}})();event.stopPropagation()" style="display:inline-flex;align-items:center;gap:4px;font-size:11px;font-weight:500;color:var(--green-d);background:var(--green-l);border:1px solid rgba(29,158,117,0.25);border-radius:6px;padding:3px 9px;cursor:pointer;font-family:inherit"><i class="ti ti-phone-outgoing" style="font-size:12px"></i>Call</button>`:''}
+            ${s.phone?`<button onclick="event.stopPropagation();toggleSellerMessageBox('${s.id}')" style="display:inline-flex;align-items:center;gap:4px;font-size:11px;font-weight:500;color:#185FA5;background:#E6F1FB;border:1px solid rgba(24,95,165,0.25);border-radius:6px;padding:3px 9px;cursor:pointer;font-family:inherit"><i class="ti ti-message" style="font-size:12px"></i>Message</button>`:''}
+            ${s.phone?(s.trackReplies?`<button onclick="event.stopPropagation();toggleSellerTrackReplies('${s.id}',false)" style="display:inline-flex;align-items:center;gap:4px;font-size:11px;font-weight:500;color:#185FA5;background:#E6F1FB;border:1px solid rgba(24,95,165,0.25);border-radius:6px;padding:3px 9px;cursor:pointer;font-family:inherit"><i class="ti ti-bell-check" style="font-size:12px"></i>Tracking · ${(s.trackRepliesDays||7)+'d'}</button>`:`<div style="display:inline-block;position:relative"><button onclick="event.stopPropagation();toggleSellerTrackDaysPopover('${s.id}',this)" style="display:inline-flex;align-items:center;gap:4px;font-size:11px;font-weight:500;color:var(--text2);background:var(--surface2);border:1px solid var(--border2);border-radius:6px;padding:3px 9px;cursor:pointer;font-family:inherit"><i class="ti ti-bell-plus" style="font-size:12px"></i>Track replies</button><div class="reminder-popover" id="seller-track-days-${s.id}" style="display:none;width:180px;padding:12px"><div style="font-size:12px;font-weight:600;color:var(--text1);margin-bottom:10px">Remind me after</div><div style="display:flex;gap:6px;flex-wrap:wrap">${[1,3,5,7].map(d=>`<button onclick="event.stopPropagation();pickSellerTrackDays('${s.id}',${d})" style="flex:1;min-width:36px;padding:6px 0;font-size:12px;font-weight:600;border-radius:6px;border:1px solid var(--border2);background:var(--surface);cursor:pointer;color:var(--text1)">${d}d</button>`).join('')}</div></div></div>`):''}
             ${s.email?`<a href="mailto:${s.email}" style="display:inline-flex;align-items:center;gap:4px;font-size:11px;font-weight:500;color:#1E40AF;background:#EFF6FF;border:1px solid rgba(37,99,235,0.2);border-radius:6px;padding:3px 9px;text-decoration:none"><i class="ti ti-mail" style="font-size:12px"></i>Email</a>`:''}
             <div class="seller-bell-wrap">
               <button class="btn btn-ghost btn-sm" id="seller-bell-btn-${s.id}" onclick="event.stopPropagation();toggleSellerReminderPopover('${s.id}')" title="Set reminder" style="padding:3px 8px;${s.reminder?'color:var(--green-d);border-color:var(--green-m);background:var(--green-l)':''}"><i class="ti ti-bell${s.reminder?'-ringing':''}" style="font-size:13px"></i>${s.reminder?` ${fmtDate(s.reminder)}`:''}</button>
@@ -2379,6 +2454,13 @@ function renderSellers(){
               </div>
             </div>
           </div>
+          ${s.phone?`<div id="seller-msgbox-${s.id}" style="display:none;margin-top:8px;padding:10px;background:var(--surface2);border-radius:var(--r);border:1px solid var(--border)">
+            <textarea id="seller-msgbox-text-${s.id}" placeholder="Type a message..." style="width:100%;min-height:60px;margin-bottom:8px;font-size:13px"></textarea>
+            <div style="display:flex;gap:8px;justify-content:flex-end">
+              <button class="btn btn-ghost btn-sm" onclick="toggleSellerMessageBox('${s.id}')">Cancel</button>
+              <button class="btn btn-primary btn-sm" id="seller-msgbox-send-${s.id}" onclick="sendSellerMessage('${s.id}')"><i class="ti ti-send"></i>Send</button>
+            </div>
+          </div>`:''}
         </div>
         <div class="days-pipeline" style="border-color:${daysBorderColor};color:${daysPipelineColor}">
           <div style="font-size:22px;font-weight:600;line-height:1;color:${daysPipelineColor}">${daysPipeline}</div>
@@ -2407,6 +2489,27 @@ function renderSellers(){
           ${maoBrrr?`<div class="seller-mao seller-mao-purple"><div class="seller-mao-lbl" style="color:#4C1D95">MAO BRRR</div><div class="seller-mao-val" style="color:#4C1D95">${fmtMoney(maoBrrr)}</div></div>`:''}
         </div>`:''}
       </div>`:''}
+      <button class="notes-toggle" id="seller-notes-toggle-${s.id}" onclick="toggleSellerNotes('${s.id}')">
+        <span style="display:flex;align-items:center;gap:7px"><i class="ti ti-notes" style="font-size:15px"></i>Notes (${Object.keys(s.notesList||{}).length})</span>
+        <i class="ti ti-chevron-down chevron"></i>
+      </button>
+      <div class="notes-panel" id="seller-notes-panel-${s.id}">
+        <div class="notes-list">
+          ${Object.entries(s.notesList||{}).sort((a,b)=>b[1].createdAt-a[1].createdAt).map(([nid,n])=>`
+            <div style="padding:10px 0;border-bottom:0.5px solid var(--border)">
+              <div style="font-size:11px;color:var(--text3);margin-bottom:4px;display:flex;align-items:center;gap:6px">
+                <i class="ti ti-user" style="font-size:11px"></i>${n.createdBy||'Manual'} · ${fmtDateTime(n.createdAt)}
+              </div>
+              <div style="font-size:13px;color:var(--text1);line-height:1.5">${(n.text||'').replace(/\n/g,'<br>')}</div>
+            </div>`).join('')}
+        </div>
+        <div style="padding:12px 20px;border-top:0.5px solid var(--border)">
+          <textarea id="seller-note-input-${s.id}" placeholder="Add a note..." style="width:100%;min-height:64px;margin-bottom:8px;font-size:13px"></textarea>
+          <div style="display:flex;justify-content:flex-end">
+            <button class="btn btn-primary btn-sm" onclick="addSellerNote('${s.id}')"><i class="ti ti-plus"></i>Add note</button>
+          </div>
+        </div>
+      </div>
       <div style="display:flex;justify-content:flex-end;gap:8px;padding:8px 16px 12px">
         <button class="btn btn-ghost btn-sm" onclick="openSellerModal('${s.id}')"><i class="ti ti-edit"></i>Edit</button>
         <button class="btn btn-del btn-sm" onclick="deleteSeller('${s.id}')"><i class="ti ti-trash"></i></button>
