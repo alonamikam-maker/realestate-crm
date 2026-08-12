@@ -616,8 +616,8 @@ select{width:auto;cursor:pointer;}
         <div class="form-g"><label class="form-lbl">Reno Flip ($)</label><input type="number" id="sl-reno-flip" placeholder="38000" /></div>
       </div>
       <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
-        <div class="form-g"><label class="form-lbl">ARV WLS ($)</label><input type="number" id="sl-arv-wls" placeholder="105000" /></div>
-        <div class="form-g"><label class="form-lbl">Reno WLS ($)</label><input type="number" id="sl-reno-wls" placeholder="35000" /></div>
+        <div class="form-g"><label class="form-lbl">Wholesale profit ($)</label><input type="number" id="sl-wls-profit" placeholder="10000" /></div>
+        <div class="form-g" style="display:flex;align-items:flex-end;padding-bottom:2px"><span style="font-size:12px;color:var(--text2)">MAO WLS = MAO Flip − Wholesale profit</span></div>
       </div>
       <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
         <div class="form-g"><label class="form-lbl">ARV BRRR ($)</label><input type="number" id="sl-arv-brrr" placeholder="95000" /></div>
@@ -2243,8 +2243,7 @@ function openSellerModal(id){
   document.getElementById('sl-asking').value=s?.asking||'';
   document.getElementById('sl-arv-flip').value=s?.arvFlip||'';
   document.getElementById('sl-reno-flip').value=s?.renoFlip||'';
-  document.getElementById('sl-arv-wls').value=s?.arvWls||'';
-  document.getElementById('sl-reno-wls').value=s?.renoWls||'';
+  document.getElementById('sl-wls-profit').value=s?.wlsProfit||'';
   document.getElementById('sl-arv-brrr').value=s?.arvBrrr||'';
   document.getElementById('sl-reno-brrr').value=s?.renoBrrr||'';
   const stEl=document.getElementById('sl-status');if(stEl)stEl.value=s?.pipelineStatus||'new';
@@ -2270,8 +2269,7 @@ function saveSeller(){
     asking:Number(document.getElementById('sl-asking').value)||0,
     arvFlip:Number(document.getElementById('sl-arv-flip').value)||0,
     renoFlip:Number(document.getElementById('sl-reno-flip').value)||0,
-    arvWls:Number(document.getElementById('sl-arv-wls').value)||0,
-    renoWls:Number(document.getElementById('sl-reno-wls').value)||0,
+    wlsProfit:Number(document.getElementById('sl-wls-profit').value)||0,
     arvBrrr:Number(document.getElementById('sl-arv-brrr').value)||0,
     renoBrrr:Number(document.getElementById('sl-reno-brrr').value)||0,
     pipelineStatus:document.getElementById('sl-status').value||'new',
@@ -2435,8 +2433,8 @@ function renderSellers(){
     const reminderStatus=s.reminder?pReminderStatus(s):null;
     const hasOverdue=reminderStatus==='overdue';
     const maoFlip=s.arvFlip&&s.renoFlip?Math.round(s.arvFlip*0.7-s.renoFlip):0;
-    const maoWls=s.arvWls&&s.renoWls?Math.round(s.arvWls*0.65-s.renoWls):0;
-    const maoBrrr=s.arvBrrr&&s.renoBrrr?Math.round(s.arvBrrr*0.75-s.renoBrrr):0;
+    const maoWls=maoFlip&&s.wlsProfit?Math.round(maoFlip-s.wlsProfit):0;
+    const maoBrrr=s.arvBrrr&&s.renoBrrr?Math.round(s.arvBrrr*0.62-s.renoBrrr):0;
     return`<div class="card" id="seller-card-${s.id}">
       <div class="card-top">
         <div class="av" style="background:#FEF9C3;color:#713F12;border-color:rgba(202,138,4,0.2)">${initials(s.name)}</div>
@@ -2496,12 +2494,11 @@ function renderSellers(){
           ${s.baths?`<span style="font-size:12px;color:var(--text2)">${s.baths} ba</span>`:''}
           ${s.sqft?`<span style="font-size:12px;color:var(--text2)">${s.sqft.toLocaleString()} sqft</span>`:''}
         </div>`:''}
-        ${s.asking||s.arvFlip||s.renoFlip||s.arvWls||s.renoWls||s.arvBrrr||s.renoBrrr?`<div style="display:flex;gap:20px;flex-wrap:wrap;margin-bottom:10px;font-size:12px">
+        ${s.asking||s.arvFlip||s.renoFlip||s.wlsProfit||s.arvBrrr||s.renoBrrr?`<div style="display:flex;gap:20px;flex-wrap:wrap;margin-bottom:10px;font-size:12px">
           ${s.asking?`<div><div style="font-size:10px;font-weight:600;color:var(--text3);letter-spacing:.04em">ASKING</div><div style="font-weight:600">${fmtMoney(s.asking)}</div></div>`:''}
           ${s.arvFlip?`<div><div style="font-size:10px;font-weight:600;color:var(--text3);letter-spacing:.04em">ARV FLIP</div><div style="font-weight:600;color:#16A34A">${fmtMoney(s.arvFlip)}</div></div>`:''}
           ${s.renoFlip?`<div><div style="font-size:10px;font-weight:600;color:var(--text3);letter-spacing:.04em">RENO FLIP</div><div style="font-weight:600;color:#D97706">${fmtMoney(s.renoFlip)}</div></div>`:''}
-          ${s.arvWls?`<div><div style="font-size:10px;font-weight:600;color:var(--text3);letter-spacing:.04em">ARV WLS</div><div style="font-weight:600;color:#16A34A">${fmtMoney(s.arvWls)}</div></div>`:''}
-          ${s.renoWls?`<div><div style="font-size:10px;font-weight:600;color:var(--text3);letter-spacing:.04em">RENO WLS</div><div style="font-weight:600;color:#D97706">${fmtMoney(s.renoWls)}</div></div>`:''}
+          ${s.wlsProfit?`<div><div style="font-size:10px;font-weight:600;color:var(--text3);letter-spacing:.04em">WLS PROFIT</div><div style="font-weight:600;color:#185FA5">${fmtMoney(s.wlsProfit)}</div></div>`:''}
           ${s.arvBrrr?`<div><div style="font-size:10px;font-weight:600;color:var(--text3);letter-spacing:.04em">ARV BRRR</div><div style="font-weight:600;color:#16A34A">${fmtMoney(s.arvBrrr)}</div></div>`:''}
           ${s.renoBrrr?`<div><div style="font-size:10px;font-weight:600;color:var(--text3);letter-spacing:.04em">RENO BRRR</div><div style="font-weight:600;color:#D97706">${fmtMoney(s.renoBrrr)}</div></div>`:''}
         </div>`:''}
