@@ -167,6 +167,21 @@ select{width:auto;cursor:pointer;}
 .prop-highlight{animation:highlightProp 30s ease forwards !important;}
 #toast{display:none;position:fixed;bottom:28px;left:50%;transform:translateX(-50%);background:var(--text1);color:#fff;border-radius:10px;padding:10px 22px;font-size:13px;z-index:300;white-space:nowrap;box-shadow:var(--shadow-md);}
 .tab-content{display:none;}.tab-content.active{display:block;}
+.seller-status-pill{display:inline-flex;align-items:center;gap:5px;padding:3px 10px;border-radius:100px;font-size:11px;font-weight:500;border:1px solid transparent;cursor:pointer;font-family:inherit;appearance:none;-webkit-appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M0 0l5 6 5-6z' fill='%236B7280'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 8px center;padding-right:22px;}
+.sps-new{background:#ECFDF5;color:#065F46;border-color:#A7F3D0;}
+.sps-no-reply{background:#FFFBEB;color:#92400E;border-color:#FDE68A;}
+.sps-replied{background:#ECFDF5;color:#065F46;border-color:#A7F3D0;}
+.sps-followup{background:#EFF6FF;color:#1E40AF;border-color:#BFDBFE;}
+.sps-negotiating{background:#F5F3FF;color:#4C1D95;border-color:#DDD6FE;}
+.sps-contract-sent{background:#EFF6FF;color:#1E40AF;border-color:#BFDBFE;}
+.sps-contract-signed{background:#F5F3FF;color:#4C1D95;border-color:#DDD6FE;}
+.sps-dead{background:#FEF2F2;color:#991B1B;border-color:#FECACA;}
+.seller-mao{border-radius:8px;padding:8px 12px;flex:1;}
+.seller-mao-green{background:#ECFDF5;}.seller-mao-blue{background:#EFF6FF;}.seller-mao-purple{background:#F5F3FF;}
+.seller-mao-lbl{font-size:10px;font-weight:600;letter-spacing:.04em;}
+.seller-mao-val{font-size:14px;font-weight:600;margin-top:2px;}
+.days-pipeline{border-radius:8px;border:1.5px solid #D97706;color:#92400E;text-align:center;padding:6px 10px;min-width:64px;flex-shrink:0;}
+.seller-bell-wrap{position:relative;display:inline-block;}
 
 /* User selector modal */
 .user-modal{position:fixed;inset:0;background:rgba(17,24,39,0.6);z-index:200;display:flex;align-items:center;justify-content:center;}
@@ -423,6 +438,9 @@ select{width:auto;cursor:pointer;}
   <button class="mobile-nav-item" id="mnav-calendar" onclick="switchTab('calendar')">
     <i class="ti ti-calendar"></i>Calendar
   </button>
+  <button class="mobile-nav-item" id="mnav-sellers" onclick="switchTab('sellers')">
+    <i class="ti ti-home-dollar"></i>Sellers
+  </button>
 </nav>
 <header class="topbar">
   <div class="topbar-brand">
@@ -444,7 +462,7 @@ select{width:auto;cursor:pointer;}
       <button class="tab-btn" onclick="switchTab('properties')" id="nav-properties"><i class="ti ti-building-estate"></i>Properties</button>
       <button class="tab-btn" onclick="switchTab('reminders')" id="nav-reminders"><i class="ti ti-bell"></i>Reminders<span id="reminder-badge" class="tab-badge" style="display:none">0</span></button>
       <button class="tab-btn" onclick="switchTab('calculator')" id="nav-calculator"><i class="ti ti-calculator"></i>Calculator</button>
-      
+      <button class="tab-btn" onclick="switchTab('sellers')" id="nav-sellers"><i class="ti ti-home-dollar"></i>Sellers</button>
     </nav>
   </div>
 </header>
@@ -535,6 +553,95 @@ select{width:auto;cursor:pointer;}
   <div class="page">
     <div class="page-hd"><div><div class="page-title">Reminders</div><div class="page-sub">Scheduled follow-up calls</div></div></div>
     <div id="reminders-list"></div>
+  </div>
+</div>
+
+<!-- Sellers Tab -->
+<div class="tab-content" id="tab-sellers">
+  <div class="page">
+    <div class="page-hd">
+      <div><div class="page-title">Off-Market Sellers</div><div class="page-sub">Direct seller leads pipeline</div></div>
+      <button class="btn btn-primary" onclick="openSellerModal()"><i class="ti ti-plus"></i>Add Seller</button>
+    </div>
+    <div class="filter-bar">
+      <div class="search-box"><i class="ti ti-search"></i><input type="text" id="seller-search" placeholder="Search by name or address..." oninput="renderSellers()" /></div>
+      <select id="seller-status-filter" onchange="renderSellers()">
+        <option value="">All statuses</option>
+        <option value="new">New lead</option>
+        <option value="no-reply">Tracking - no reply</option>
+        <option value="replied">Tracking - replied</option>
+        <option value="followup">Follow-up scheduled</option>
+        <option value="negotiating">Negotiating</option>
+        <option value="contract-sent">Contract sent</option>
+        <option value="contract-signed">Contract signed</option>
+        <option value="dead">Dead lead</option>
+      </select>
+      <select id="seller-owner-filter" onchange="renderSellers()">
+        <option value="">All owners</option>
+        <option value="Alon">Alon</option>
+        <option value="Niv">Niv</option>
+      </select>
+    </div>
+    <div id="sellers-list"></div>
+  </div>
+</div>
+
+<!-- Seller Add/Edit Modal -->
+<div id="seller-modal" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.45);z-index:400;overflow-y:auto;padding:24px 16px">
+  <div style="background:var(--surface);border-radius:var(--r-lg);max-width:560px;margin:0 auto;padding:28px;box-shadow:var(--shadow-md)">
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:20px">
+      <h2 style="font-size:16px;font-weight:600" id="seller-modal-title">Add Seller</h2>
+      <button onclick="closeSellerModal()" style="background:none;border:none;cursor:pointer;font-size:20px;color:var(--text3)"><i class="ti ti-x"></i></button>
+    </div>
+    <div style="display:grid;gap:14px">
+      <div class="form-g"><label class="form-lbl">Name <span style="color:#EF4444">*</span></label><input type="text" id="sl-name" placeholder="First Last" /></div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+        <div class="form-g"><label class="form-lbl">Phone</label><input type="text" id="sl-phone" placeholder="(216) 555-0100" /></div>
+        <div class="form-g"><label class="form-lbl">Email</label><input type="text" id="sl-email" placeholder="owner@email.com" /></div>
+      </div>
+      <div class="form-g"><label class="form-lbl">Property address</label><input type="text" id="sl-address" placeholder="14607 Tokay Ave, Maple Heights OH 44137" /></div>
+      <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px">
+        <div class="form-g"><label class="form-lbl">Type</label>
+          <select id="sl-type"><option value="SFR">SFR</option><option value="MFR">MFR</option><option value="commercial">Commercial</option><option value="land">Land</option></select>
+        </div>
+        <div class="form-g"><label class="form-lbl">Beds</label><input type="number" id="sl-beds" placeholder="3" /></div>
+        <div class="form-g"><label class="form-lbl">Baths</label><input type="number" id="sl-baths" placeholder="1" /></div>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+        <div class="form-g"><label class="form-lbl">Sqft</label><input type="number" id="sl-sqft" placeholder="1100" /></div>
+        <div class="form-g"><label class="form-lbl">Asking price ($)</label><input type="number" id="sl-asking" placeholder="65000" /></div>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+        <div class="form-g"><label class="form-lbl">ARV Flip ($)</label><input type="number" id="sl-arv-flip" placeholder="110000" /></div>
+        <div class="form-g"><label class="form-lbl">Reno Flip ($)</label><input type="number" id="sl-reno-flip" placeholder="38000" /></div>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+        <div class="form-g"><label class="form-lbl">ARV BRRR ($)</label><input type="number" id="sl-arv-brrr" placeholder="95000" /></div>
+        <div class="form-g"><label class="form-lbl">Reno BRRR ($)</label><input type="number" id="sl-reno-brrr" placeholder="28000" /></div>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+        <div class="form-g"><label class="form-lbl">Status</label>
+          <select id="sl-status">
+            <option value="new">New lead</option>
+            <option value="no-reply">Tracking - no reply</option>
+            <option value="replied">Tracking - replied</option>
+            <option value="followup">Follow-up scheduled</option>
+            <option value="negotiating">Negotiating</option>
+            <option value="contract-sent">Contract sent</option>
+            <option value="contract-signed">Contract signed</option>
+            <option value="dead">Dead lead</option>
+          </select>
+        </div>
+        <div class="form-g"><label class="form-lbl">Owner</label>
+          <select id="sl-owner"><option value="Alon">Alon</option><option value="Niv">Niv</option></select>
+        </div>
+      </div>
+      <div class="form-g"><label class="form-lbl">Area / City</label><input type="text" id="sl-area" placeholder="Maple Heights" /></div>
+    </div>
+    <div style="display:flex;gap:10px;margin-top:20px;justify-content:flex-end">
+      <button class="btn btn-ghost" onclick="closeSellerModal()">Cancel</button>
+      <button class="btn btn-primary" onclick="saveSeller()"><i class="ti ti-check"></i>Save</button>
+    </div>
   </div>
 </div>
 
@@ -929,7 +1036,7 @@ function requestDelete(key, btnEl, label){
 }
 
 // ── State
-let state={brokers:{},properties:{},notes:{},tasks:{}};
+let state={brokers:{},properties:{},notes:{},tasks:{},sellers:{}};
 let editingBrokerId=null,editingPropertyId=null,openNotesPanels=new Set();
 
 function showToast(m,d=2500){const t=document.getElementById('toast');t.textContent=m;t.style.display='block';setTimeout(()=>t.style.display='none',d);}
@@ -940,13 +1047,14 @@ function setSyncStatus(s){const dot=document.getElementById('sync-dot'),lbl=docu
 // asynchronously, so on a fresh page load one dataset (e.g. notes) may still be empty while another
 // (e.g. brokers) has already arrived. Rendering before all three have loaded at least once can cause
 // data-dependent panels (like Unanswered Messages) to briefly flash empty/incorrect on refresh.
-let _loadedBrokers=false,_loadedProperties=false,_loadedNotes=false;
+let _loadedBrokers=false,_loadedProperties=false,_loadedNotes=false,_loadedSellers=false;
 function _maybeInitialRenderAll(){
-  if(_loadedBrokers&&_loadedProperties&&_loadedNotes)renderAll();
+  if(_loadedBrokers&&_loadedProperties&&_loadedNotes&&_loadedSellers)renderAll();
 }
 db.ref('brokers').on('value',snap=>{state.brokers=snap.val()||{};setSyncStatus('ok');if(_loadedBrokers)renderAll();else{_loadedBrokers=true;_maybeInitialRenderAll();}},()=>setSyncStatus('err'));
 db.ref('properties').on('value',snap=>{state.properties=snap.val()||{};if(_loadedProperties)renderAll();else{_loadedProperties=true;_maybeInitialRenderAll();}});
 db.ref('notes').on('value',snap=>{state.notes=snap.val()||{};if(_loadedNotes)renderAll();else{_loadedNotes=true;_maybeInitialRenderAll();}});
+db.ref('sellers').on('value',snap=>{state.sellers=snap.val()||{};if(_loadedSellers)renderAll();else{_loadedSellers=true;_maybeInitialRenderAll();}},()=>{_loadedSellers=true;_maybeInitialRenderAll();});
 // Unanswered-message status is time-based, not just data-based - a broker can become "due"
 // purely because time passed, with no new Firebase write to trigger the listeners above.
 // Re-check periodically so the panel updates on its own.
@@ -1617,7 +1725,7 @@ function openUnansweredViewAll(){
 function closeUnansweredViewAll(){document.getElementById('unanswered-viewall-modal').classList.remove('open');}
 
 function renderAll(){
-  const steps=[renderStats,renderDashboard,renderBrokers,renderProperties,renderReminders,updateBadge,renderDashCalendar,renderDashUpcoming,renderTasksPanel,renderUnansweredPanel];
+  const steps=[renderStats,renderDashboard,renderBrokers,renderProperties,renderReminders,updateBadge,renderDashCalendar,renderDashUpcoming,renderTasksPanel,renderUnansweredPanel,renderSellers];
   for(const fn of steps){
     try{fn();}catch(err){console.error('renderAll step failed:',fn.name,err);}
   }
@@ -1645,12 +1753,14 @@ function renderDashboard(){setTimeout(()=>{renderDashCalendar();renderDashUpcomi
   const allRem=[
     ...bArr().filter(b=>b.reminder).map(b=>({...b,_kind:'broker'})),
     ...pArr().filter(p=>p.reminder).map(p=>({...p,_kind:'property'})),
+    ...sArr().filter(s=>s.reminder).map(s=>({...s,_kind:'seller'})),
     ...upcomingMeetings
   ].sort((a,b)=>new Date(a.reminder||a.date)-new Date(b.reminder||b.date)).slice(0,6);
   const dr=document.getElementById('dash-reminders');
   if(!allRem.length){dr.innerHTML='<div class="empty" style="padding:20px"><i class="ti ti-bell-off"></i><p>No upcoming reminders</p></div>';}
   else dr.innerHTML=allRem.map(item=>{
     const isBroker=item._kind==='broker';
+    const isSeller=item._kind==='seller';
     const d=daysUntil(item.reminder);
     const s=isBroker?rStatus(item):pReminderStatus(item);
     const cc=s==='overdue'?'chip-red':s==='today'?'chip-green':'chip-amber';
@@ -1674,6 +1784,14 @@ function renderDashboard(){setTimeout(()=>{renderDashCalendar();renderDashUpcomi
           <div style="display:flex;align-items:center;gap:7px;flex-wrap:wrap"><span style="font-size:13px;font-weight:600">${item.name}</span><span class="chip ${cc}"><i class="ti ti-bell" style="font-size:10px"></i>${cl}</span>${ownerName2?`<span style="font-size:10px;background:${ownerName2==='Alon'?'#E8F8F2':'#EFF6FF'};color:${ownerName2==='Alon'?'#0F6E56':'#1E40AF'};padding:1px 7px;border-radius:100px;font-weight:500;margin-left:auto">${ownerName2}</span>`:''}</div>
           ${item.reminderNote?`<div style="font-size:11px;color:var(--text3);margin-top:2px">${item.reminderNote}</div>`:''}
           ${prop?`<div class="linked"><i class="ti ti-building" style="font-size:11px"></i>${prop.address}</div>`:''}
+        </div></div>`;
+    } else if(isSeller){
+      return`<div class="act-row" style="cursor:pointer" onclick="switchTab('sellers');setTimeout(()=>scrollToSeller('${item.id}'),120)">
+        <div class="av" style="width:32px;height:32px;font-size:11px;background:#FEF9C3;color:#713F12;border-color:rgba(202,138,4,0.2)">${initials(item.name)}</div>
+        <div style="flex:1;min-width:0">
+          <div style="display:flex;align-items:center;gap:7px;flex-wrap:wrap"><span style="font-size:13px;font-weight:600">${item.name}</span><span class="chip ${cc}"><i class="ti ti-bell" style="font-size:10px"></i>${cl}</span><span style="font-size:10px;background:#FEF9C3;color:#713F12;padding:1px 7px;border-radius:100px;font-weight:500">Seller</span>${item.addedBy?`<span style="font-size:10px;background:${item.addedBy==='Alon'?'#E8F8F2':'#EFF6FF'};color:${item.addedBy==='Alon'?'#0F6E56':'#1E40AF'};padding:1px 7px;border-radius:100px;font-weight:500;margin-left:auto">${item.addedBy}</span>`:''}</div>
+          ${item.reminderNote?`<div style="font-size:11px;color:var(--text3);margin-top:2px">${item.reminderNote}</div>`:''}
+          ${item.address?`<div class="linked"><i class="ti ti-building" style="font-size:11px"></i>${item.address}</div>`:''}
         </div></div>`;
     } else {
       const broker=item.brokerId?state.brokers[item.brokerId]:null;
@@ -2092,10 +2210,215 @@ function saveRCardEdit(brokerId){
 
 function updateBadge(){const nb=bArr().filter(b=>rStatus(b)==='overdue'||rStatus(b)==='today').length;const np=pArr().filter(p=>pReminderStatus(p)==='overdue'||pReminderStatus(p)==='today').length;const n=nb+np;const el=document.getElementById('reminder-badge');el.textContent=n;el.style.display=n>0?'inline':'none';const mel=document.getElementById('mobile-reminder-badge');if(mel){mel.textContent=n;mel.style.display=n>0?'inline':'none';}}
 
+// ── SELLERS ──────────────────────────────────────────────
+function sArr(){return Object.entries(state.sellers||{}).map(([id,s])=>({id,...s}));}
+
+const sellerStatusLabel={
+  'new':'New lead','no-reply':'Tracking - no reply','replied':'Tracking - replied',
+  'followup':'Follow-up scheduled','negotiating':'Negotiating',
+  'contract-sent':'Contract sent','contract-signed':'Contract signed','dead':'Dead lead'
+};
+const sellerStatusClass={
+  'new':'sps-new','no-reply':'sps-no-reply','replied':'sps-replied',
+  'followup':'sps-followup','negotiating':'sps-negotiating',
+  'contract-sent':'sps-contract-sent','contract-signed':'sps-contract-signed','dead':'sps-dead'
+};
+
+function openSellerModal(id){
+  const s=id?state.sellers[id]:null;
+  document.getElementById('seller-modal-title').textContent=id?'Edit Seller':'Add Seller';
+  document.getElementById('seller-modal').dataset.editId=id||'';
+  ['name','phone','email','address','area'].forEach(f=>{
+    const el=document.getElementById('sl-'+f);if(el)el.value=s?.[f]||'';
+  });
+  ['beds','baths','sqft','asking','arv-flip','reno-flip','arv-brrr','reno-brrr'].forEach(f=>{
+    const el=document.getElementById('sl-'+f);if(el)el.value=s?.[f]||'';
+  });
+  const stEl=document.getElementById('sl-status');if(stEl)stEl.value=s?.pipelineStatus||'new';
+  const owEl=document.getElementById('sl-owner');if(owEl)owEl.value=s?.addedBy||'Alon';
+  const tyEl=document.getElementById('sl-type');if(tyEl)tyEl.value=s?.propType||'SFR';
+  document.getElementById('seller-modal').style.display='block';
+}
+function closeSellerModal(){document.getElementById('seller-modal').style.display='none';}
+function saveSeller(){
+  const name=(document.getElementById('sl-name')||{}).value?.trim();
+  if(!name){showToast('Name is required');return;}
+  const editId=document.getElementById('seller-modal').dataset.editId;
+  const data={
+    name,
+    phone:document.getElementById('sl-phone').value.trim()||'',
+    email:document.getElementById('sl-email').value.trim()||'',
+    address:document.getElementById('sl-address').value.trim()||'',
+    area:document.getElementById('sl-area').value.trim()||'',
+    propType:document.getElementById('sl-type').value||'SFR',
+    beds:Number(document.getElementById('sl-beds').value)||0,
+    baths:Number(document.getElementById('sl-baths').value)||0,
+    sqft:Number(document.getElementById('sl-sqft').value)||0,
+    asking:Number(document.getElementById('sl-asking').value)||0,
+    arvFlip:Number(document.getElementById('sl-arv-flip').value)||0,
+    renoFlip:Number(document.getElementById('sl-reno-flip').value)||0,
+    arvBrrr:Number(document.getElementById('sl-arv-brrr').value)||0,
+    renoBrrr:Number(document.getElementById('sl-reno-brrr').value)||0,
+    pipelineStatus:document.getElementById('sl-status').value||'new',
+    addedBy:document.getElementById('sl-owner').value||'Alon',
+  };
+  if(!editId)data.createdAt=Date.now();
+  const ref=editId?db.ref('sellers/'+editId):db.ref('sellers').push();
+  ref.update(data).then(()=>{showToast(editId?'Seller updated':'Seller added');closeSellerModal();}).catch(()=>showToast('Error saving'));
+}
+function deleteSeller(id){
+  if(!confirm('Delete this seller?'))return;
+  db.ref('sellers/'+id).remove().then(()=>showToast('Seller deleted'));
+}
+function updateSellerStatus(id,val){
+  db.ref('sellers/'+id).update({pipelineStatus:val}).catch(()=>showToast('Error saving status'));
+}
+function scrollToSeller(id){
+  switchTab('sellers');
+  setTimeout(()=>{
+    const el=document.getElementById('seller-card-'+id);
+    if(el){el.scrollIntoView({behavior:'smooth',block:'center'});el.classList.add('prop-highlight');}
+  },150);
+}
+
+let openSellerReminderPopover=null;
+function toggleSellerReminderPopover(sellerId){
+  if(openSellerReminderPopover&&openSellerReminderPopover!==sellerId){
+    const prev=document.getElementById('srp-'+openSellerReminderPopover);
+    if(prev)prev.style.display='none';
+  }
+  const pop=document.getElementById('srp-'+sellerId);
+  if(!pop)return;
+  const isOpen=pop.style.display==='block';
+  pop.style.display=isOpen?'none':'block';
+  openSellerReminderPopover=isOpen?null:sellerId;
+  if(!isOpen){
+    const s=state.sellers[sellerId]||{};
+    const dateEl=document.getElementById('srp-date-'+sellerId);
+    const noteEl=document.getElementById('srp-note-'+sellerId);
+    if(dateEl)dateEl.value=s.reminder||'';
+    if(noteEl)noteEl.value=s.reminderNote||'';
+  }
+}
+function saveSellerReminder(sellerId){
+  const dateEl=document.getElementById('srp-date-'+sellerId);
+  const noteEl=document.getElementById('srp-note-'+sellerId);
+  const date=dateEl?.value||'';
+  const note=noteEl?.value||'';
+  db.ref('sellers/'+sellerId).update({reminder:date||null,reminderNote:note}).then(()=>{
+    showToast(date?'Reminder set':'Reminder cleared');
+    const pop=document.getElementById('srp-'+sellerId);
+    if(pop)pop.style.display='none';
+    openSellerReminderPopover=null;
+  }).catch(()=>showToast('Error saving reminder'));
+}
+function clearSellerReminderPopover(sellerId){
+  const dateEl=document.getElementById('srp-date-'+sellerId);
+  const noteEl=document.getElementById('srp-note-'+sellerId);
+  if(dateEl)dateEl.value='';
+  if(noteEl)noteEl.value='';
+  saveSellerReminder(sellerId);
+}
+
+function renderSellers(){
+  const search=(document.getElementById('seller-search')||{}).value?.toLowerCase()||'';
+  const statusFilter=(document.getElementById('seller-status-filter')||{}).value||'';
+  const ownerFilter=(document.getElementById('seller-owner-filter')||{}).value||'';
+  const list=sArr().filter(s=>{
+    const matchSearch=!search||(s.name||'').toLowerCase().includes(search)||(s.address||'').toLowerCase().includes(search)||(s.area||'').toLowerCase().includes(search);
+    const matchStatus=!statusFilter||(s.pipelineStatus||'new')===statusFilter;
+    const matchOwner=!ownerFilter||s.addedBy===ownerFilter;
+    return matchSearch&&matchStatus&&matchOwner;
+  }).sort((a,b)=>b.createdAt-a.createdAt);
+  const el=document.getElementById('sellers-list');
+  if(!el)return;
+  if(!list.length){el.innerHTML='<div class="empty"><i class="ti ti-home-off"></i><p>No sellers yet. Add your first off-market lead.</p></div>';return;}
+  el.innerHTML=list.map(s=>{
+    const statusCls=sellerStatusClass[s.pipelineStatus||'new']||'sps-new';
+    const statusLbl=sellerStatusLabel[s.pipelineStatus||'new']||'New lead';
+    const daysPipeline=s.createdAt?Math.floor((Date.now()-s.createdAt)/86400000):0;
+    const daysPipelineColor=daysPipeline>30?'#DC2626':daysPipeline>14?'#D97706':'#6B7280';
+    const daysBorderColor=daysPipeline>30?'#FECACA':daysPipeline>14?'#FDE68A':'#E5E7EB';
+    const reminderStatus=s.reminder?pReminderStatus(s):null;
+    const hasOverdue=reminderStatus==='overdue';
+    const maoFlip=s.arvFlip&&s.renoFlip?Math.round(s.arvFlip*0.7-s.renoFlip):0;
+    const maoWls=s.arvFlip&&s.renoFlip?Math.round(s.arvFlip*0.65-s.renoFlip):0;
+    const maoBrrr=s.arvBrrr&&s.renoBrrr?Math.round(s.arvBrrr*0.75-s.renoBrrr):0;
+    return`<div class="card" id="seller-card-${s.id}">
+      <div class="card-top">
+        <div class="av" style="background:#FEF9C3;color:#713F12;border-color:rgba(202,138,4,0.2)">${initials(s.name)}</div>
+        <div style="min-width:0">
+          <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+            <span style="font-weight:600;font-size:14px">${s.name}</span>
+            <select class="seller-status-pill ${statusCls}" onchange="updateSellerStatus('${s.id}',this.value);this.className='seller-status-pill '+(${JSON.stringify(sellerStatusClass)}[this.value]||'sps-new')">
+              ${Object.entries(sellerStatusLabel).map(([v,l])=>`<option value="${v}"${(s.pipelineStatus||'new')===v?' selected':''}>${l}</option>`).join('')}
+            </select>
+            ${s.addedBy?`<span style="font-size:11px;background:${s.addedBy==='Alon'?'#E8F8F2':'#EFF6FF'};color:${s.addedBy==='Alon'?'#0F6E56':'#1E40AF'};padding:2px 8px;border-radius:100px;font-weight:500;display:inline-flex;align-items:center;gap:3px"><i class="ti ti-user" style="font-size:11px"></i>${s.addedBy}</span>`:''}
+            ${hasOverdue?`<span class="chip chip-red"><i class="ti ti-bell" style="font-size:10px"></i>${Math.abs(daysUntil(s.reminder))}d overdue</span>`:''}
+          </div>
+          <div style="display:flex;align-items:center;gap:14px;margin-top:5px;flex-wrap:wrap;font-size:12px;color:var(--text2)">
+            ${s.phone?`<span><i class="ti ti-phone" style="font-size:13px;vertical-align:-2px"></i> ${s.phone}</span>`:''}
+            ${s.area?`<span><i class="ti ti-map-pin" style="font-size:13px;vertical-align:-2px"></i> ${s.area}</span>`:''}
+            ${s.createdAt?`<span><i class="ti ti-calendar" style="font-size:13px;vertical-align:-2px"></i> ${fmtDate(s.createdAt)}</span>`:''}
+          </div>
+          <div style="display:flex;align-items:center;gap:7px;margin-top:10px;flex-wrap:wrap">
+            ${s.phone?`<button onclick="(function(){const num='${(s.phone||'').replace(/\D/g,'')}';const isMobile=/iPhone|iPad|iPod|Android/i.test(navigator.userAgent);if(isMobile){window.location.href='openphone://dial?number='+num+'&action=call';}else{window.location.href='tel:'+num;}})();event.stopPropagation()" style="display:inline-flex;align-items:center;gap:4px;font-size:11px;font-weight:500;color:var(--green-d);background:var(--green-l);border:1px solid rgba(29,158,117,0.25);border-radius:6px;padding:3px 9px;cursor:pointer;font-family:inherit"><i class="ti ti-phone-outgoing" style="font-size:12px"></i>Call</button>`:''}
+            ${s.email?`<a href="mailto:${s.email}" style="display:inline-flex;align-items:center;gap:4px;font-size:11px;font-weight:500;color:#1E40AF;background:#EFF6FF;border:1px solid rgba(37,99,235,0.2);border-radius:6px;padding:3px 9px;text-decoration:none"><i class="ti ti-mail" style="font-size:12px"></i>Email</a>`:''}
+            <div class="seller-bell-wrap">
+              <button class="btn btn-ghost btn-sm" id="seller-bell-btn-${s.id}" onclick="event.stopPropagation();toggleSellerReminderPopover('${s.id}')" title="Set reminder" style="padding:3px 8px;${s.reminder?'color:var(--green-d);border-color:var(--green-m);background:var(--green-l)':''}"><i class="ti ti-bell${s.reminder?'-ringing':''}" style="font-size:13px"></i>${s.reminder?` ${fmtDate(s.reminder)}`:''}</button>
+              <div class="reminder-popover" id="srp-${s.id}" style="display:none">
+                <div style="font-size:12px;font-weight:600;color:var(--text1);margin-bottom:12px;display:flex;align-items:center;gap:6px"><i class="ti ti-bell" style="color:var(--green)"></i>Follow-up Reminder</div>
+                <label style="font-size:11px;font-weight:500;color:var(--text2);display:block;margin-bottom:4px">Date</label>
+                <input type="date" id="srp-date-${s.id}" style="width:100%;margin-bottom:10px" />
+                <label style="font-size:11px;font-weight:500;color:var(--text2);display:block;margin-bottom:4px">Note</label>
+                <input type="text" id="srp-note-${s.id}" placeholder="Call about..." style="width:100%;margin-bottom:12px" />
+                <div style="display:flex;gap:6px">
+                  <button class="btn btn-primary btn-sm" style="flex:1" onclick="saveSellerReminder('${s.id}')"><i class="ti ti-check"></i>Save</button>
+                  ${s.reminder?`<button class="btn btn-ghost btn-sm" onclick="clearSellerReminderPopover('${s.id}')"><i class="ti ti-x"></i>Clear</button>`:''}
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="days-pipeline" style="border-color:${daysBorderColor};color:${daysPipelineColor}">
+          <div style="font-size:22px;font-weight:600;line-height:1;color:${daysPipelineColor}">${daysPipeline}</div>
+          <div style="font-size:9px;line-height:1.2;color:${daysPipelineColor}">DAYS IN<br>PIPELINE</div>
+        </div>
+      </div>
+      ${s.address||s.beds||s.sqft?`<div style="padding:0 20px 10px;border-top:0.5px solid var(--border);padding-top:10px">
+        ${s.address?`<div style="display:flex;align-items:center;gap:7px;margin-bottom:8px;flex-wrap:wrap">
+          <i class="ti ti-building" style="font-size:14px;color:var(--text3)"></i>
+          <span style="font-size:13px;font-weight:500">${s.address}</span>
+          <span class="badge bg-gray">${s.propType||'SFR'}</span>
+          ${s.beds?`<span style="font-size:12px;color:var(--text2)">${s.beds} bd</span>`:''}
+          ${s.baths?`<span style="font-size:12px;color:var(--text2)">${s.baths} ba</span>`:''}
+          ${s.sqft?`<span style="font-size:12px;color:var(--text2)">${s.sqft.toLocaleString()} sqft</span>`:''}
+        </div>`:''}
+        ${s.asking||s.arvFlip||s.renoFlip||s.arvBrrr||s.renoBrrr?`<div style="display:flex;gap:20px;flex-wrap:wrap;margin-bottom:10px;font-size:12px">
+          ${s.asking?`<div><div style="font-size:10px;font-weight:600;color:var(--text3);letter-spacing:.04em">ASKING</div><div style="font-weight:600">${fmtMoney(s.asking)}</div></div>`:''}
+          ${s.arvFlip?`<div><div style="font-size:10px;font-weight:600;color:var(--text3);letter-spacing:.04em">ARV FLIP</div><div style="font-weight:600;color:#16A34A">${fmtMoney(s.arvFlip)}</div></div>`:''}
+          ${s.renoFlip?`<div><div style="font-size:10px;font-weight:600;color:var(--text3);letter-spacing:.04em">RENO FLIP</div><div style="font-weight:600;color:#D97706">${fmtMoney(s.renoFlip)}</div></div>`:''}
+          ${s.arvBrrr?`<div><div style="font-size:10px;font-weight:600;color:var(--text3);letter-spacing:.04em">ARV BRRR</div><div style="font-weight:600;color:#16A34A">${fmtMoney(s.arvBrrr)}</div></div>`:''}
+          ${s.renoBrrr?`<div><div style="font-size:10px;font-weight:600;color:var(--text3);letter-spacing:.04em">RENO BRRR</div><div style="font-weight:600;color:#D97706">${fmtMoney(s.renoBrrr)}</div></div>`:''}
+        </div>`:''}
+        ${maoFlip||maoWls||maoBrrr?`<div style="display:flex;gap:8px;margin-bottom:4px">
+          ${maoFlip?`<div class="seller-mao seller-mao-green"><div class="seller-mao-lbl" style="color:#065F46">MAO FLIP</div><div class="seller-mao-val" style="color:#065F46">${fmtMoney(maoFlip)}</div></div>`:''}
+          ${maoWls?`<div class="seller-mao seller-mao-blue"><div class="seller-mao-lbl" style="color:#1E40AF">MAO WLS</div><div class="seller-mao-val" style="color:#1E40AF">${fmtMoney(maoWls)}</div></div>`:''}
+          ${maoBrrr?`<div class="seller-mao seller-mao-purple"><div class="seller-mao-lbl" style="color:#4C1D95">MAO BRRR</div><div class="seller-mao-val" style="color:#4C1D95">${fmtMoney(maoBrrr)}</div></div>`:''}
+        </div>`:''}
+      </div>`:''}
+      <div style="display:flex;justify-content:flex-end;gap:8px;padding:8px 16px 12px">
+        <button class="btn btn-ghost btn-sm" onclick="openSellerModal('${s.id}')"><i class="ti ti-edit"></i>Edit</button>
+        <button class="btn btn-del btn-sm" onclick="deleteSeller('${s.id}')"><i class="ti ti-trash"></i></button>
+      </div>
+    </div>`;
+  }).join('');
+}
+
 function switchTab(tab){
   sessionStorage.setItem('crm_tab',tab);
   if(tab==='calendar')setTimeout(renderCalendar,50);
-  ['dashboard','brokers','properties','reminders','calculator','calendar'].forEach(t=>{
+  ['dashboard','brokers','properties','reminders','calculator','calendar','sellers'].forEach(t=>{
     const tabEl=document.getElementById('tab-'+t);
     const navEl=document.getElementById('nav-'+t);
     if(!tabEl)return;
