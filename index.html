@@ -2293,13 +2293,25 @@ function toggleSellerReminderPopover(sellerId){
   if(openSellerReminderPopover&&openSellerReminderPopover!==sellerId){
     const prev=document.getElementById('srp-'+openSellerReminderPopover);
     if(prev)prev.style.display='none';
+    openSellerReminderPopover=null;
   }
   const pop=document.getElementById('srp-'+sellerId);
   if(!pop)return;
   const isOpen=pop.style.display==='block';
-  pop.style.display=isOpen?'none':'block';
-  openSellerReminderPopover=isOpen?null:sellerId;
-  if(!isOpen){
+  if(isOpen){pop.style.display='none';openSellerReminderPopover=null;}
+  else{
+    const btn=document.getElementById('seller-bell-btn-'+sellerId);
+    if(btn){
+      const rect=btn.getBoundingClientRect();
+      const popW=280;
+      let left=rect.right-popW;
+      if(left<8)left=8;
+      pop.style.top=(rect.bottom+6)+'px';
+      pop.style.left=left+'px';
+      pop.style.right='auto';
+    }
+    pop.style.display='block';
+    openSellerReminderPopover=sellerId;
     const s=state.sellers[sellerId]||{};
     const dateEl=document.getElementById('srp-date-'+sellerId);
     const noteEl=document.getElementById('srp-note-'+sellerId);
