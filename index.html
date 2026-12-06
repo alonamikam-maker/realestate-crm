@@ -6,24 +6,24 @@
 <title>Maple Holdings CRM</title>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@2.44.0/tabler-icons.min.css" />
 <style>
 :root{
-  --green:#1D9E75;--green-l:#E8F8F2;--green-m:#5DCAA5;--green-d:#0F6E56;
-  --bg:#F3F4F6;--surface:#FFFFFF;--surface2:#F9FAFB;
+  --green:#7BA337;--green-l:#E4EFD0;--green-m:#A9C97A;--green-d:#3A6417;
+  --bg:#F1F1F1;--surface:#FFFFFF;--surface2:#F9FAFB;
   --text1:#111827;--text2:#6B7280;--text3:#9CA3AF;
   --border:#E5E7EB;--border2:#D1D5DB;
-  --r:10px;--r-lg:14px;
-  --shadow:0 1px 3px rgba(0,0,0,0.07),0 1px 2px rgba(0,0,0,0.04);
+  --r:8px;--r-lg:12px;
+  --shadow:0 1px 0 rgba(26,26,26,0.07);
   --shadow-md:0 4px 16px rgba(0,0,0,0.09),0 2px 4px rgba(0,0,0,0.04);
 }
 *{box-sizing:border-box;margin:0;padding:0;}
-body{font-family:'DM Sans',system-ui,sans-serif;background:var(--bg);color:var(--text1);min-height:100vh;}
+body{font-family:'Inter',system-ui,sans-serif;background:var(--bg);color:var(--text1);min-height:100vh;}
 .topbar{background:var(--surface);border-bottom:1px solid var(--border);padding:0 28px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;position:sticky;top:0;z-index:50;box-shadow:var(--shadow);}
 .topbar-brand{display:flex;align-items:center;gap:10px;padding:14px 0;}
 .brand-icon{width:32px;height:32px;background:var(--green);border-radius:8px;display:flex;align-items:center;justify-content:center;}
-.brand-icon i{color:#fff;font-size:17px;}
+.brand-icon i{color:#14210A;font-size:17px;}
 .brand-name{font-size:15px;font-weight:600;color:var(--text1);}
 .brand-sync{font-size:11px;color:var(--text3);display:flex;align-items:center;gap:5px;margin-left:4px;}
 .sync-dot{width:6px;height:6px;border-radius:50%;background:var(--text3);display:inline-block;}
@@ -63,11 +63,11 @@ body{font-family:'DM Sans',system-ui,sans-serif;background:var(--bg);color:var(-
 .search-box i{position:absolute;left:10px;top:50%;transform:translateY(-50%);font-size:16px;color:var(--text3);pointer-events:none;}
 .search-box input{padding-left:34px;width:100%;}
 input,textarea,select{width:100%;padding:9px 12px;font-size:13px;font-family:inherit;background:var(--surface);color:var(--text1);border:1px solid var(--border2);border-radius:var(--r);outline:none;transition:border-color 0.15s,box-shadow 0.15s;}
-input:focus,textarea:focus,select:focus{border-color:var(--green);box-shadow:0 0 0 3px rgba(29,158,117,0.1);}
+input:focus,textarea:focus,select:focus{border-color:var(--green);box-shadow:0 0 0 3px rgba(123,163,55,0.1);}
 textarea{resize:vertical;min-height:76px;line-height:1.6;}
 select{width:auto;cursor:pointer;}
 .btn{padding:8px 16px;font-size:13px;font-weight:500;border-radius:var(--r);border:none;cursor:pointer;display:inline-flex;align-items:center;gap:7px;font-family:inherit;transition:all 0.15s;white-space:nowrap;}
-.btn-primary{background:var(--green);color:#fff;}.btn-primary:hover{background:var(--green-d);}
+.btn-primary{background:var(--green);color:#14210A;font-weight:600;}.btn-primary:hover{background:var(--green-d);}
 .btn-ghost{background:var(--surface);color:var(--text2);border:1px solid var(--border2);}.btn-ghost:hover{background:var(--surface2);color:var(--text1);}
 .btn-del{background:transparent;color:#DC2626;border:1px solid #FECACA;}.btn-del:hover{background:#FEF2F2;}
 .btn-del-confirm{background:#DC2626;color:#fff;border:1px solid #DC2626;}.btn-del-confirm:hover{background:#B91C1C;}
@@ -77,7 +77,7 @@ select{width:auto;cursor:pointer;}
 .card{background:var(--surface);border:1px solid var(--border);border-radius:var(--r-lg);margin-bottom:10px;box-shadow:var(--shadow);transition:box-shadow 0.15s,border-color 0.15s;overflow:hidden;}
 .card:hover{box-shadow:var(--shadow-md);border-color:var(--border2);}
 .card-top{padding:16px 20px;display:grid;grid-template-columns:auto 1fr auto;gap:14px;align-items:start;}
-.av{width:40px;height:40px;border-radius:50%;background:var(--green-l);border:2px solid rgba(29,158,117,0.15);display:flex;align-items:center;justify-content:center;font-weight:600;font-size:13px;color:var(--green-d);flex-shrink:0;}
+.av{width:40px;height:40px;border-radius:50%;background:var(--green-l);border:2px solid rgba(123,163,55,0.15);display:flex;align-items:center;justify-content:center;font-weight:600;font-size:13px;color:var(--green-d);flex-shrink:0;}
 .badge{display:inline-flex;align-items:center;padding:3px 9px;border-radius:100px;font-size:11px;font-weight:500;}
 .bg-green{background:#ECFDF5;color:#065F46;}.bg-amber{background:#FFFBEB;color:#92400E;}
 .bg-red{background:#FEF2F2;color:#991B1B;}.bg-blue{background:#EFF6FF;color:#1E40AF;}
@@ -354,15 +354,15 @@ select{width:auto;cursor:pointer;}
 .cal-day.other-month{background:var(--surface2);}
 .cal-day.other-month .cal-day-num{color:var(--text3);}
 .cal-day.today{background:var(--green-l);}
-.cal-day.today .cal-day-num{background:var(--green);color:#fff;border-radius:50%;width:24px;height:24px;display:flex;align-items:center;justify-content:center;font-weight:600;}
+.cal-day.today .cal-day-num{background:var(--green);color:#14210A;border-radius:50%;width:24px;height:24px;display:flex;align-items:center;justify-content:center;font-weight:600;}
 .cal-day-num{font-size:13px;font-weight:500;color:var(--text1);width:24px;height:24px;display:flex;align-items:center;justify-content:center;margin-bottom:4px;}
 .cal-events{display:flex;flex-direction:column;gap:2px;flex:1;}
 .cal-event{font-size:10px;font-weight:500;padding:2px 6px;border-radius:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:pointer;}
 .cal-event.ev-broker{background:#EFF6FF;color:#1E40AF;}
-.cal-event.ev-property{background:#E8F8F2;color:#0F6E56;}
+.cal-event.ev-property{background:#E4EFD0;color:#3A6417;}
 .cal-event.ev-meeting{background:#F5F3FF;color:#4C1D95;}
 .cal-event.ev-overdue{background:#FEF2F2;color:#991B1B;}
-.cal-event.ev-today{background:var(--green);color:#fff;}
+.cal-event.ev-today{background:var(--green);color:#14210A;}
 .cal-more{font-size:10px;color:var(--text3);padding:1px 4px;}
 @media(max-width:680px){
   .cal-day{min-height:60px;}
@@ -379,7 +379,7 @@ select{width:auto;cursor:pointer;}
 .cal-mini-dow{font-size:10px;font-weight:600;text-transform:uppercase;color:var(--text3);text-align:center;padding:4px 2px;}
 .cal-mini-day{text-align:center;padding:3px 2px;border-radius:6px;font-size:12px;cursor:pointer;color:var(--text2);position:relative;}
 .cal-mini-day:hover{background:var(--surface2);}
-.cal-mini-day.today{background:var(--green);color:#fff;font-weight:600;border-radius:50%;}
+.cal-mini-day.today{background:var(--green);color:#14210A;font-weight:600;border-radius:50%;}
 .cal-mini-day.other-month{color:var(--text3);}
 .cal-mini-day.has-dot::after{content:'';position:absolute;bottom:1px;left:50%;transform:translateX(-50%);width:4px;height:4px;border-radius:50%;background:var(--green);}
 .cal-mini-day.today.has-dot::after{background:#fff;}
@@ -391,6 +391,29 @@ select{width:auto;cursor:pointer;}
 .cal-upcoming-text{font-size:12px;font-weight:500;color:var(--text1);}
 .cal-upcoming-sub{font-size:11px;color:var(--text3);}
 @media(max-width:400px){.cal-dropdown{width:calc(100vw - 24px);right:12px;}}
+
+/* ═══ Shopify-style layout (desktop): dark left sidebar ═══ */
+@media(min-width:769px){
+  body{padding-left:240px;}
+  .topbar{position:fixed;left:0;top:0;bottom:0;width:240px;flex-direction:column;align-items:stretch;justify-content:flex-start;flex-wrap:nowrap;gap:22px;padding:20px 12px;background:#1A1A1A;border-bottom:0;box-shadow:none;overflow-y:auto;}
+  .brand-name{color:#fff;}
+  .brand-sync{color:#B5B5B5;margin-left:42px;width:100%;margin-top:-6px;}
+  .topbar-brand{flex-wrap:wrap;}
+  .topbar > div:last-child{flex:1;flex-direction:column !important;align-items:stretch !important;gap:6px !important;}
+  .nav-tabs{order:1;flex-direction:column;gap:2px;padding:0;}
+  .topbar > div:last-child > div{order:2;}
+  #current-user-label{order:3;margin-top:auto;padding:12px;border-radius:8px;background:#2A2A2A;color:#B5B5B5 !important;}
+  .tab-btn{width:100%;justify-content:flex-start;color:#E3E3E3;padding:9px 12px;border-radius:8px;position:relative;}
+  .tab-btn:hover{background:#303030;color:#fff;}
+  .tab-btn.active{background:#303030;color:#fff;}
+  .tab-btn.active i{color:var(--green-m);}
+  .tab-btn .tab-badge{margin-left:auto;}
+  .cal-dropdown{left:252px;right:auto;top:16px;transform-origin:top left;}
+  .page{max-width:1180px;padding:32px;}
+}
+.page-title{font-size:22px;font-weight:700;letter-spacing:-0.01em;}
+.card{border-radius:12px;}
+.stat{border-radius:12px;}
 </style>
 </head>
 <body>
@@ -399,7 +422,7 @@ select{width:auto;cursor:pointer;}
 <div class="user-modal" id="user-modal" style="display:none">
   <div class="user-modal-box">
     <div style="width:48px;height:48px;background:var(--green);border-radius:12px;display:flex;align-items:center;justify-content:center;margin:0 auto 16px">
-      <i class="ti ti-building" style="font-size:24px;color:#fff"></i>
+      <i class="ti ti-building" style="font-size:24px;color:#14210A"></i>
     </div>
     <div class="user-modal-title">Maple Holdings CRM</div>
     <div id="login-error" style="font-size:13px;color:#EF4444;display:none;margin-bottom:12px;background:#FEF2F2;padding:8px 12px;border-radius:8px;text-align:left"></div>
@@ -1419,7 +1442,7 @@ const pSLbl={active:'Active',pending:'Pending',uc:'UC',offer_sent:'Offer Sent',r
 const bSCls={active:'bg-green',waiting:'bg-amber',done:'bg-gray'};
 const pSCls={active:'bg-green',pending:'bg-amber',uc:'bg-blue',offer_sent:'bg-purple',rejected:'bg-red',follow_up:'bg-teal'};
 const tIcon={SFR:'ti-home',MFR:'ti-building',commercial:'ti-briefcase',land:'ti-map'};
-const userColors={alon:{bg:'#E8F8F2',color:'#0F6E56'},niv:{bg:'#EFF6FF',color:'#1E40AF'}};
+const userColors={alon:{bg:'#E4EFD0',color:'#3A6417'},niv:{bg:'#EFF6FF',color:'#1E40AF'}};
 
 // ── Tasks
 let openTaskModalFor=null;
@@ -1509,7 +1532,7 @@ function renderTasksPanel(){
   const el=document.getElementById('tasks-panel-body');
   if(!el)return;
   const people=[
-    {id:'alon',name:'Alon',bg:'#E8F8F2',color:'#0F6E56'},
+    {id:'alon',name:'Alon',bg:'#E4EFD0',color:'#3A6417'},
     {id:'niv',name:'Niv',bg:'#EFF6FF',color:'#1E40AF'}
   ];
   el.innerHTML=people.map((person,idx)=>{
@@ -1785,7 +1808,7 @@ function renderDashboard(){setTimeout(()=>{renderDashCalendar();renderDashUpcomi
       return`<div class="act-row" style="cursor:pointer" onclick="switchTab('brokers');setTimeout(()=>openBrokerModal('${item.id}'),120)">
         <div class="av" style="width:32px;height:32px;font-size:11px">${initials(item.name)}</div>
         <div style="flex:1;min-width:0">
-          <div style="display:flex;align-items:center;gap:7px;flex-wrap:wrap"><span style="font-size:13px;font-weight:600">${item.name}</span><span class="chip ${cc}"><i class="ti ti-bell" style="font-size:10px"></i>${cl}</span>${ownerName2?`<span style="font-size:10px;background:${ownerName2==='Alon'?'#E8F8F2':'#EFF6FF'};color:${ownerName2==='Alon'?'#0F6E56':'#1E40AF'};padding:1px 7px;border-radius:100px;font-weight:500;margin-left:auto">${ownerName2}</span>`:''}</div>
+          <div style="display:flex;align-items:center;gap:7px;flex-wrap:wrap"><span style="font-size:13px;font-weight:600">${item.name}</span><span class="chip ${cc}"><i class="ti ti-bell" style="font-size:10px"></i>${cl}</span>${ownerName2?`<span style="font-size:10px;background:${ownerName2==='Alon'?'#E4EFD0':'#EFF6FF'};color:${ownerName2==='Alon'?'#3A6417':'#1E40AF'};padding:1px 7px;border-radius:100px;font-weight:500;margin-left:auto">${ownerName2}</span>`:''}</div>
           ${item.reminderNote?`<div style="font-size:11px;color:var(--text3);margin-top:2px">${item.reminderNote}</div>`:''}
           ${prop?`<div class="linked"><i class="ti ti-building" style="font-size:11px"></i>${prop.address}</div>`:''}
         </div></div>`;
@@ -1793,7 +1816,7 @@ function renderDashboard(){setTimeout(()=>{renderDashCalendar();renderDashUpcomi
       return`<div class="act-row" style="cursor:pointer" onclick="switchTab('sellers');setTimeout(()=>scrollToSeller('${item.id}'),120)">
         <div class="av" style="width:32px;height:32px;font-size:11px;background:#FEF9C3;color:#713F12;border-color:rgba(202,138,4,0.2)">${initials(item.name)}</div>
         <div style="flex:1;min-width:0">
-          <div style="display:flex;align-items:center;gap:7px;flex-wrap:wrap"><span style="font-size:13px;font-weight:600">${item.name}</span><span class="chip ${cc}"><i class="ti ti-bell" style="font-size:10px"></i>${cl}</span><span style="font-size:10px;background:#FEF9C3;color:#713F12;padding:1px 7px;border-radius:100px;font-weight:500">Seller</span>${item.addedBy?`<span style="font-size:10px;background:${item.addedBy==='Alon'?'#E8F8F2':'#EFF6FF'};color:${item.addedBy==='Alon'?'#0F6E56':'#1E40AF'};padding:1px 7px;border-radius:100px;font-weight:500;margin-left:auto">${item.addedBy}</span>`:''}</div>
+          <div style="display:flex;align-items:center;gap:7px;flex-wrap:wrap"><span style="font-size:13px;font-weight:600">${item.name}</span><span class="chip ${cc}"><i class="ti ti-bell" style="font-size:10px"></i>${cl}</span><span style="font-size:10px;background:#FEF9C3;color:#713F12;padding:1px 7px;border-radius:100px;font-weight:500">Seller</span>${item.addedBy?`<span style="font-size:10px;background:${item.addedBy==='Alon'?'#E4EFD0':'#EFF6FF'};color:${item.addedBy==='Alon'?'#3A6417':'#1E40AF'};padding:1px 7px;border-radius:100px;font-weight:500;margin-left:auto">${item.addedBy}</span>`:''}</div>
           ${item.reminderNote?`<div style="font-size:11px;color:var(--text3);margin-top:2px">${item.reminderNote}</div>`:''}
           ${item.address?`<div class="linked"><i class="ti ti-building" style="font-size:11px"></i>${item.address}</div>`:''}
         </div></div>`;
@@ -1802,7 +1825,7 @@ function renderDashboard(){setTimeout(()=>{renderDashCalendar();renderDashUpcomi
       return`<div class="act-row" style="cursor:pointer" onclick="scrollToProperty('${item.id}')">
         <div class="act-dot" style="width:32px;height:32px"><i class="ti ti-building" style="font-size:14px"></i></div>
         <div style="flex:1;min-width:0">
-          <div style="display:flex;align-items:center;gap:7px;flex-wrap:wrap"><span style="font-size:13px;font-weight:600">${item.address}</span><span class="chip ${cc}"><i class="ti ti-bell" style="font-size:10px"></i>${cl}</span>${item.addedBy?`<span style="font-size:10px;background:${item.addedBy==='Alon'?'#E8F8F2':'#EFF6FF'};color:${item.addedBy==='Alon'?'#0F6E56':'#1E40AF'};padding:1px 7px;border-radius:100px;font-weight:500;margin-left:auto">${item.addedBy}</span>`:''}</div>
+          <div style="display:flex;align-items:center;gap:7px;flex-wrap:wrap"><span style="font-size:13px;font-weight:600">${item.address}</span><span class="chip ${cc}"><i class="ti ti-bell" style="font-size:10px"></i>${cl}</span>${item.addedBy?`<span style="font-size:10px;background:${item.addedBy==='Alon'?'#E4EFD0':'#EFF6FF'};color:${item.addedBy==='Alon'?'#3A6417':'#1E40AF'};padding:1px 7px;border-radius:100px;font-weight:500;margin-left:auto">${item.addedBy}</span>`:''}</div>
           ${item.reminderNote?`<div style="font-size:11px;color:var(--text3);margin-top:2px">${item.reminderNote}</div>`:''}
           ${broker?`<div class="linked"><i class="ti ti-user" style="font-size:11px"></i>${broker.name}</div>`:''}
         </div></div>`;
@@ -1857,8 +1880,8 @@ function renderBrokers(){
             ${b.addedBy?`<span style="font-size:10px;font-weight:500;color:var(--text3);display:inline-flex;align-items:center;gap:3px"><i class="ti ti-user-check" style="font-size:11px"></i>${b.addedBy}</span>`:''}
           </div>
           <div style="font-size:12px;color:var(--text2);margin-top:5px;display:flex;gap:14px;flex-wrap:wrap">
-            ${b.phone?`<span><i class="ti ti-phone" style="font-size:13px;vertical-align:-2px"></i>${b.phone}</span><button onclick="(function(){const num='${(b.phone||String()).replace(/\D/g,"")}';const isMobile=/iPhone|iPad|iPod|Android/i.test(navigator.userAgent);if(isMobile){window.location.href='openphone://dial?number='+num+'&action=call';}else{window.location.href='tel:'+num;}})()" style="display:inline-flex;align-items:center;gap:4px;font-size:11px;font-weight:500;color:var(--green-d);background:var(--green-l);border:1px solid rgba(29,158,117,0.25);border-radius:6px;padding:2px 8px;cursor:pointer;font-family:inherit" title="Call via Quo"><i class="ti ti-phone-outgoing" style="font-size:12px"></i>Call</button><button onclick="event.stopPropagation();toggleMessageBox('${b.id}')" style="display:inline-flex;align-items:center;gap:4px;font-size:11px;font-weight:500;color:var(--blue-d,#185FA5);background:var(--blue-l,#E6F1FB);border:1px solid rgba(24,95,165,0.25);border-radius:6px;padding:2px 8px;cursor:pointer;font-family:inherit" title="Send a text message"><i class="ti ti-message" style="font-size:12px"></i>Message</button>${b.phone?(b.trackReplies?`<button onclick="event.stopPropagation();toggleTrackReplies('${b.id}',false)" style="display:inline-flex;align-items:center;gap:4px;font-size:11px;font-weight:500;color:var(--blue-d,#185FA5);background:var(--blue-l,#E6F1FB);border:1px solid rgba(24,95,165,0.25);border-radius:6px;padding:2px 8px;cursor:pointer;font-family:inherit" title="Stop tracking replies"><i class="ti ti-bell-check" style="font-size:12px"></i>Tracking · ${b.trackRepliesDays&&b.trackRepliesDays<1?'1m (test)':(b.trackRepliesDays||7)+'d'}</button>`:`<div style="display:inline-block;position:relative"><button onclick="event.stopPropagation();toggleTrackDaysPopover('${b.id}',this)" style="display:inline-flex;align-items:center;gap:4px;font-size:11px;font-weight:500;color:var(--text2);background:var(--surface2);border:1px solid var(--border2);border-radius:6px;padding:2px 8px;cursor:pointer;font-family:inherit" title="Track replies on this broker"><i class="ti ti-bell-plus" style="font-size:12px"></i>Track replies</button><div class="reminder-popover" id="track-days-${b.id}" style="display:none;width:180px;padding:12px"><div style="font-size:12px;font-weight:600;color:var(--text1);margin-bottom:10px">Remind me after</div><div style="display:flex;gap:6px;flex-wrap:wrap">${[1,3,5,7].map(d=>`<button onclick="event.stopPropagation();pickTrackDays('${b.id}',${d})" style="flex:1;min-width:36px;padding:6px 0;font-size:12px;font-weight:600;border-radius:6px;border:1px solid var(--border2);background:var(--surface);cursor:pointer;color:var(--text1)">${d}d</button>`).join('')}</div><div style="margin-top:8px;padding-top:8px;border-top:0.5px dashed var(--border)"><button onclick="event.stopPropagation();pickTrackDays('${b.id}',0.0007)" style="width:100%;padding:5px 0;font-size:11px;font-weight:500;border-radius:6px;border:1px dashed var(--border2);background:var(--surface);cursor:pointer;color:var(--text3)">1 min (test)</button></div></div></div>`):''}<div class="broker-bell-wrap" style="display:inline-block;position:relative"><button class="btn btn-ghost btn-sm" id="broker-bell-btn-${b.id}" onclick="event.stopPropagation();toggleBrokerReminderPopover('${b.id}')" title="Set reminder" style="position:relative;padding:3px 7px;${b.reminder?'color:var(--green-d);border-color:var(--green-m);background:var(--green-l)':''}"><i class="ti ti-bell${b.reminder?'-ringing':''}" style="font-size:13px"></i></button><div class="reminder-popover" id="brp-${b.id}" style="display:none"><div style="font-size:12px;font-weight:600;color:var(--text1);margin-bottom:12px;display:flex;align-items:center;gap:6px"><i class="ti ti-bell" style="color:var(--green)"></i>Follow-up Reminder</div><label style="font-size:11px;font-weight:500;color:var(--text2);display:block;margin-bottom:4px">Date</label><input type="date" id="brp-date-${b.id}" style="width:100%;margin-bottom:10px" /><label style="font-size:11px;font-weight:500;color:var(--text2);display:block;margin-bottom:4px">Note</label><input type="text" id="brp-note-${b.id}" placeholder="Call about..." style="width:100%;margin-bottom:12px" /><div style="display:flex;gap:6px"><button class="btn btn-primary btn-sm" style="flex:1" onclick="saveBrokerReminder('${b.id}')"><i class="ti ti-check"></i>Save</button>${b.reminder?`<button class="btn btn-ghost btn-sm" onclick="clearBrokerReminderPopover('${b.id}')"><i class="ti ti-x"></i>Clear</button>`:''}</div></div></div>`:''}
-            ${b.email?`<span id="bew-${b.id}" style="display:inline-flex;align-items:center;gap:6px"><button onclick="(function(){const w=document.getElementById('bew-${b.id}');const t=document.getElementById('bet-${b.id}');if(w.dataset.s!=='1'){w.dataset.s='1';t.style.display='inline';}else{w.dataset.s='0';t.style.display='none';}})(  )" style="display:inline-flex;align-items:center;gap:4px;font-size:11px;font-weight:500;color:var(--green-d);background:var(--green-l);border:1px solid rgba(29,158,117,0.25);border-radius:6px;padding:2px 8px;cursor:pointer;font-family:inherit"><i class="ti ti-mail" style="font-size:12px"></i>Email</button><span id="bet-${b.id}" style="display:none;font-size:12px;color:var(--text2);cursor:pointer" onclick="navigator.clipboard.writeText('${b.email}').then(()=>showToast('Email copied'))">${b.email} <i class="ti ti-copy" style="font-size:11px;color:var(--text3)"></i></span></span>`:''}${b.area?`<span><i class="ti ti-map-pin" style="font-size:13px;vertical-align:-2px"></i>${b.area}</span>`:''}
+            ${b.phone?`<span><i class="ti ti-phone" style="font-size:13px;vertical-align:-2px"></i>${b.phone}</span><button onclick="(function(){const num='${(b.phone||String()).replace(/\D/g,"")}';const isMobile=/iPhone|iPad|iPod|Android/i.test(navigator.userAgent);if(isMobile){window.location.href='openphone://dial?number='+num+'&action=call';}else{window.location.href='tel:'+num;}})()" style="display:inline-flex;align-items:center;gap:4px;font-size:11px;font-weight:500;color:var(--green-d);background:var(--green-l);border:1px solid rgba(123,163,55,0.25);border-radius:6px;padding:2px 8px;cursor:pointer;font-family:inherit" title="Call via Quo"><i class="ti ti-phone-outgoing" style="font-size:12px"></i>Call</button><button onclick="event.stopPropagation();toggleMessageBox('${b.id}')" style="display:inline-flex;align-items:center;gap:4px;font-size:11px;font-weight:500;color:var(--blue-d,#185FA5);background:var(--blue-l,#E6F1FB);border:1px solid rgba(24,95,165,0.25);border-radius:6px;padding:2px 8px;cursor:pointer;font-family:inherit" title="Send a text message"><i class="ti ti-message" style="font-size:12px"></i>Message</button>${b.phone?(b.trackReplies?`<button onclick="event.stopPropagation();toggleTrackReplies('${b.id}',false)" style="display:inline-flex;align-items:center;gap:4px;font-size:11px;font-weight:500;color:var(--blue-d,#185FA5);background:var(--blue-l,#E6F1FB);border:1px solid rgba(24,95,165,0.25);border-radius:6px;padding:2px 8px;cursor:pointer;font-family:inherit" title="Stop tracking replies"><i class="ti ti-bell-check" style="font-size:12px"></i>Tracking · ${b.trackRepliesDays&&b.trackRepliesDays<1?'1m (test)':(b.trackRepliesDays||7)+'d'}</button>`:`<div style="display:inline-block;position:relative"><button onclick="event.stopPropagation();toggleTrackDaysPopover('${b.id}',this)" style="display:inline-flex;align-items:center;gap:4px;font-size:11px;font-weight:500;color:var(--text2);background:var(--surface2);border:1px solid var(--border2);border-radius:6px;padding:2px 8px;cursor:pointer;font-family:inherit" title="Track replies on this broker"><i class="ti ti-bell-plus" style="font-size:12px"></i>Track replies</button><div class="reminder-popover" id="track-days-${b.id}" style="display:none;width:180px;padding:12px"><div style="font-size:12px;font-weight:600;color:var(--text1);margin-bottom:10px">Remind me after</div><div style="display:flex;gap:6px;flex-wrap:wrap">${[1,3,5,7].map(d=>`<button onclick="event.stopPropagation();pickTrackDays('${b.id}',${d})" style="flex:1;min-width:36px;padding:6px 0;font-size:12px;font-weight:600;border-radius:6px;border:1px solid var(--border2);background:var(--surface);cursor:pointer;color:var(--text1)">${d}d</button>`).join('')}</div><div style="margin-top:8px;padding-top:8px;border-top:0.5px dashed var(--border)"><button onclick="event.stopPropagation();pickTrackDays('${b.id}',0.0007)" style="width:100%;padding:5px 0;font-size:11px;font-weight:500;border-radius:6px;border:1px dashed var(--border2);background:var(--surface);cursor:pointer;color:var(--text3)">1 min (test)</button></div></div></div>`):''}<div class="broker-bell-wrap" style="display:inline-block;position:relative"><button class="btn btn-ghost btn-sm" id="broker-bell-btn-${b.id}" onclick="event.stopPropagation();toggleBrokerReminderPopover('${b.id}')" title="Set reminder" style="position:relative;padding:3px 7px;${b.reminder?'color:var(--green-d);border-color:var(--green-m);background:var(--green-l)':''}"><i class="ti ti-bell${b.reminder?'-ringing':''}" style="font-size:13px"></i></button><div class="reminder-popover" id="brp-${b.id}" style="display:none"><div style="font-size:12px;font-weight:600;color:var(--text1);margin-bottom:12px;display:flex;align-items:center;gap:6px"><i class="ti ti-bell" style="color:var(--green)"></i>Follow-up Reminder</div><label style="font-size:11px;font-weight:500;color:var(--text2);display:block;margin-bottom:4px">Date</label><input type="date" id="brp-date-${b.id}" style="width:100%;margin-bottom:10px" /><label style="font-size:11px;font-weight:500;color:var(--text2);display:block;margin-bottom:4px">Note</label><input type="text" id="brp-note-${b.id}" placeholder="Call about..." style="width:100%;margin-bottom:12px" /><div style="display:flex;gap:6px"><button class="btn btn-primary btn-sm" style="flex:1" onclick="saveBrokerReminder('${b.id}')"><i class="ti ti-check"></i>Save</button>${b.reminder?`<button class="btn btn-ghost btn-sm" onclick="clearBrokerReminderPopover('${b.id}')"><i class="ti ti-x"></i>Clear</button>`:''}</div></div></div>`:''}
+            ${b.email?`<span id="bew-${b.id}" style="display:inline-flex;align-items:center;gap:6px"><button onclick="(function(){const w=document.getElementById('bew-${b.id}');const t=document.getElementById('bet-${b.id}');if(w.dataset.s!=='1'){w.dataset.s='1';t.style.display='inline';}else{w.dataset.s='0';t.style.display='none';}})(  )" style="display:inline-flex;align-items:center;gap:4px;font-size:11px;font-weight:500;color:var(--green-d);background:var(--green-l);border:1px solid rgba(123,163,55,0.25);border-radius:6px;padding:2px 8px;cursor:pointer;font-family:inherit"><i class="ti ti-mail" style="font-size:12px"></i>Email</button><span id="bet-${b.id}" style="display:none;font-size:12px;color:var(--text2);cursor:pointer" onclick="navigator.clipboard.writeText('${b.email}').then(()=>showToast('Email copied'))">${b.email} <i class="ti ti-copy" style="font-size:11px;color:var(--text3)"></i></span></span>`:''}${b.area?`<span><i class="ti ti-map-pin" style="font-size:13px;vertical-align:-2px"></i>${b.area}</span>`:''}
             ${b.reminder?`<span><i class="ti ti-calendar" style="font-size:13px;vertical-align:-2px"></i>${fmtDate(b.reminder)}</span>`:''}
           </div>
           ${assignedProps.length?`<div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:10px">${assignedProps.map(p=>`<div onclick="scrollToProperty('${p.id}')" style="display:flex;align-items:center;gap:6px;background:var(--surface2);border-radius:8px;padding:7px 12px;cursor:pointer" title="View property"><i class="ti ti-building" style="font-size:13px;color:var(--text2)"></i><span style="font-size:12px;font-weight:500;color:var(--text1)">${p.address}</span><span style="font-size:11px;color:var(--text3)">${p.type||''}${p.type&&p.status?' · ':''}${pSLbl[p.status]||''}</span></div>`).join('')}</div>`:''}
@@ -1916,7 +1939,7 @@ function renderBrokers(){
                 ${!isAutoLogged&&currentUser.id===n.createdById?`<button onclick="deleteNote('${n.id}')" style="margin-left:auto;background:none;border:none;cursor:pointer;color:var(--text3);font-size:13px;padding:2px 4px;border-radius:4px" title="Delete note"><i class="ti ti-trash"></i></button>`:''}
               </div>
               ${isSms&&n.smsBody?`<div class="note-text" style="font-style:italic;color:var(--text2)">"${n.smsBody.replace(/\n/g,'<br>')}"</div>`:(!isCall?`<div class="note-text">${(n.text||'').replace(/\n/g,'<br>')}</div>`:'')}
-              ${n.summary?`<div class="note-text" style="margin-top:6px;padding:6px 10px;background:var(--surface2);border-radius:7px;border-left:2px solid var(--green-m);font-size:12px;color:var(--text2)"><span style="font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:0.05em;color:var(--text3);display:block;margin-bottom:3px">AI Summary</span>${n.summary}</div>`:''}
+              ${n.summary?`<div class="note-text" style="margin-top:6px;padding:6px 10px;background:var(--surface2);border-radius:7px;border-left:2px solid var(--green-m);font-size:12px;color:var(--text2)"><span style="font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:0.05em;color:var(--text3);display:block;margin-bottom:3px">AI Summary</span>${n.summary}</div>`:''}${n.transcript?`<details style="margin-top:6px"><summary style="cursor:pointer;font-size:11px;font-weight:600;color:var(--text3)">Transcript</summary><div class="note-text" style="margin-top:4px;padding:6px 10px;background:var(--surface2);border-radius:7px;font-size:12px;color:var(--text2)">${String(n.transcript).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/\n/g,'<br>')}</div></details>`:''}
               ${isAutoLogged?`<div style="margin-top:6px">
                 ${childNotes.map(cn=>`<div style="margin-bottom:5px;padding:6px 10px;background:var(--surface2);border-radius:7px;border-left:2px solid var(--green-m);font-size:12px;color:var(--text2);line-height:1.5" id="child-note-view-${cn.id}">${cn.text.replace(/\n/g,'<br>')}<div style="display:flex;align-items:center;justify-content:space-between;margin-top:4px"><span style="font-size:10px;color:var(--text3)">${cn.createdBy} · ${fmtDateTime(cn.createdAt)}</span>${currentUser.id===cn.createdById?`<div style="display:flex;gap:4px"><button onclick="startEditCallNote('${cn.id}','${b.id}')" style="background:none;border:none;cursor:pointer;font-size:11px;color:var(--text3);padding:1px 4px;border-radius:4px;font-family:inherit"><i class=\"ti ti-edit\" style=\"font-size:11px\"></i></button><button onclick="deleteNote('${cn.id}')" style="background:none;border:none;cursor:pointer;font-size:11px;color:#DC2626;padding:1px 4px;border-radius:4px;font-family:inherit"><i class=\"ti ti-trash\" style=\"font-size:11px\"></i></button></div>`:''}</div></div><div id="child-note-edit-${cn.id}" style="display:none;margin-bottom:5px;gap:6px;align-items:flex-end"><textarea id="child-note-edit-input-${cn.id}" style="flex:1;font-size:12px;min-height:40px;resize:vertical">${cn.text}</textarea><div style="display:flex;gap:4px"><button class="btn btn-primary btn-sm" onclick="saveEditCallNote('${cn.id}')"><i class=\"ti ti-check\"></i></button><button class="btn btn-ghost btn-sm" onclick="cancelEditCallNote('${cn.id}')"><i class=\"ti ti-x\"></i></button></div></div>`).join('')}
                 <button onclick="(function(){const el=document.getElementById('call-note-${n.id}');el.style.display=el.style.display==='none'?'flex':'none';})()" style="background:none;border:none;cursor:pointer;color:var(--text3);display:inline-flex;align-items:center;padding:2px 0;font-family:inherit" title="Add note to this call"><i class="ti ti-plus" style="font-size:15px;font-weight:700"></i></button>
@@ -1988,10 +2011,10 @@ function renderProperties(){
           </div>
           ${broker?`<div style="display:flex;align-items:center;gap:12px;margin-top:7px;flex-wrap:wrap">
             <span style="font-size:13px;font-weight:600;color:#111827;display:flex;align-items:center;gap:5px"><i class="ti ti-user" style="font-size:14px;color:var(--green)"></i>${broker.name}</span>
-            ${(broker.phone||p.brokerEmail)?`<div style="display:flex;align-items:center;gap:6px">${p.brokerEmail?`<span id="pew-${p.id}" style="display:inline-flex;align-items:center;gap:6px"><button onclick="(function(){const w=document.getElementById('pew-${p.id}');const t=document.getElementById('pet-${p.id}');if(w.dataset.s!=='1'){w.dataset.s='1';t.style.display='inline';}else{w.dataset.s='0';t.style.display='none';}})()" style="display:inline-flex;align-items:center;gap:4px;font-size:11px;font-weight:500;color:var(--green-d);background:var(--green-l);border:1px solid rgba(29,158,117,0.25);border-radius:6px;padding:2px 8px;cursor:pointer;font-family:inherit"><i class="ti ti-mail" style="font-size:12px"></i>Email</button><span id="pet-${p.id}" style="display:none;font-size:12px;color:var(--text2);cursor:pointer" onclick="navigator.clipboard.writeText('${p.brokerEmail}').then(()=>showToast('Email copied'))">${p.brokerEmail} <i class="ti ti-copy" style="font-size:11px;color:var(--text3)"></i></span></span>`:''}
+            ${(broker.phone||p.brokerEmail)?`<div style="display:flex;align-items:center;gap:6px">${p.brokerEmail?`<span id="pew-${p.id}" style="display:inline-flex;align-items:center;gap:6px"><button onclick="(function(){const w=document.getElementById('pew-${p.id}');const t=document.getElementById('pet-${p.id}');if(w.dataset.s!=='1'){w.dataset.s='1';t.style.display='inline';}else{w.dataset.s='0';t.style.display='none';}})()" style="display:inline-flex;align-items:center;gap:4px;font-size:11px;font-weight:500;color:var(--green-d);background:var(--green-l);border:1px solid rgba(123,163,55,0.25);border-radius:6px;padding:2px 8px;cursor:pointer;font-family:inherit"><i class="ti ti-mail" style="font-size:12px"></i>Email</button><span id="pet-${p.id}" style="display:none;font-size:12px;color:var(--text2);cursor:pointer" onclick="navigator.clipboard.writeText('${p.brokerEmail}').then(()=>showToast('Email copied'))">${p.brokerEmail} <i class="ti ti-copy" style="font-size:11px;color:var(--text3)"></i></span></span>`:''}
               ${broker.phone?`<div style="display:flex;align-items:center;gap:6px">
               <button onclick="navigator.clipboard.writeText('${broker.phone}').then(()=>showToast('✓ Phone copied'))" style="background:none;border:none;cursor:pointer;font-size:13px;font-weight:600;color:#111827;display:flex;align-items:center;gap:5px;padding:0;font-family:inherit" title="Click to copy"><i class="ti ti-phone" style="font-size:14px;color:var(--green)"></i>${broker.phone} <i class="ti ti-copy" style="font-size:12px;color:var(--text3)"></i></button>
-              <button onclick="(function(){const num='${broker.phone.replace(/\D/g,'')}';const isMobile=/iPhone|iPad|iPod|Android/i.test(navigator.userAgent);if(isMobile){window.location.href='openphone://dial?number='+num+'&action=call';}else{window.location.href='tel:'+num;}})(  )" style="display:inline-flex;align-items:center;gap:4px;font-size:11px;font-weight:500;color:var(--green-d);background:var(--green-l);border:1px solid rgba(29,158,117,0.25);border-radius:6px;padding:2px 8px;cursor:pointer;font-family:inherit" title="Call via Quo"><i class="ti ti-phone-outgoing" style="font-size:12px"></i>Call</button>
+              <button onclick="(function(){const num='${broker.phone.replace(/\D/g,'')}';const isMobile=/iPhone|iPad|iPod|Android/i.test(navigator.userAgent);if(isMobile){window.location.href='openphone://dial?number='+num+'&action=call';}else{window.location.href='tel:'+num;}})(  )" style="display:inline-flex;align-items:center;gap:4px;font-size:11px;font-weight:500;color:var(--green-d);background:var(--green-l);border:1px solid rgba(123,163,55,0.25);border-radius:6px;padding:2px 8px;cursor:pointer;font-family:inherit" title="Call via Quo"><i class="ti ti-phone-outgoing" style="font-size:12px"></i>Call</button>
             </div>`:''}
             </div>`:''}
           </div>`:''}
@@ -2006,7 +2029,7 @@ function renderProperties(){
             ${p.renoCost?`<div class="price-item"><div class="price-lbl">Reno Cost</div><div class="price-val amber">${fmtMoney(p.renoCost)}</div></div>`:''}${(p.maoFlip||p.maoWls||p.maoBrrr)?`<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;width:100%">${p.maoFlip?`<div style="flex:1;min-width:80px;background:#EAF3DE;border:0.5px solid #C0DD97;border-radius:8px;padding:6px 10px"><div style="font-size:9px;font-weight:700;color:var(--text1);text-transform:uppercase;letter-spacing:0.05em">MAO Flip</div><div style="font-size:14px;font-weight:600;color:var(--text1);margin-top:1px">${fmtMoney(p.maoFlip)}</div></div>`:''} ${p.maoWls?`<div style="flex:1;min-width:80px;background:#E6F1FB;border:0.5px solid #B5D4F4;border-radius:8px;padding:6px 10px"><div style="font-size:9px;font-weight:700;color:var(--text1);text-transform:uppercase;letter-spacing:0.05em">MAO WLS</div><div style="font-size:14px;font-weight:600;color:var(--text1);margin-top:1px">${fmtMoney(p.maoWls)}</div></div>`:''} ${p.maoBrrr?`<div style="flex:1;min-width:80px;background:#EEEDFE;border:0.5px solid #CECBF6;border-radius:8px;padding:6px 10px"><div style="font-size:9px;font-weight:700;color:var(--text1);text-transform:uppercase;letter-spacing:0.05em">MAO BRRR</div><div style="font-size:14px;font-weight:600;color:var(--text1);margin-top:1px">${fmtMoney(p.maoBrrr)}</div></div>`:''}</div>`:''}
           </div>`:''}
           ${p.notes?`<div class="note-box" style="margin-top:10px">${p.notes.slice(0,130)}${p.notes.length>130?'...':''}</div>`:''}
-          ${p.url?`<div style="margin-top:8px"><a href="${p.url}" target="_blank" style="display:inline-flex;align-items:center;gap:5px;font-size:12px;color:var(--green-d);text-decoration:none;font-weight:500;padding:4px 10px;background:var(--green-l);border-radius:6px;border:1px solid rgba(29,158,117,0.2)"><i class="ti ti-external-link" style="font-size:13px"></i>View Listing</a></div>`:''}
+          ${p.url?`<div style="margin-top:8px"><a href="${p.url}" target="_blank" style="display:inline-flex;align-items:center;gap:5px;font-size:12px;color:var(--green-d);text-decoration:none;font-weight:500;padding:4px 10px;background:var(--green-l);border-radius:6px;border:1px solid rgba(123,163,55,0.2)"><i class="ti ti-external-link" style="font-size:13px"></i>View Listing</a></div>`:''}
         </div>
         <div style="display:flex;flex-direction:column;align-items:flex-end;gap:8px">
           ${p.domStart?`<div style="display:flex;flex-direction:column;align-items:center;justify-content:center;padding:8px 12px;border-radius:10px;min-width:64px;${calcDOM(p.domStart)>60?'background:#FEF2F2;border:1px solid #FECACA;':calcDOM(p.domStart)>30?'background:#FFFBEB;border:1px solid #FDE68A;':'background:#ECFDF5;border:1px solid #A7F3D0;'}">
@@ -2077,7 +2100,7 @@ function renderProperties(){
                 ${!pIsAuto&&currentUser.id===n.createdById?`<button onclick="deleteNote('${n.id}')" style="margin-left:auto;background:none;border:none;cursor:pointer;color:var(--text3);font-size:13px;padding:2px 4px;border-radius:4px"><i class="ti ti-trash"></i></button>`:''}
               </div>
               ${pIsSms&&n.smsBody?`<div class="note-text" style="font-style:italic;color:var(--text2)">"${n.smsBody.replace(/\n/g,'<br>')}"</div>`:(!pIsCall?`<div class="note-text">${(n.text||'').replace(/\n/g,'<br>')}</div>`:'')}
-              ${n.summary?`<div class="note-text" style="margin-top:6px;padding:6px 10px;background:var(--surface2);border-radius:7px;border-left:2px solid var(--green-m);font-size:12px;color:var(--text2)"><span style="font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:0.05em;color:var(--text3);display:block;margin-bottom:3px">AI Summary</span>${n.summary}</div>`:''}
+              ${n.summary?`<div class="note-text" style="margin-top:6px;padding:6px 10px;background:var(--surface2);border-radius:7px;border-left:2px solid var(--green-m);font-size:12px;color:var(--text2)"><span style="font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:0.05em;color:var(--text3);display:block;margin-bottom:3px">AI Summary</span>${n.summary}</div>`:''}${n.transcript?`<details style="margin-top:6px"><summary style="cursor:pointer;font-size:11px;font-weight:600;color:var(--text3)">Transcript</summary><div class="note-text" style="margin-top:4px;padding:6px 10px;background:var(--surface2);border-radius:7px;font-size:12px;color:var(--text2)">${String(n.transcript).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/\n/g,'<br>')}</div></details>`:''}
               ${pIsAuto?`<div style="margin-top:6px">
                 ${pChildNotes.map(cn=>`<div style="margin-bottom:5px;padding:6px 10px;background:var(--surface2);border-radius:7px;border-left:2px solid var(--green-m);font-size:12px;color:var(--text2);line-height:1.5">${cn.text.replace(/\n/g,'<br>')}<div style="display:flex;align-items:center;justify-content:space-between;margin-top:4px"><span style="font-size:10px;color:var(--text3)">${cn.createdBy} · ${fmtDateTime(cn.createdAt)}</span>${currentUser.id===cn.createdById?`<div style="display:flex;gap:4px"><button onclick="startEditPropCallNote('${cn.id}')" style="background:none;border:none;cursor:pointer;font-size:11px;color:var(--text3);padding:1px 4px;border-radius:4px"><i class=\"ti ti-edit\" style=\"font-size:11px\"></i></button><button onclick="deleteNote('${cn.id}')" style="background:none;border:none;cursor:pointer;font-size:11px;color:#DC2626;padding:1px 4px;border-radius:4px"><i class=\"ti ti-trash\" style=\"font-size:11px\"></i></button></div>`:''}</div></div><div id="pcn-edit-${cn.id}" style="display:none;margin-bottom:5px;gap:6px;align-items:flex-end"><textarea id="pcn-edit-input-${cn.id}" style="flex:1;font-size:12px;min-height:40px;resize:vertical">${cn.text}</textarea><div style="display:flex;gap:4px"><button class="btn btn-primary btn-sm" onclick="savePropCallNote('${cn.id}')"><i class=\"ti ti-check\"></i></button><button class="btn btn-ghost btn-sm" onclick="cancelPropCallNote('${cn.id}')"><i class=\"ti ti-x\"></i></button></div></div>`).join('')}
                 <div style="margin-top:6px;display:flex;gap:8px;align-items:flex-end">
@@ -2127,7 +2150,7 @@ function pReminderCard(p){
       <div style="display:flex;align-items:center;gap:6px;margin-bottom:2px"><i class="ti ti-building" style="font-size:13px;color:var(--green)"></i><span style="font-size:11px;font-weight:600;color:var(--text3);text-transform:uppercase;letter-spacing:0.05em">Property</span></div>
       <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
         <div class="r-name">${p.address}</div>
-        ${p.addedBy?`<span style="font-size:10px;background:${p.addedBy==='Alon'?'#E8F8F2':'#EFF6FF'};color:${p.addedBy==='Alon'?'#0F6E56':'#1E40AF'};padding:1px 8px;border-radius:100px;font-weight:600">${p.addedBy}</span>`:''}
+        ${p.addedBy?`<span style="font-size:10px;background:${p.addedBy==='Alon'?'#E4EFD0':'#EFF6FF'};color:${p.addedBy==='Alon'?'#3A6417':'#1E40AF'};padding:1px 8px;border-radius:100px;font-weight:600">${p.addedBy}</span>`:''}
       </div>
       <div class="r-date"><i class="ti ti-calendar" style="font-size:12px"></i>${fmtDate(p.reminder)} · ${lbl}</div>
       ${p.reminderNote?`<div class="r-note">${p.reminderNote}</div>`:''}
@@ -2153,7 +2176,7 @@ function rCard(b){
     <div style="flex:1;min-width:0">
       <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
         <div class="r-name" onclick="scrollToBroker('${b.id}')" style="cursor:pointer;text-decoration:underline;text-underline-offset:2px">${b.name}${b.phone?` · <span style="font-weight:400;color:var(--text2);text-decoration:none">${b.phone}</span>`:''}</div>
-        ${ownerName?`<span style="font-size:10px;background:${ownerName==='Alon'?'#E8F8F2':'#EFF6FF'};color:${ownerName==='Alon'?'#0F6E56':'#1E40AF'};padding:1px 8px;border-radius:100px;font-weight:600">${ownerName}</span>`:''}
+        ${ownerName?`<span style="font-size:10px;background:${ownerName==='Alon'?'#E4EFD0':'#EFF6FF'};color:${ownerName==='Alon'?'#3A6417':'#1E40AF'};padding:1px 8px;border-radius:100px;font-weight:600">${ownerName}</span>`:''}
       </div>
       <div class="r-date"><i class="ti ti-calendar" style="font-size:12px"></i>${fmtDate(b.reminder)} · ${lbl}</div>
       ${b.reminderNote?`<div class="r-note">${b.reminderNote}</div>`:''}
@@ -2444,7 +2467,7 @@ function renderSellers(){
             <select class="seller-status-pill ${statusCls}" onchange="updateSellerStatus('${s.id}',this.value);this.className='seller-status-pill '+(${JSON.stringify(sellerStatusClass)}[this.value]||'sps-new')">
               ${Object.entries(sellerStatusLabel).map(([v,l])=>`<option value="${v}"${(s.pipelineStatus||'new')===v?' selected':''}>${l}</option>`).join('')}
             </select>
-            ${s.addedBy?`<span style="font-size:11px;background:${s.addedBy==='Alon'?'#E8F8F2':'#EFF6FF'};color:${s.addedBy==='Alon'?'#0F6E56':'#1E40AF'};padding:2px 8px;border-radius:100px;font-weight:500;display:inline-flex;align-items:center;gap:3px"><i class="ti ti-user" style="font-size:11px"></i>${s.addedBy}</span>`:''}
+            ${s.addedBy?`<span style="font-size:11px;background:${s.addedBy==='Alon'?'#E4EFD0':'#EFF6FF'};color:${s.addedBy==='Alon'?'#3A6417':'#1E40AF'};padding:2px 8px;border-radius:100px;font-weight:500;display:inline-flex;align-items:center;gap:3px"><i class="ti ti-user" style="font-size:11px"></i>${s.addedBy}</span>`:''}
             ${hasOverdue?`<span class="chip chip-red"><i class="ti ti-bell" style="font-size:10px"></i>${Math.abs(daysUntil(s.reminder))}d overdue</span>`:''}
           </div>
           <div style="display:flex;align-items:center;gap:14px;margin-top:5px;flex-wrap:wrap;font-size:12px;color:var(--text2)">
@@ -2453,7 +2476,7 @@ function renderSellers(){
             ${s.createdAt?`<span><i class="ti ti-calendar" style="font-size:13px;vertical-align:-2px"></i> ${fmtDate(s.createdAt)}</span>`:''}
           </div>
           <div style="display:flex;align-items:center;gap:7px;margin-top:10px;flex-wrap:wrap">
-            ${s.phone?`<button onclick="(function(){const num='${(s.phone||'').replace(/\D/g,'')}';const isMobile=/iPhone|iPad|iPod|Android/i.test(navigator.userAgent);if(isMobile){window.location.href='openphone://dial?number='+num+'&action=call';}else{window.location.href='tel:'+num;}})();event.stopPropagation()" style="display:inline-flex;align-items:center;gap:4px;font-size:11px;font-weight:500;color:var(--green-d);background:var(--green-l);border:1px solid rgba(29,158,117,0.25);border-radius:6px;padding:3px 9px;cursor:pointer;font-family:inherit"><i class="ti ti-phone-outgoing" style="font-size:12px"></i>Call</button>`:''}
+            ${s.phone?`<button onclick="(function(){const num='${(s.phone||'').replace(/\D/g,'')}';const isMobile=/iPhone|iPad|iPod|Android/i.test(navigator.userAgent);if(isMobile){window.location.href='openphone://dial?number='+num+'&action=call';}else{window.location.href='tel:'+num;}})();event.stopPropagation()" style="display:inline-flex;align-items:center;gap:4px;font-size:11px;font-weight:500;color:var(--green-d);background:var(--green-l);border:1px solid rgba(123,163,55,0.25);border-radius:6px;padding:3px 9px;cursor:pointer;font-family:inherit"><i class="ti ti-phone-outgoing" style="font-size:12px"></i>Call</button>`:''}
             ${s.phone?`<button onclick="event.stopPropagation();toggleSellerMessageBox('${s.id}')" style="display:inline-flex;align-items:center;gap:4px;font-size:11px;font-weight:500;color:#185FA5;background:#E6F1FB;border:1px solid rgba(24,95,165,0.25);border-radius:6px;padding:3px 9px;cursor:pointer;font-family:inherit"><i class="ti ti-message" style="font-size:12px"></i>Message</button>`:''}
             ${s.phone?(s.trackReplies?`<button onclick="event.stopPropagation();toggleSellerTrackReplies('${s.id}',false)" style="display:inline-flex;align-items:center;gap:4px;font-size:11px;font-weight:500;color:#185FA5;background:#E6F1FB;border:1px solid rgba(24,95,165,0.25);border-radius:6px;padding:3px 9px;cursor:pointer;font-family:inherit"><i class="ti ti-bell-check" style="font-size:12px"></i>Tracking · ${(s.trackRepliesDays||7)+'d'}</button>`:`<div style="display:inline-block;position:relative"><button onclick="event.stopPropagation();toggleSellerTrackDaysPopover('${s.id}',this)" style="display:inline-flex;align-items:center;gap:4px;font-size:11px;font-weight:500;color:var(--text2);background:var(--surface2);border:1px solid var(--border2);border-radius:6px;padding:3px 9px;cursor:pointer;font-family:inherit"><i class="ti ti-bell-plus" style="font-size:12px"></i>Track replies</button><div class="reminder-popover" id="seller-track-days-${s.id}" style="display:none;width:180px;padding:12px"><div style="font-size:12px;font-weight:600;color:var(--text1);margin-bottom:10px">Remind me after</div><div style="display:flex;gap:6px;flex-wrap:wrap">${[1,3,5,7].map(d=>`<button onclick="event.stopPropagation();pickSellerTrackDays('${s.id}',${d})" style="flex:1;min-width:36px;padding:6px 0;font-size:12px;font-weight:600;border-radius:6px;border:1px solid var(--border2);background:var(--surface);cursor:pointer;color:var(--text1)">${d}d</button>`).join('')}</div></div></div>`):''}
             ${s.email?`<a href="mailto:${s.email}" style="display:inline-flex;align-items:center;gap:4px;font-size:11px;font-weight:500;color:#1E40AF;background:#EFF6FF;border:1px solid rgba(37,99,235,0.2);border-radius:6px;padding:3px 9px;text-decoration:none"><i class="ti ti-mail" style="font-size:12px"></i>Email</a>`:''}
@@ -2788,7 +2811,7 @@ function renderDashCalendar(){
     const dayDate=new Date(dashCalYear,dashCalMonth,d);dayDate.setHours(0,0,0,0);
     const isToday=dayDate.getTime()===today.getTime();
     const dayEvents=events.filter(e=>e.date===dateStr).sort((a,b)=>({overdue:0,today:1,meeting:2,broker:3,property:4}[a.type]??5)-({overdue:0,today:1,meeting:2,broker:3,property:4}[b.type]??5));
-    const numStyle=isToday?`background:var(--green);color:#fff;border-radius:50%;width:24px;height:24px;display:inline-flex;align-items:center;justify-content:center;font-weight:600;font-size:13px`:`font-size:13px;font-weight:500;color:var(--text1)`;
+    const numStyle=isToday?`background:var(--green);color:#14210A;border-radius:50%;width:24px;height:24px;display:inline-flex;align-items:center;justify-content:center;font-weight:600;font-size:13px`:`font-size:13px;font-weight:500;color:var(--text1)`;
     const maxShow=3;
     const evHTML=dayEvents.slice(0,maxShow).map(e=>`<div class="cal-event ev-${e.type}" onclick="event.stopPropagation();openEventDetail('${e.id}')" style="margin-bottom:2px">${e.time?e.time+' ':''} ${e.title}</div>`).join('');
     const moreHTML=dayEvents.length>maxShow?`<div style="font-size:10px;color:var(--text3)">+${dayEvents.length-maxShow} more</div>`:'';
@@ -2824,7 +2847,7 @@ function renderDropCalendar(){
     const dayDate=new Date(dropCalYear,dropCalMonth,d);dayDate.setHours(0,0,0,0);
     const isToday=dayDate.getTime()===today.getTime();
     const dayEvents=events.filter(e=>e.date===dateStr).sort((a,b)=>({'overdue':0,'today':1,'meeting':2,'broker':3,'property':4}[a.type]||5)-({'overdue':0,'today':1,'meeting':2,'broker':3,'property':4}[b.type]||5));
-    const numStyle=isToday?'background:var(--green);color:#fff;border-radius:50%;width:20px;height:20px;display:inline-flex;align-items:center;justify-content:center;font-weight:600;font-size:11px':'font-size:11px;font-weight:500;color:var(--text1)';
+    const numStyle=isToday?'background:var(--green);color:#14210A;border-radius:50%;width:20px;height:20px;display:inline-flex;align-items:center;justify-content:center;font-weight:600;font-size:11px':'font-size:11px;font-weight:500;color:var(--text1)';
     const evHTML=dayEvents.slice(0,2).map(e=>'<div class="cal-event ev-'+e.type+'" style="font-size:9px;padding:1px 4px;margin-bottom:1px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">'+e.title+'</div>').join('');
     const moreHTML=dayEvents.length>2?'<div style="font-size:9px;color:var(--text3)">+'+(dayEvents.length-2)+'</div>':'';
     html+='<div style="background:'+(isToday?'var(--green-l)':'var(--surface)')+';min-height:56px;padding:4px;cursor:pointer;display:flex;flex-direction:column;gap:2px" onclick="closeCalDropdown();openDayModal(\"'+dateStr+'\")">'; 
