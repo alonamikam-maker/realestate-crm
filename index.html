@@ -570,6 +570,26 @@ span[style*="border-radius:100px"]:not(.chip) i{font-size:13px !important;}
 .cc-stack .cc-val{font-size:15.5px !important;min-width:84px !important;}
 .cc-stack .cc-inp{width:90px !important;min-width:90px !important;}
 .cc-stack b{font-size:14.5px !important;}
+
+/* Pip chat bubble */
+#pip-fab{position:fixed;right:24px;bottom:24px;width:58px;height:58px;border-radius:999px;background:var(--green);color:#14210A;border:none;cursor:pointer;font-size:26px;box-shadow:0 8px 24px rgba(0,0,0,.25);z-index:9000;display:flex;align-items:center;justify-content:center;}
+#pip-panel{position:fixed;right:24px;bottom:24px;width:380px;max-width:calc(100vw - 32px);height:560px;max-height:calc(100vh - 48px);background:#fff;border-radius:16px;box-shadow:0 20px 60px rgba(0,0,0,.3);display:none;flex-direction:column;overflow:hidden;z-index:9001;font-family:inherit;}
+#pip-panel.open{display:flex;}
+.pip-hd{padding:14px 16px;background:#1A1A1A;color:#F2F2EE;display:flex;align-items:center;gap:10px;}
+.pip-hd .pip-av{width:30px;height:30px;border-radius:999px;background:var(--green);color:#14210A;display:flex;align-items:center;justify-content:center;}
+.pip-hd .pip-t{flex:1;line-height:1.2;font-weight:800;font-size:15px;}.pip-hd small{display:block;font-weight:500;font-size:12px;color:#B5B5B5;}
+.pip-hd button{background:none;border:none;color:#F2F2EE;cursor:pointer;font-size:16px;font-family:inherit;font-weight:700;}
+#pip-msgs{flex:1;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:10px;}
+.pip-m{max-width:80%;padding:9px 13px;border-radius:14px;font-size:14px;font-weight:600;line-height:1.35;white-space:pre-wrap;word-break:break-word;}
+.pip-m.me{align-self:flex-end;background:var(--green);color:#14210A;}
+.pip-m.sys{align-self:flex-start;background:#F1F1F1;color:#1A1A1A;}
+.pip-m.err{align-self:flex-start;background:#FBE3E0;color:#C0392B;}
+.pip-bar{padding:12px 14px;border-top:1px solid var(--border);display:flex;gap:8px;align-items:center;}
+#pip-in{flex:1;height:42px;border:2px solid var(--green);border-radius:999px;padding:0 16px;font-size:14px;font-weight:600;font-family:inherit;outline:none;}
+.pip-b{width:42px;height:42px;border-radius:999px;border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0;}
+#pip-mic{background:#1A1A1A;color:#fff;}#pip-mic.rec{background:#C0392B;animation:pipp 1s infinite;}
+#pip-send{background:var(--green);color:#14210A;font-weight:800;}
+@keyframes pipp{50%{opacity:.55}}
 </style>
 </head>
 <body>
@@ -1951,6 +1971,30 @@ function renderStats(){
   `;
 }
 
+
+// ── Follow-up reschedule / remove (dashboard)
+const FU_PATH={broker:'brokers',property:'properties',seller:'sellers'};
+function fuChip(item,st,cl){
+  const col=st==='overdue'?'background:#FBE3E0;color:#B03A2E':st==='today'?'background:#E4EFD0;color:#3F6B10':'background:#F1F1F1;color:#4B4B4B';
+  return `<button onclick="fuMenu('${item._kind}','${item.id}',event)" style="${col};border:none;border-radius:100px;padding:4px 11px;font-size:12.5px;font-weight:700;font-family:inherit;cursor:pointer;display:inline-flex;align-items:center;gap:4px">${cl}<i class="ti ti-chevron-down" style="font-size:11px"></i></button>`;
+}
+function fuX(item){
+  return `<button onclick="fuRemove('${item._kind}','${item.id}',event)" title="Remove follow-up" style="background:none;border:none;color:#9A9A9A;font-size:18px;line-height:1;cursor:pointer;padding:4px 8px;font-family:inherit">&#10005;</button>`;
+}
+function fuIso(n){const d=new Date();d.setDate(d.getDate()+n);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');}
+function fuClose(){const m=document.getElementById('fu-menu');if(m)m.remove();}
+function fuSet(kind,id,date){db.ref(FU_PATH[kind]+'/'+id).update({reminder:date}).then(()=>{showToast('Follow-up moved');fuClose();});}
+function fuRemove(kind,id,ev){ev.stopPropagation();db.ref(FU_PATH[kind]+'/'+id).update({reminder:'',reminderNote:''}).then(()=>showToast('Follow-up removed'));}
+function fuMenu(kind,id,ev){
+  ev.stopPropagation();fuClose();
+  const r=ev.currentTarget.getBoundingClientRect();
+  const m=document.createElement('div');m.id='fu-menu';
+  m.style.cssText=`position:fixed;left:${Math.min(r.left,window.innerWidth-210)}px;top:${r.bottom+6}px;width:200px;background:#fff;border:1px solid var(--border);border-radius:10px;box-shadow:0 12px 32px rgba(0,0,0,.2);overflow:hidden;z-index:9500;font-size:13px;font-weight:700`;
+  const opt=(t,d)=>`<div onclick="fuSet('${kind}','${id}','${fuIso(d)}')" style="padding:9px 14px;cursor:pointer" onmouseover="this.style.background='#F6F6F6'" onmouseout="this.style.background=''">${t}</div>`;
+  m.innerHTML=opt('Today',0)+opt('Tomorrow',1)+opt('In 2 days',2)+opt('In 3 days',3)+`<div style="padding:9px 14px;border-top:1px solid var(--border)" onclick="event.stopPropagation()">Pick a date<input type="date" style="display:block;width:100%;margin-top:6px;font-family:inherit;font-weight:600;padding:6px" onchange="if(this.value)fuSet('${kind}','${id}',this.value)"></div>`;
+  document.body.appendChild(m);
+  setTimeout(()=>document.addEventListener('click',function h(e){if(!m.contains(e.target)){fuClose();document.removeEventListener('click',h);}}),0);
+}
 function renderDashboard(){setTimeout(()=>{renderDashCalendar();renderDashUpcoming();},50);
   const today2=new Date();today2.setHours(0,0,0,0);
   const in2days=new Date(today2.getTime()+2*86400000);
@@ -1990,27 +2034,27 @@ function renderDashboard(){setTimeout(()=>{renderDashCalendar();renderDashUpcomi
       return`<div class="act-row" style="cursor:pointer" onclick="scrollToBroker('${item.id}')">
         <div class="av" style="width:32px;height:32px;font-size:11px">${initials(item.name)}</div>
         <div style="flex:1;min-width:0">
-          <div style="display:flex;align-items:center;gap:7px;flex-wrap:wrap"><span style="font-size:13px;font-weight:600">${item.name}</span><span class="chip ${cc}"><i class="ti ti-bell" style="font-size:10px"></i>${cl}</span>${ownerName2?`<span style="font-size:10px;background:${ownerName2==='Alon'?'#E4EFD0':'#EFF6FF'};color:${ownerName2==='Alon'?'#7BA337':'#1E40AF'};padding:1px 7px;border-radius:100px;font-weight:500;margin-left:auto">${ownerName2}</span>`:''}</div>
+          <div style="display:flex;align-items:center;gap:7px;flex-wrap:wrap"><span style="font-size:13px;font-weight:600">${item.name}</span>${fuChip(item,s,cl)}${ownerName2?`<span style="font-size:10px;background:${ownerName2==='Alon'?'#E4EFD0':'#EFF6FF'};color:${ownerName2==='Alon'?'#7BA337':'#1E40AF'};padding:1px 7px;border-radius:100px;font-weight:500;margin-left:auto">${ownerName2}</span>`:''}</div>
           ${item.reminderNote?`<div style="font-size:11px;color:var(--text3);margin-top:2px">${item.reminderNote}</div>`:''}
           ${prop?`<div class="linked"><i class="ti ti-building" style="font-size:11px"></i>${prop.address}</div>`:''}
-        </div></div>`;
+        </div>${fuX(item)}</div>`;
     } else if(isSeller){
       return`<div class="act-row" style="cursor:pointer" onclick="scrollToSeller('${item.id}')">
         <div class="av" style="width:32px;height:32px;font-size:11px;background:#FEF9C3;color:#713F12;border-color:rgba(202,138,4,0.2)">${initials(item.name)}</div>
         <div style="flex:1;min-width:0">
-          <div style="display:flex;align-items:center;gap:7px;flex-wrap:wrap"><span style="font-size:13px;font-weight:600">${item.name}</span><span class="chip ${cc}"><i class="ti ti-bell" style="font-size:10px"></i>${cl}</span><span style="font-size:10px;background:#FEF9C3;color:#713F12;padding:1px 7px;border-radius:100px;font-weight:500">Seller</span>${item.addedBy?`<span style="font-size:10px;background:${item.addedBy==='Alon'?'#E4EFD0':'#EFF6FF'};color:${item.addedBy==='Alon'?'#7BA337':'#1E40AF'};padding:1px 7px;border-radius:100px;font-weight:500;margin-left:auto">${item.addedBy}</span>`:''}</div>
+          <div style="display:flex;align-items:center;gap:7px;flex-wrap:wrap"><span style="font-size:13px;font-weight:600">${item.name}</span>${fuChip(item,s,cl)}<span style="font-size:10px;background:#FEF9C3;color:#713F12;padding:1px 7px;border-radius:100px;font-weight:500">Seller</span>${item.addedBy?`<span style="font-size:10px;background:${item.addedBy==='Alon'?'#E4EFD0':'#EFF6FF'};color:${item.addedBy==='Alon'?'#7BA337':'#1E40AF'};padding:1px 7px;border-radius:100px;font-weight:500;margin-left:auto">${item.addedBy}</span>`:''}</div>
           ${item.reminderNote?`<div style="font-size:11px;color:var(--text3);margin-top:2px">${item.reminderNote}</div>`:''}
           ${item.address?`<div class="linked"><i class="ti ti-building" style="font-size:11px"></i>${item.address}</div>`:''}
-        </div></div>`;
+        </div>${fuX(item)}</div>`;
     } else {
       const broker=item.brokerId?state.brokers[item.brokerId]:null;
       return`<div class="act-row" style="cursor:pointer" onclick="scrollToProperty('${item.id}')">
         <div class="act-dot" style="width:32px;height:32px"><i class="ti ti-building" style="font-size:14px"></i></div>
         <div style="flex:1;min-width:0">
-          <div style="display:flex;align-items:center;gap:7px;flex-wrap:wrap"><span style="font-size:13px;font-weight:600">${item.address}</span><span class="chip ${cc}"><i class="ti ti-bell" style="font-size:10px"></i>${cl}</span>${item.addedBy?`<span style="font-size:10px;background:${item.addedBy==='Alon'?'#E4EFD0':'#EFF6FF'};color:${item.addedBy==='Alon'?'#7BA337':'#1E40AF'};padding:1px 7px;border-radius:100px;font-weight:500;margin-left:auto">${item.addedBy}</span>`:''}</div>
+          <div style="display:flex;align-items:center;gap:7px;flex-wrap:wrap"><span style="font-size:13px;font-weight:600">${item.address}</span>${fuChip(item,s,cl)}${item.addedBy?`<span style="font-size:10px;background:${item.addedBy==='Alon'?'#E4EFD0':'#EFF6FF'};color:${item.addedBy==='Alon'?'#7BA337':'#1E40AF'};padding:1px 7px;border-radius:100px;font-weight:500;margin-left:auto">${item.addedBy}</span>`:''}</div>
           ${item.reminderNote?`<div style="font-size:11px;color:var(--text3);margin-top:2px">${item.reminderNote}</div>`:''}
           ${broker?`<div class="linked"><i class="ti ti-user" style="font-size:11px"></i>${broker.name}</div>`:''}
-        </div></div>`;
+        </div>${fuX(item)}</div>`;
     }
   }).join('');
   const acts=[...bArr().map(b=>({...b,_t:'broker'})),...pArr().map(p=>({...p,_t:'property'}))].filter(x=>x.createdAt).sort((a,b)=>b.createdAt-a.createdAt).slice(0,6);
@@ -3386,6 +3430,44 @@ db.ref('meta/quo_import_done').once('value', snap => {
 });
 
 ccRecalc();
+</script>
+
+<button id="pip-fab" onclick="pipToggle(true)" title="Pip">&#10022;</button>
+<div id="pip-panel"><div class="pip-hd"><span class="pip-av">&#10022;</span><div class="pip-t">Pip<small>Your CRM agent</small></div><button id="pip-lang" onclick="pipLang()" title="Voice language">EN</button><button onclick="pipToggle(false)">&#10005;</button></div>
+<div id="pip-msgs"></div>
+<div class="pip-bar"><input id="pip-in" placeholder="Message Pip..." onkeydown="if(event.key==='Enter')pipSend()"><button class="pip-b" id="pip-mic" onclick="pipMic()" title="Dictate">&#127908;</button><button class="pip-b" id="pip-send" onclick="pipSend()">&#10148;</button></div></div>
+
+<script>
+const PIP_URL='https://realestate-crm-nine.vercel.app/api/send-to-pip';
+let pipRec=null,pipLangCode=(localStorage.getItem('pipLang')||'en-US');
+function pipToggle(o){document.getElementById('pip-panel').classList.toggle('open',o);document.getElementById('pip-fab').style.display=o?'none':'flex';if(o){document.getElementById('pip-in').focus();}}
+function pipAdd(t,c){const m=document.getElementById('pip-msgs'),d=document.createElement('div');d.className='pip-m '+c;d.textContent=t;m.appendChild(d);m.scrollTop=m.scrollHeight;return d;}
+function pipLang(){pipLangCode=pipLangCode==='en-US'?'he-IL':'en-US';localStorage.setItem('pipLang',pipLangCode);document.getElementById('pip-lang').textContent=pipLangCode==='en-US'?'EN':'\u05e2\u05d1';}
+document.getElementById('pip-lang').textContent=pipLangCode==='en-US'?'EN':'\u05e2\u05d1';
+function pipMic(){
+  const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+  const btn=document.getElementById('pip-mic');
+  if(!SR){pipAdd('Voice dictation is not supported in this browser. Use Chrome or Safari.','err');return;}
+  if(pipRec){pipRec.stop();return;}
+  const r=new SR();r.lang=pipLangCode;r.interimResults=true;r.continuous=true;pipRec=r;btn.classList.add('rec');
+  const inp=document.getElementById('pip-in');const base=inp.value?inp.value+' ':'';
+  r.onresult=e=>{let t='';for(const x of e.results)t+=x[0].transcript;inp.value=base+t;};
+  r.onerror=e=>{pipAdd('Mic error: '+e.error,'err');};
+  r.onend=()=>{btn.classList.remove('rec');pipRec=null;};
+  r.start();
+}
+async function pipSend(){
+  const inp=document.getElementById('pip-in');const text=inp.value.trim();if(!text)return;
+  if(pipRec)pipRec.stop();
+  inp.value='';pipAdd(text,'me');
+  const st=pipAdd('Sending...','sys');
+  try{
+    const email=(firebase.auth().currentUser&&firebase.auth().currentUser.email)||'';
+    const r=await fetch(PIP_URL,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({request:text,sent_by:email,page:(document.querySelector('.tab-content.active')||{}).id||''})});
+    const j=await r.json().catch(()=>({}));
+    if(r.ok&&j.ok){st.textContent='Sent to Pip \u2713';}else{st.className='pip-m err';st.textContent=(j.error||('Error '+r.status));}
+  }catch(e){st.className='pip-m err';st.textContent='Could not reach the server: '+e.message;}
+}
 </script>
 </body>
 </html>
