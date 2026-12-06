@@ -409,7 +409,17 @@ select{width:auto;cursor:pointer;}
   .tab-btn.active i{color:var(--green-m);}
   .tab-btn .tab-badge{margin-left:auto;}
   .cal-dropdown{left:252px;right:auto;top:16px;transform-origin:top left;}
-  .page{max-width:1180px;padding:32px;}
+  .page{max-width:none;padding:24px 32px;}
+  #tab-dashboard .page{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);column-gap:18px;align-items:start;}
+  #tab-dashboard .page>*{margin-top:0 !important;margin-bottom:18px !important;min-width:0;}
+  #tab-dashboard .page>.page-hd,#tab-dashboard .page>.stats,#tab-dashboard .page>div:last-child{grid-column:1/-1;}
+  #tab-dashboard .page>.stats{margin-bottom:18px;}
+  #tab-dashboard .page>.dash-grid{grid-column:2;grid-row:3 / span 2;grid-template-columns:1fr;gap:18px;margin:0 !important;}
+  #tab-dashboard .page>#unanswered-panel{grid-column:1;}
+  #tab-dashboard .page>.panel:not(#unanswered-panel){grid-column:1;}
+  #tab-dashboard .page>div.panel:last-child{grid-column:1/-1 !important;}
+  #brokers-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(400px,1fr));gap:14px;align-items:start;}
+  #brokers-list>*{margin:0 !important;min-width:0;}
 }
 .page-title{font-size:22px;font-weight:700;letter-spacing:-0.01em;}
 .card{border-radius:12px;}
