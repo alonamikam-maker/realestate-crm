@@ -70,30 +70,49 @@ function matchBrokerByPhone(brokers, phoneNumber) {
   return null;
 }
 
-function generateId() {
-  return Date.now().toString(36) + Math.random().toString(36).slice(2);
+// Seller category codes in a contact name, e.g. "Dave seller STL"
+const SELLER_CODES = { STL: 'speed-to-lead', PL: 'property-leads', JL: 'jerry-leads', CC: 'cold-calling' };
+function detectSellerCat(name) {
+  const words = String(name || '').toUpperCase().replace(/[^A-Z0-9]+/g, ' ').split(' ');
+  for (const w of words) { if (SELLER_CODES[w]) return SELLER_CODES[w]; }
+  return '';
 }
 
-function matchSenderByNumber(fromNumber) {
-  if (!fromNumber) return null;
-  const clean = cleanPhone(fromNumber);
-  const senders = {
-    Alon: cleanPhone(process.env.OPENPHONE_FROM_ALON || ''),
-    Niv: cleanPhone(process.env.OPENPHONE_FROM_NIV || '')
-  };
-  for (const [name, num] of Object.entries(senders)) {
-    if (num && num === clean) return name;
+// Create the seller (or tag the existing one with the same phone). Returns the action taken.
+async function upsertSeller(sellers, name, phone, category) {
+  const existing = matchBrokerByPhone(sellers, phone);
+  if (existing) {
+    if (!existing.category) await firebaseRequest('PATCH', `/sellers/${existing.id}`, { category });
+    return { action: existing.category ? 'exists' : 'categorized', sellerId: existing.id };
   }
-  return null;
+  const sellerId = generateId();
+  const data = { name, phone, category, pipelineStatus: 'new', addedBy: 'Alon', createdAt: Date.now() };
+  await firebaseRequest('PUT', `/sellers/${sellerId}`, data);
+  sellers[sellerId] = data;
+  return { action: 'created', sellerId };
+}
+
+function formatTranscript(dialogue, brokerName) {
+  if (!Array.isArray(dialogue) || !dialogue.length) return '';
+  return dialogue.map(d => {
+    const who = d.userId ? 'Maple' : (brokerName || 'Caller');
+    return `${who}: ${d.content || ''}`;
+  }).join('\n');
+}
+
+function generateId() {
+  return Date.now().toString(36) + Math.random().toString(36).slice(2);
 }
 
 // ── One-time import of all Quo contacts ──────────────────────
 async function runQuoImport() {
   try {
     console.log('Starting Quo contacts import...');
+    // Set flag immediately to prevent duplicate runs
     await firebaseRequest('PUT', '/meta/quo_import_done', true);
 
     const brokers = await firebaseRequest('GET', '/brokers') || {};
+    const sellersAll = await firebaseRequest('GET', '/sellers') || {};
     let page = null;
     let imported = 0;
     let skipped = 0;
@@ -103,7 +122,6 @@ async function runQuoImport() {
       console.log('Fetching:', url);
       const res = await quoRequest(url);
       console.log('Response keys:', Object.keys(res));
-      console.log('Full response:', JSON.stringify(res));
       if(res.message||res.errors){console.log('API ERROR:',res.message||JSON.stringify(res.errors));return {imported:0,skipped:0,error:res.message};}
       console.log('Data length:', res.data?.length, 'Total:', res.total);
       if(res.data?.[0])console.log('FIRST CONTACT:', JSON.stringify({name:res.data[0].name,firstName:res.data[0].firstName,defaultFields:res.data[0].defaultFields,phoneNumbers:res.data[0].phoneNumbers?.slice(0,1)}));
@@ -114,13 +132,19 @@ async function runQuoImport() {
         const name = contact.defaultFields?.firstName ? `${contact.defaultFields.firstName} ${contact.defaultFields.lastName||''}`.trim() : (contact.name || (contact.firstName ? `${contact.firstName} ${contact.lastName||''}`.trim() : null));
         if (!name) { skipped++; continue; }
 
+        // Get first phone number
         const phoneObj = contact.defaultFields?.phoneNumbers?.[0] || contact.phoneNumbers?.[0];
         const phone = phoneObj?.value || phoneObj?.phoneNumber || '';
         if (!phone) { skipped++; continue; }
 
+        const importCat = detectSellerCat(name);
+        if (importCat) { await upsertSeller(sellersAll, name, phone, importCat); imported++; continue; }
+
+        // Check if broker already exists by phone
         const existing = matchBrokerByPhone(brokers, phone);
         if (existing) { skipped++; continue; }
 
+        // Create broker card
         const brokerId = generateId();
         const brokerData = {
           name,
@@ -133,6 +157,7 @@ async function runQuoImport() {
         await firebaseRequest('PUT', `/brokers/${brokerId}`, brokerData);
         brokers[brokerId] = brokerData;
 
+        // Import notes if any
         if (contact.notes) {
           const noteId = generateId();
           await firebaseRequest('PUT', `/notes/${noteId}`, {
@@ -153,17 +178,20 @@ async function runQuoImport() {
     return { imported, skipped };
   } catch (err) {
     console.error('Import error:', err);
+    // Reset flag so it can retry
     await firebaseRequest('PUT', '/meta/quo_import_done', false);
     throw err;
   }
 }
 
 module.exports = async (req, res) => {
+  // CORS headers
   res.setHeader('Access-Control-Allow-Origin', '*');
   res.setHeader('Access-Control-Allow-Methods', 'GET, POST, OPTIONS');
   res.setHeader('Access-Control-Allow-Headers', 'Content-Type');
   if (req.method === 'OPTIONS') return res.status(200).end();
 
+  // ── Manual import trigger (GET request)
   if (req.method === 'GET' && req.query?.action === 'import') {
     try {
       const result = await runQuoImport();
@@ -184,7 +212,9 @@ module.exports = async (req, res) => {
 
     const brokers = await firebaseRequest('GET', '/brokers') || {};
 
+    // ── contact.updated — ongoing sync (also fires on create)
     if (type === 'contact.updated') {
+      // Handle both v1 (defaultFields) and v3 (firstName + fields.Phone) API formats
       const firstName = data.firstName || data.defaultFields?.firstName || '';
       const lastName = data.lastName || data.defaultFields?.lastName || '';
       const name = (firstName + ' ' + lastName).trim() || data.name || null;
@@ -192,6 +222,15 @@ module.exports = async (req, res) => {
       console.log('contact.updated name:', name, 'phone:', phone);
       if (!name || !phone) return res.status(200).json({ success: true, skipped: true, reason: 'No name or phone' });
 
+      // Seller code in the name (STL / PL / JL / CC) -> goes to Sellers, not Agents
+      const sellerCat = detectSellerCat(name);
+      if (sellerCat) {
+        const sellers = await firebaseRequest('GET', '/sellers') || {};
+        const result = await upsertSeller(sellers, name, phone, sellerCat);
+        return res.status(200).json({ success: true, seller: true, category: sellerCat, ...result });
+      }
+
+      // Check for duplicate
       const existing = matchBrokerByPhone(brokers, phone);
       console.log('existing broker:', existing ? existing.name : 'none');
       if (existing) return res.status(200).json({ success: true, skipped: true, reason: 'Already exists: '+existing.name });
@@ -216,9 +255,11 @@ module.exports = async (req, res) => {
       return res.status(200).json({ success: true, brokerId, action: 'created' });
     }
 
+    // ── call.summary.completed
     if (type === 'call.summary.completed') {
-      const callId = data.callId || data.id;
-      const summary = data.summary || data.text || '';
+      const r = event?.data?.resource || data;
+      const callId = r.callId || r.id;
+      const summary = Array.isArray(r.summary) ? r.summary.join('\n') : (r.summary || r.text || '');
       if (!summary || !callId) return res.status(200).json({ success: true, skipped: true });
       const notes = await firebaseRequest('GET', '/notes');
       if (notes) {
@@ -232,8 +273,31 @@ module.exports = async (req, res) => {
       return res.status(200).json({ success: true, skipped: true });
     }
 
+    // ── call.transcript.completed
+    if (type === 'call.transcript.completed') {
+      const r = event?.data?.resource || data;
+      const callId = r.callId || r.id;
+      if (!callId || r.processingStatus === 'failed' || !r.dialogue) return res.status(200).json({ success: true, skipped: true });
+      const notes = await firebaseRequest('GET', '/notes');
+      let target = null;
+      for (const [noteId, note] of Object.entries(notes || {})) {
+        if (note.callId === callId) { target = { noteId, note }; break; }
+      }
+      const brokerName = target ? (brokers[target.note.brokerId]?.name || '') : '';
+      const transcript = formatTranscript(r.dialogue, brokerName);
+      if (!transcript) return res.status(200).json({ success: true, skipped: true });
+      if (target) {
+        await firebaseRequest('PATCH', `/notes/${target.noteId}`, { transcript });
+        return res.status(200).json({ success: true, updated: target.noteId });
+      }
+      // call note not created yet - park it, call.completed will attach it
+      await firebaseRequest('PUT', `/transcripts/${callId}`, transcript);
+      return res.status(200).json({ success: true, parked: callId });
+    }
+
     let note = null;
 
+    // ── call.completed
     if (type === 'call.completed') {
       const from = data.from;
       const to = Array.isArray(data.to) ? data.to[0] : data.to;
@@ -261,6 +325,7 @@ module.exports = async (req, res) => {
       }
     }
 
+    // ── call.missed
     if (type === 'call.missed') {
       const from = data.from;
       const callId = data.id;
@@ -276,6 +341,7 @@ module.exports = async (req, res) => {
       }
     }
 
+    // ── message.received / message.delivered
     if (type === 'message.received' || type === 'message.delivered') {
       const from = data.from;
       const to = Array.isArray(data.to) ? data.to[0] : data.to;
@@ -284,12 +350,11 @@ module.exports = async (req, res) => {
       const lookupPhone = direction === 'incoming' ? from : to;
       const broker = matchBrokerByPhone(brokers, lookupPhone);
       if (broker) {
-        const senderName = direction === 'outgoing' ? matchSenderByNumber(from) : null;
         note = {
           id: generateId(), brokerId: broker.id,
           type: 'sms', direction,
           phone: lookupPhone, text: body, smsBody: body,
-          createdBy: senderName || 'OpenPhone', createdById: senderName ? senderName.toLowerCase() : 'openphone',
+          createdBy: 'OpenPhone', createdById: 'openphone',
           createdAt: Date.now(), readBy: {}
         };
       }
@@ -304,6 +369,10 @@ module.exports = async (req, res) => {
         }
       }
       if (linkedPropertyIds.length > 0) note.propertyIds = linkedPropertyIds;
+      if (note.callId) {
+        const parked = await firebaseRequest('GET', `/transcripts/${note.callId}`);
+        if (parked) { note.transcript = parked; await firebaseRequest('DELETE', `/transcripts/${note.callId}`); }
+      }
       await firebaseRequest('PUT', `/notes/${note.id}`, note);
       return res.status(200).json({ success: true, noteId: note.id, brokerId: note.brokerId });
     }
