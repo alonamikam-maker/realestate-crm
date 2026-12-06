@@ -6,11 +6,11 @@
 <title>Maple Holdings CRM</title>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@2.44.0/tabler-icons.min.css" />
 <style>
 :root{
-  --green:#7BA337;--green-l:#E4EFD0;--green-m:#A9C97A;--green-d:#3A6417;
+  --green:#7BA337;--green-l:#E4EFD0;--green-m:#A9C97A;--green-d:#7BA337;
   --bg:#F1F1F1;--surface:#FFFFFF;--surface2:#F9FAFB;
   --text1:#111827;--text2:#6B7280;--text3:#9CA3AF;
   --border:#E5E7EB;--border2:#D1D5DB;
@@ -19,7 +19,7 @@
   --shadow-md:0 4px 16px rgba(0,0,0,0.09),0 2px 4px rgba(0,0,0,0.04);
 }
 *{box-sizing:border-box;margin:0;padding:0;}
-body{font-family:'Inter',system-ui,sans-serif;background:var(--bg);color:var(--text1);min-height:100vh;}
+body{font-family:'Plus Jakarta Sans',system-ui,sans-serif;background:var(--bg);color:var(--text1);min-height:100vh;}
 .topbar{background:var(--surface);border-bottom:1px solid var(--border);padding:0 28px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;position:sticky;top:0;z-index:50;box-shadow:var(--shadow);}
 .topbar-brand{display:flex;align-items:center;gap:10px;padding:14px 0;}
 .brand-icon{width:32px;height:32px;background:var(--green);border-radius:8px;display:flex;align-items:center;justify-content:center;}
@@ -359,7 +359,7 @@ select{width:auto;cursor:pointer;}
 .cal-events{display:flex;flex-direction:column;gap:2px;flex:1;}
 .cal-event{font-size:10px;font-weight:500;padding:2px 6px;border-radius:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:pointer;}
 .cal-event.ev-broker{background:#EFF6FF;color:#1E40AF;}
-.cal-event.ev-property{background:#E4EFD0;color:#3A6417;}
+.cal-event.ev-property{background:#E4EFD0;color:#7BA337;}
 .cal-event.ev-meeting{background:#F5F3FF;color:#4C1D95;}
 .cal-event.ev-overdue{background:#FEF2F2;color:#991B1B;}
 .cal-event.ev-today{background:var(--green);color:#14210A;}
@@ -424,6 +424,31 @@ select{width:auto;cursor:pointer;}
 .page-title{font-size:22px;font-weight:700;letter-spacing:-0.01em;}
 .card{border-radius:12px;}
 .stat{border-radius:12px;}
+
+/* ===== F4 + Plus Jakarta Sans ===== */
+body{font-size:15px;}
+.page-title{font-size:28px;font-weight:700;letter-spacing:-0.02em;}
+.page-sub{font-size:15px;color:var(--text2);}
+.panel-hd{padding:16px 20px 12px;border-bottom:1px solid var(--border);}
+.panel-hd-title{font-size:17px;font-weight:700;letter-spacing:-0.01em;}
+.panel-hd i{color:var(--text2);}
+input,textarea,select{font-size:14px;}
+.btn{font-size:14px;font-weight:600;}.btn-sm{font-size:13px;}
+.btn-primary:hover{background:var(--green);filter:brightness(0.93);}
+.stats{gap:0;background:var(--surface);border:1px solid var(--border);border-top:4px solid var(--green);border-radius:12px;overflow:hidden;margin-bottom:18px;}
+.stat{border:0;border-radius:0;box-shadow:none;border-left:1px solid var(--border);padding:20px 26px;}
+.stat:first-child{border-left:0;}
+.stat-icon{display:none;}
+.stat>div:last-child{display:flex;flex-direction:column;}
+.stat-lbl{order:-1;font-size:14px;font-weight:600;color:var(--text2);margin:0 0 4px;}
+.stat-val{font-size:38px;font-weight:700;letter-spacing:-0.02em;line-height:1.1;}
+.stat-val[style*="var(--green)"]{color:var(--text1) !important;}
+.stat-sub{font-size:13px;color:var(--text2);}
+.tab-badge{background:#FBE9E7;color:#C0392B;font-weight:700;}
+.av,.act-dot{background:var(--green);border:0;color:#14210A;}
+.act-dot i,.av i{color:#14210A;}
+.act-row,.panel b,.panel strong{font-weight:600;}
+.panel-body{padding:6px 12px;}
 </style>
 </head>
 <body>
@@ -1452,7 +1477,7 @@ const pSLbl={active:'Active',pending:'Pending',uc:'UC',offer_sent:'Offer Sent',r
 const bSCls={active:'bg-green',waiting:'bg-amber',done:'bg-gray'};
 const pSCls={active:'bg-green',pending:'bg-amber',uc:'bg-blue',offer_sent:'bg-purple',rejected:'bg-red',follow_up:'bg-teal'};
 const tIcon={SFR:'ti-home',MFR:'ti-building',commercial:'ti-briefcase',land:'ti-map'};
-const userColors={alon:{bg:'#E4EFD0',color:'#3A6417'},niv:{bg:'#EFF6FF',color:'#1E40AF'}};
+const userColors={alon:{bg:'#F3F3F3',color:'#1A1A1A'},niv:{bg:'#F3F3F3',color:'#1A1A1A'}};
 
 // ── Tasks
 let openTaskModalFor=null;
@@ -1467,7 +1492,7 @@ function styleTaskAssignBtns(){
     const isAlon=btn.dataset.person==='Alon';
     const active=btn.dataset.person===openTaskModalFor;
     btn.style.border=active?(isAlon?'1.5px solid #C0DD97':'1.5px solid #B5D4F4'):'1.5px solid var(--border2)';
-    btn.style.background=active?(isAlon?'#EAF3DE':'#E6F1FB'):'var(--surface)';
+    btn.style.background=active?(isAlon?'#F3F3F3':'#F3F3F3'):'var(--surface)';
     btn.style.color=active?(isAlon?'#3B6D11':'#185FA5'):'var(--text2)';
   });
 }
@@ -1545,8 +1570,8 @@ function renderTasksPanel(){
   const el=document.getElementById('tasks-panel-body');
   if(!el)return;
   const people=[
-    {id:'alon',name:'Alon',bg:'#E4EFD0',color:'#3A6417'},
-    {id:'niv',name:'Niv',bg:'#EFF6FF',color:'#1E40AF'}
+    {id:'alon',name:'Alon',bg:'#F3F3F3',color:'#1A1A1A'},
+    {id:'niv',name:'Niv',bg:'#F3F3F3',color:'#1A1A1A'}
   ];
   el.innerHTML=people.map((person,idx)=>{
     const todo=tArr().filter(t=>t.assignedTo===person.name&&t.status==='pending').sort((a,b)=>(b.createdAt||0)-(a.createdAt||0));
@@ -1825,7 +1850,7 @@ function renderDashboard(){setTimeout(()=>{renderDashCalendar();renderDashUpcomi
       return`<div class="act-row" style="cursor:pointer" onclick="switchTab('brokers');setTimeout(()=>openBrokerModal('${item.id}'),120)">
         <div class="av" style="width:32px;height:32px;font-size:11px">${initials(item.name)}</div>
         <div style="flex:1;min-width:0">
-          <div style="display:flex;align-items:center;gap:7px;flex-wrap:wrap"><span style="font-size:13px;font-weight:600">${item.name}</span><span class="chip ${cc}"><i class="ti ti-bell" style="font-size:10px"></i>${cl}</span>${ownerName2?`<span style="font-size:10px;background:${ownerName2==='Alon'?'#E4EFD0':'#EFF6FF'};color:${ownerName2==='Alon'?'#3A6417':'#1E40AF'};padding:1px 7px;border-radius:100px;font-weight:500;margin-left:auto">${ownerName2}</span>`:''}</div>
+          <div style="display:flex;align-items:center;gap:7px;flex-wrap:wrap"><span style="font-size:13px;font-weight:600">${item.name}</span><span class="chip ${cc}"><i class="ti ti-bell" style="font-size:10px"></i>${cl}</span>${ownerName2?`<span style="font-size:10px;background:${ownerName2==='Alon'?'#E4EFD0':'#EFF6FF'};color:${ownerName2==='Alon'?'#7BA337':'#1E40AF'};padding:1px 7px;border-radius:100px;font-weight:500;margin-left:auto">${ownerName2}</span>`:''}</div>
           ${item.reminderNote?`<div style="font-size:11px;color:var(--text3);margin-top:2px">${item.reminderNote}</div>`:''}
           ${prop?`<div class="linked"><i class="ti ti-building" style="font-size:11px"></i>${prop.address}</div>`:''}
         </div></div>`;
@@ -1833,7 +1858,7 @@ function renderDashboard(){setTimeout(()=>{renderDashCalendar();renderDashUpcomi
       return`<div class="act-row" style="cursor:pointer" onclick="switchTab('sellers');setTimeout(()=>scrollToSeller('${item.id}'),120)">
         <div class="av" style="width:32px;height:32px;font-size:11px;background:#FEF9C3;color:#713F12;border-color:rgba(202,138,4,0.2)">${initials(item.name)}</div>
         <div style="flex:1;min-width:0">
-          <div style="display:flex;align-items:center;gap:7px;flex-wrap:wrap"><span style="font-size:13px;font-weight:600">${item.name}</span><span class="chip ${cc}"><i class="ti ti-bell" style="font-size:10px"></i>${cl}</span><span style="font-size:10px;background:#FEF9C3;color:#713F12;padding:1px 7px;border-radius:100px;font-weight:500">Seller</span>${item.addedBy?`<span style="font-size:10px;background:${item.addedBy==='Alon'?'#E4EFD0':'#EFF6FF'};color:${item.addedBy==='Alon'?'#3A6417':'#1E40AF'};padding:1px 7px;border-radius:100px;font-weight:500;margin-left:auto">${item.addedBy}</span>`:''}</div>
+          <div style="display:flex;align-items:center;gap:7px;flex-wrap:wrap"><span style="font-size:13px;font-weight:600">${item.name}</span><span class="chip ${cc}"><i class="ti ti-bell" style="font-size:10px"></i>${cl}</span><span style="font-size:10px;background:#FEF9C3;color:#713F12;padding:1px 7px;border-radius:100px;font-weight:500">Seller</span>${item.addedBy?`<span style="font-size:10px;background:${item.addedBy==='Alon'?'#E4EFD0':'#EFF6FF'};color:${item.addedBy==='Alon'?'#7BA337':'#1E40AF'};padding:1px 7px;border-radius:100px;font-weight:500;margin-left:auto">${item.addedBy}</span>`:''}</div>
           ${item.reminderNote?`<div style="font-size:11px;color:var(--text3);margin-top:2px">${item.reminderNote}</div>`:''}
           ${item.address?`<div class="linked"><i class="ti ti-building" style="font-size:11px"></i>${item.address}</div>`:''}
         </div></div>`;
@@ -1842,7 +1867,7 @@ function renderDashboard(){setTimeout(()=>{renderDashCalendar();renderDashUpcomi
       return`<div class="act-row" style="cursor:pointer" onclick="scrollToProperty('${item.id}')">
         <div class="act-dot" style="width:32px;height:32px"><i class="ti ti-building" style="font-size:14px"></i></div>
         <div style="flex:1;min-width:0">
-          <div style="display:flex;align-items:center;gap:7px;flex-wrap:wrap"><span style="font-size:13px;font-weight:600">${item.address}</span><span class="chip ${cc}"><i class="ti ti-bell" style="font-size:10px"></i>${cl}</span>${item.addedBy?`<span style="font-size:10px;background:${item.addedBy==='Alon'?'#E4EFD0':'#EFF6FF'};color:${item.addedBy==='Alon'?'#3A6417':'#1E40AF'};padding:1px 7px;border-radius:100px;font-weight:500;margin-left:auto">${item.addedBy}</span>`:''}</div>
+          <div style="display:flex;align-items:center;gap:7px;flex-wrap:wrap"><span style="font-size:13px;font-weight:600">${item.address}</span><span class="chip ${cc}"><i class="ti ti-bell" style="font-size:10px"></i>${cl}</span>${item.addedBy?`<span style="font-size:10px;background:${item.addedBy==='Alon'?'#E4EFD0':'#EFF6FF'};color:${item.addedBy==='Alon'?'#7BA337':'#1E40AF'};padding:1px 7px;border-radius:100px;font-weight:500;margin-left:auto">${item.addedBy}</span>`:''}</div>
           ${item.reminderNote?`<div style="font-size:11px;color:var(--text3);margin-top:2px">${item.reminderNote}</div>`:''}
           ${broker?`<div class="linked"><i class="ti ti-user" style="font-size:11px"></i>${broker.name}</div>`:''}
         </div></div>`;
@@ -2167,7 +2192,7 @@ function pReminderCard(p){
       <div style="display:flex;align-items:center;gap:6px;margin-bottom:2px"><i class="ti ti-building" style="font-size:13px;color:var(--green)"></i><span style="font-size:11px;font-weight:600;color:var(--text3);text-transform:uppercase;letter-spacing:0.05em">Property</span></div>
       <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
         <div class="r-name">${p.address}</div>
-        ${p.addedBy?`<span style="font-size:10px;background:${p.addedBy==='Alon'?'#E4EFD0':'#EFF6FF'};color:${p.addedBy==='Alon'?'#3A6417':'#1E40AF'};padding:1px 8px;border-radius:100px;font-weight:600">${p.addedBy}</span>`:''}
+        ${p.addedBy?`<span style="font-size:10px;background:${p.addedBy==='Alon'?'#E4EFD0':'#EFF6FF'};color:${p.addedBy==='Alon'?'#7BA337':'#1E40AF'};padding:1px 8px;border-radius:100px;font-weight:600">${p.addedBy}</span>`:''}
       </div>
       <div class="r-date"><i class="ti ti-calendar" style="font-size:12px"></i>${fmtDate(p.reminder)} · ${lbl}</div>
       ${p.reminderNote?`<div class="r-note">${p.reminderNote}</div>`:''}
@@ -2193,7 +2218,7 @@ function rCard(b){
     <div style="flex:1;min-width:0">
       <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
         <div class="r-name" onclick="scrollToBroker('${b.id}')" style="cursor:pointer;text-decoration:underline;text-underline-offset:2px">${b.name}${b.phone?` · <span style="font-weight:400;color:var(--text2);text-decoration:none">${b.phone}</span>`:''}</div>
-        ${ownerName?`<span style="font-size:10px;background:${ownerName==='Alon'?'#E4EFD0':'#EFF6FF'};color:${ownerName==='Alon'?'#3A6417':'#1E40AF'};padding:1px 8px;border-radius:100px;font-weight:600">${ownerName}</span>`:''}
+        ${ownerName?`<span style="font-size:10px;background:${ownerName==='Alon'?'#E4EFD0':'#EFF6FF'};color:${ownerName==='Alon'?'#7BA337':'#1E40AF'};padding:1px 8px;border-radius:100px;font-weight:600">${ownerName}</span>`:''}
       </div>
       <div class="r-date"><i class="ti ti-calendar" style="font-size:12px"></i>${fmtDate(b.reminder)} · ${lbl}</div>
       ${b.reminderNote?`<div class="r-note">${b.reminderNote}</div>`:''}
@@ -2484,7 +2509,7 @@ function renderSellers(){
             <select class="seller-status-pill ${statusCls}" onchange="updateSellerStatus('${s.id}',this.value);this.className='seller-status-pill '+(${JSON.stringify(sellerStatusClass)}[this.value]||'sps-new')">
               ${Object.entries(sellerStatusLabel).map(([v,l])=>`<option value="${v}"${(s.pipelineStatus||'new')===v?' selected':''}>${l}</option>`).join('')}
             </select>
-            ${s.addedBy?`<span style="font-size:11px;background:${s.addedBy==='Alon'?'#E4EFD0':'#EFF6FF'};color:${s.addedBy==='Alon'?'#3A6417':'#1E40AF'};padding:2px 8px;border-radius:100px;font-weight:500;display:inline-flex;align-items:center;gap:3px"><i class="ti ti-user" style="font-size:11px"></i>${s.addedBy}</span>`:''}
+            ${s.addedBy?`<span style="font-size:11px;background:${s.addedBy==='Alon'?'#E4EFD0':'#EFF6FF'};color:${s.addedBy==='Alon'?'#7BA337':'#1E40AF'};padding:2px 8px;border-radius:100px;font-weight:500;display:inline-flex;align-items:center;gap:3px"><i class="ti ti-user" style="font-size:11px"></i>${s.addedBy}</span>`:''}
             ${hasOverdue?`<span class="chip chip-red"><i class="ti ti-bell" style="font-size:10px"></i>${Math.abs(daysUntil(s.reminder))}d overdue</span>`:''}
           </div>
           <div style="display:flex;align-items:center;gap:14px;margin-top:5px;flex-wrap:wrap;font-size:12px;color:var(--text2)">
