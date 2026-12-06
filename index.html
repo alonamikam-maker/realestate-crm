@@ -418,8 +418,8 @@ select{width:auto;cursor:pointer;}
   #tab-dashboard .page>#unanswered-panel{grid-column:1;}
   #tab-dashboard .page>.panel:not(#unanswered-panel){grid-column:1;}
   #tab-dashboard .page>div.panel:last-child{grid-column:1/-1 !important;}
-  #brokers-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(400px,1fr));gap:14px;align-items:start;}
-  #brokers-list>*{margin:0 !important;min-width:0;}
+  #brokers-list,#sellers-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(400px,1fr));gap:14px;align-items:start;}
+  #brokers-list>*,#sellers-list>*{margin:0 !important;min-width:0;}
 }
 .page-title{font-size:22px;font-weight:700;letter-spacing:-0.01em;}
 .card{border-radius:12px;}
@@ -465,6 +465,14 @@ span[style*="border-radius:100px"]:not(.chip) i{color:inherit !important;}
 span[style*="border-radius:100px"]:not(.chip){font-size:13px !important;font-weight:600 !important;padding:4px 12px !important;line-height:1.2;}
 span[style*="border-radius:100px"]:not(.chip) i{font-size:13px !important;}
 .chip{font-size:12.5px;padding:4px 11px;}
+
+.search-clear{display:none;position:absolute;right:10px;top:50%;transform:translateY(-50%);width:22px;height:22px;align-items:center;justify-content:center;border-radius:50%;background:#1A1A1A;color:#F2F2EE;font-size:13px;cursor:pointer;}
+.search-box .search-clear{left:auto;right:10px;pointer-events:auto;color:#F2F2EE;}
+.search-box input:not(:placeholder-shown)~.search-clear{display:flex;}
+.search-box input{padding-right:38px;}
+@media(min-width:769px){
+  #tab-brokers .filter-bar,#tab-sellers .filter-bar{position:sticky;top:0;z-index:45;background:var(--bg);padding:12px 0;margin-bottom:8px;}
+}
 </style>
 </head>
 <body>
@@ -598,7 +606,7 @@ span[style*="border-radius:100px"]:not(.chip) i{font-size:13px !important;}
       <button class="btn btn-primary" onclick="openBrokerModal()"><i class="ti ti-plus"></i>Add Agent</button>
     </div>
     <div class="filter-bar">
-      <div class="search-box"><i class="ti ti-search"></i><input type="text" id="broker-search" placeholder="Search by name or area..." oninput="renderBrokers()" /></div>
+      <div class="search-box"><i class="ti ti-search"></i><input type="text" id="broker-search" placeholder="Search by name or area..." oninput="renderBrokers()" /><i class="ti ti-x search-clear" title="Clear" onclick="clearSearch('broker-search',renderBrokers)"></i></div>
       <select id="broker-filter" onchange="renderBrokers()"><option value="">All statuses</option><option value="active">Active</option><option value="waiting">Awaiting follow-up</option><option value="done">Closed</option></select>
     </div>
     <div id="brokers-list"></div>
@@ -641,7 +649,7 @@ span[style*="border-radius:100px"]:not(.chip) i{font-size:13px !important;}
       <button class="btn btn-primary" onclick="openSellerModal()"><i class="ti ti-plus"></i>Add Seller</button>
     </div>
     <div class="filter-bar">
-      <div class="search-box"><i class="ti ti-search"></i><input type="text" id="seller-search" placeholder="Search by name or address..." oninput="renderSellers()" /></div>
+      <div class="search-box"><i class="ti ti-search"></i><input type="text" id="seller-search" placeholder="Search by name or address..." oninput="renderSellers()" /><i class="ti ti-x search-clear" title="Clear" onclick="clearSearch('seller-search',renderSellers)"></i></div>
       <select id="seller-status-filter" onchange="renderSellers()">
         <option value="">All statuses</option>
         <option value="new">New lead</option>
@@ -1879,7 +1887,7 @@ function renderDashboard(){setTimeout(()=>{renderDashCalendar();renderDashUpcomi
       const assignedProps2=pArr().filter(p2=>p2.brokerId===item.id);
       const primaryProp2=prop||assignedProps2[0]||null;
       const ownerName2=primaryProp2?.addedBy||item.addedBy;
-      return`<div class="act-row" style="cursor:pointer" onclick="switchTab('brokers');setTimeout(()=>openBrokerModal('${item.id}'),120)">
+      return`<div class="act-row" style="cursor:pointer" onclick="scrollToBroker('${item.id}')">
         <div class="av" style="width:32px;height:32px;font-size:11px">${initials(item.name)}</div>
         <div style="flex:1;min-width:0">
           <div style="display:flex;align-items:center;gap:7px;flex-wrap:wrap"><span style="font-size:13px;font-weight:600">${item.name}</span><span class="chip ${cc}"><i class="ti ti-bell" style="font-size:10px"></i>${cl}</span>${ownerName2?`<span style="font-size:10px;background:${ownerName2==='Alon'?'#E4EFD0':'#EFF6FF'};color:${ownerName2==='Alon'?'#7BA337':'#1E40AF'};padding:1px 7px;border-radius:100px;font-weight:500;margin-left:auto">${ownerName2}</span>`:''}</div>
@@ -1887,7 +1895,7 @@ function renderDashboard(){setTimeout(()=>{renderDashCalendar();renderDashUpcomi
           ${prop?`<div class="linked"><i class="ti ti-building" style="font-size:11px"></i>${prop.address}</div>`:''}
         </div></div>`;
     } else if(isSeller){
-      return`<div class="act-row" style="cursor:pointer" onclick="switchTab('sellers');setTimeout(()=>scrollToSeller('${item.id}'),120)">
+      return`<div class="act-row" style="cursor:pointer" onclick="scrollToSeller('${item.id}')">
         <div class="av" style="width:32px;height:32px;font-size:11px;background:#FEF9C3;color:#713F12;border-color:rgba(202,138,4,0.2)">${initials(item.name)}</div>
         <div style="flex:1;min-width:0">
           <div style="display:flex;align-items:center;gap:7px;flex-wrap:wrap"><span style="font-size:13px;font-weight:600">${item.name}</span><span class="chip ${cc}"><i class="ti ti-bell" style="font-size:10px"></i>${cl}</span><span style="font-size:10px;background:#FEF9C3;color:#713F12;padding:1px 7px;border-radius:100px;font-weight:500">Seller</span>${item.addedBy?`<span style="font-size:10px;background:${item.addedBy==='Alon'?'#E4EFD0':'#EFF6FF'};color:${item.addedBy==='Alon'?'#7BA337':'#1E40AF'};padding:1px 7px;border-radius:100px;font-weight:500;margin-left:auto">${item.addedBy}</span>`:''}</div>
@@ -2386,7 +2394,8 @@ function updateSellerStatus(id,val){
   db.ref('sellers/'+id).update({pipelineStatus:val}).catch(()=>showToast('Error saving status'));
 }
 function scrollToSeller(id){
-  switchTab('sellers');
+  const _sl=(state.sellers||{})[id];currentSellerCat=_sl?sellerCat(_sl):'';
+  switchTab('sellers');renderSellers();
   setTimeout(()=>{
     const el=document.getElementById('seller-card-'+id);
     if(el){el.scrollIntoView({behavior:'smooth',block:'center'});el.classList.add('prop-highlight');}
@@ -2685,6 +2694,7 @@ function switchTab(tab){
 
 
 /* Browser back/forward (and Magic Mouse swipe) between tabs and seller categories */
+function clearSearch(id,fn){const el=document.getElementById(id);if(el){el.value='';el.focus();}fn();}
 let _navFromPop=false;
 (function(){
   const orig=switchTab;
