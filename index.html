@@ -449,6 +449,11 @@ input,textarea,select{font-size:14px;}
 .act-dot i,.av i{color:#14210A;}
 .act-row,.panel b,.panel strong{font-weight:600;}
 .panel-body{padding:6px 12px;}
+
+.av,.act-dot,.note-avatar{background:#1A1A1A !important;color:#fff !important;border:0 !important;}
+.av i,.act-dot i{color:#fff !important;}
+[id^="seller-card-"]{overflow:visible !important;}
+@media(min-width:769px){.nav-tabs{overflow-y:auto;}.tab-btn{font-size:14px;}}
 </style>
 </head>
 <body>
@@ -481,7 +486,7 @@ input,textarea,select{font-size:14px;}
     <i class="ti ti-layout-dashboard"></i>Home
   </button>
   <button class="mobile-nav-item" id="mnav-brokers" onclick="switchTab('brokers')">
-    <i class="ti ti-users"></i>Brokers
+    <i class="ti ti-users"></i>Agents
   </button>
   <button class="mobile-nav-item" id="mnav-properties" onclick="switchTab('properties')">
     <i class="ti ti-building-estate"></i>Properties
@@ -508,19 +513,22 @@ input,textarea,select{font-size:14px;}
   </div>
   <div style="display:flex;align-items:center;gap:12px">
     <span id="current-user-label" style="font-size:12px;color:var(--text3);display:flex;align-items:center;gap:5px"></span>
-    <div style="position:relative">
+    <nav class="nav-tabs">
+      <button class="tab-btn active" onclick="switchTab('dashboard')" id="nav-dashboard"><i class="ti ti-layout-dashboard"></i>Dashboard<span id="reminder-badge" class="tab-badge" style="display:none;margin-left:auto">0</span></button>
+      <button class="tab-btn" onclick="switchTab('brokers')" id="nav-brokers"><i class="ti ti-users"></i>Agents</button>
+      <button class="tab-btn" onclick="openSellerTab('property-leads')" id="nav-sellers-property-leads"><i class="ti ti-home-search"></i>Property Leads</button>
+      <button class="tab-btn" onclick="openSellerTab('speed-to-lead')" id="nav-sellers-speed-to-lead"><i class="ti ti-bolt"></i>Speed to Lead</button>
+      <button class="tab-btn" onclick="openSellerTab('jerry-leads')" id="nav-sellers-jerry-leads"><i class="ti ti-user-star"></i>Jerry Leads</button>
+      <button class="tab-btn" onclick="openSellerTab('cold-calling')" id="nav-sellers-cold-calling"><i class="ti ti-phone-outgoing"></i>Cold Calling Leads</button>
+      <button class="tab-btn" onclick="openSellerTab('')" id="nav-sellers"><i class="ti ti-home-dollar"></i>Sellers - All</button>
+      <button class="tab-btn" onclick="switchTab('calculator')" id="nav-calculator"><i class="ti ti-calculator"></i>Calculator</button>
+    <div style="position:relative;width:100%">
       <button class="tab-btn" onclick="toggleCalDropdown()" id="cal-dropdown-btn" style="gap:5px;position:relative">
         <i class="ti ti-calendar" style="font-size:17px"></i>Calendar
         <span id="cal-badge" style="display:none;position:absolute;top:4px;right:6px;width:7px;height:7px;background:#EF4444;border-radius:50%"></span>
       </button>
     </div>
-    <nav class="nav-tabs">
-      <button class="tab-btn active" onclick="switchTab('dashboard')" id="nav-dashboard"><i class="ti ti-layout-dashboard"></i>Dashboard</button>
-      <button class="tab-btn" onclick="switchTab('brokers')" id="nav-brokers"><i class="ti ti-users"></i>Brokers</button>
       <button class="tab-btn" onclick="switchTab('properties')" id="nav-properties"><i class="ti ti-building-estate"></i>Properties</button>
-      <button class="tab-btn" onclick="switchTab('reminders')" id="nav-reminders"><i class="ti ti-bell"></i>Reminders<span id="reminder-badge" class="tab-badge" style="display:none">0</span></button>
-      <button class="tab-btn" onclick="switchTab('calculator')" id="nav-calculator"><i class="ti ti-calculator"></i>Calculator</button>
-      <button class="tab-btn" onclick="switchTab('sellers')" id="nav-sellers"><i class="ti ti-home-dollar"></i>Sellers</button>
     </nav>
   </div>
 </header>
@@ -544,7 +552,7 @@ input,textarea,select{font-size:14px;}
       <div id="unanswered-panel-body" style="padding:4px 6px"></div>
     </div>
     <div class="dash-grid">
-      <div class="panel"><div class="panel-hd"><i class="ti ti-bell-ringing"></i><span class="panel-hd-title">Upcoming Follow-ups</span></div><div class="panel-body" id="dash-reminders"></div></div>
+      <div class="panel"><div class="panel-hd"><i class="ti ti-bell-ringing"></i><span class="panel-hd-title">Upcoming Follow-ups</span><button class="btn btn-ghost btn-sm" style="margin-left:auto" onclick="switchTab('reminders')">All reminders</button></div><div class="panel-body" id="dash-reminders"></div></div>
       <div class="panel"><div class="panel-hd"><i class="ti ti-clock"></i><span class="panel-hd-title">Recent Activity</span></div><div class="panel-body" id="dash-activity"></div></div>
     </div>
     <div style="margin-top:18px" class="panel">
@@ -575,8 +583,8 @@ input,textarea,select{font-size:14px;}
 <div class="tab-content" id="tab-brokers">
   <div class="page">
     <div class="page-hd">
-      <div><div class="page-title">Brokers</div><div class="page-sub">Manage your broker relationships</div></div>
-      <button class="btn btn-primary" onclick="openBrokerModal()"><i class="ti ti-plus"></i>Add Broker</button>
+      <div><div class="page-title">Agents</div><div class="page-sub">Manage your agent relationships</div></div>
+      <button class="btn btn-primary" onclick="openBrokerModal()"><i class="ti ti-plus"></i>Add Agent</button>
     </div>
     <div class="filter-bar">
       <div class="search-box"><i class="ti ti-search"></i><input type="text" id="broker-search" placeholder="Search by name or area..." oninput="renderBrokers()" /></div>
@@ -618,7 +626,7 @@ input,textarea,select{font-size:14px;}
 <div class="tab-content" id="tab-sellers">
   <div class="page">
     <div class="page-hd">
-      <div><div class="page-title">Off-Market Sellers</div><div class="page-sub">Direct seller leads pipeline</div></div>
+      <div><div class="page-title" id="sellers-title">Sellers - All</div><div class="page-sub" id="sellers-sub">Direct seller leads pipeline</div></div>
       <button class="btn btn-primary" onclick="openSellerModal()"><i class="ti ti-plus"></i>Add Seller</button>
     </div>
     <div class="filter-bar">
@@ -652,7 +660,8 @@ input,textarea,select{font-size:14px;}
       <button onclick="closeSellerModal()" style="background:none;border:none;cursor:pointer;font-size:20px;color:var(--text3)"><i class="ti ti-x"></i></button>
     </div>
     <div style="display:grid;gap:14px">
-      <div class="form-g"><label class="form-lbl">Name <span style="color:#EF4444">*</span></label><input type="text" id="sl-name" placeholder="First Last" /></div>
+      <div class="form-g"><label class="form-lbl">Name <span style="color:#EF4444">*</span></label><input type="text" id="sl-name" placeholder="First Last (add STL / PL / JL / CC to auto-categorize)" /></div>
+      <div class="form-g"><label class="form-lbl">Category</label><select id="sl-category" style="width:100%"><option value="">Auto (from name code)</option><option value="property-leads">Property Leads</option><option value="speed-to-lead">Speed to Lead</option><option value="jerry-leads">Jerry Leads</option><option value="cold-calling">Cold Calling Leads</option></select></div>
       <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
         <div class="form-g"><label class="form-lbl">Phone</label><input type="text" id="sl-phone" placeholder="(216) 555-0100" /></div>
         <div class="form-g"><label class="form-lbl">Email</label><input type="text" id="sl-email" placeholder="owner@email.com" /></div>
@@ -886,7 +895,7 @@ input,textarea,select{font-size:14px;}
 <!-- Broker Modal -->
 <div class="overlay" id="broker-modal">
   <div class="modal">
-    <div class="modal-hd"><span id="broker-modal-title">Add Broker</span><button class="btn btn-ghost btn-sm" onclick="closeBrokerModal()"><i class="ti ti-x"></i></button></div>
+    <div class="modal-hd"><span id="broker-modal-title">Add Agent</span><button class="btn btn-ghost btn-sm" onclick="closeBrokerModal()"><i class="ti ti-x"></i></button></div>
     <div class="form-sep"><i class="ti ti-id-badge"></i>Contact Info</div>
     <div class="form-row">
       <div class="form-g"><label class="form-lbl">Full name *</label><input type="text" id="b-name" placeholder="John Smith" /></div>
@@ -1007,7 +1016,7 @@ input,textarea,select{font-size:14px;}
       </div>
     </div>
     <div class="form-g" id="task-property-row"><label class="form-lbl">Linked property (optional)</label><select id="task-property" style="width:100%"><option value="">None</option></select></div>
-    <div class="form-g"><label class="form-lbl">Linked broker (optional)</label><select id="task-broker" style="width:100%"><option value="">None</option></select></div>
+    <div class="form-g"><label class="form-lbl">Linked agent (optional)</label><select id="task-broker" style="width:100%"><option value="">None</option></select></div>
     <div class="modal-foot">
       <button class="btn btn-ghost" onclick="closeTaskModal()">Cancel</button>
       <button class="btn btn-primary" onclick="saveTask()"><i class="ti ti-check"></i>Save</button>
@@ -1482,6 +1491,18 @@ const userColors={alon:{bg:'#F3F3F3',color:'#1A1A1A'},niv:{bg:'#F3F3F3',color:'#
 // ── Tasks
 let openTaskModalFor=null;
 const taskExpanded={};
+function linkifyTaskText(t){
+  const raw=String(t.text||'');
+  const lower=raw.toLowerCase();
+  let best=null;
+  const consider=(name,type,id)=>{name=String(name||'').trim();if(name.length<4)return;const i=lower.indexOf(name.toLowerCase());if(i<0)return;if(!best||name.length>best.name.length)best={name,type,id,i};};
+  bArr().forEach(b=>consider(b.name,'broker',b.id));
+  sArr().forEach(x=>consider(x.name,'seller',x.id));
+  const link=(label,type,id)=>`<span onclick="event.stopPropagation();openContactCard('${type}','${id}')" style="cursor:pointer;color:var(--text1);font-weight:700;text-decoration:underline;text-decoration-color:var(--green);text-decoration-thickness:2px;text-underline-offset:3px">${label}</span>`;
+  if(best){return raw.slice(0,best.i)+link(raw.substr(best.i,best.name.length),best.type,best.id)+raw.slice(best.i+best.name.length);}
+  return raw;
+}
+function openContactCard(type,id){if(type==='seller')scrollToSeller(id);else scrollToBroker(id);}
 function toggleTaskList(key){taskExpanded[key]=!taskExpanded[key];renderTasksPanel();}
 function taskMoreBtn(key,total){if(total<=5)return'';const open=!!taskExpanded[key];return`<button onclick="toggleTaskList('${key}')" style="width:100%;display:flex;align-items:center;justify-content:center;gap:6px;margin-top:4px;padding:7px;background:none;border:1px dashed var(--border2);border-radius:8px;cursor:pointer;font-family:inherit;font-size:12px;font-weight:600;color:var(--text2)">${open?'Show less':'Show all '+total}<i class="ti ti-chevron-${open?'up':'down'}" style="font-size:15px"></i></button>`;}
 let taskFixedPropertyId=null;
@@ -1598,7 +1619,7 @@ function renderTasksPanel(){
           return`
           <div style="display:flex;align-items:center;gap:8px;padding:9px 10px;margin-bottom:6px;border-radius:8px;background:var(--surface2)">
             <div ${canComplete?`onclick="completeTask('${t.id}')" title="Mark done"`:`title="Only ${person.name} can mark this done"`} style="width:15px;height:15px;border-radius:50%;border:2px solid ${person.color};flex-shrink:0;${canComplete?'cursor:pointer':'cursor:not-allowed;opacity:0.4'}"></div>
-            <span style="font-size:13px;color:var(--text1);font-weight:700">${t.text}</span>
+            <span style="font-size:13px;color:var(--text1);font-weight:700">${linkifyTaskText(t)}</span>
             ${linkStr?`<span style="font-size:12px;color:var(--text1);font-weight:600">${linkStr}</span>`:''}
           </div>`;
         }).join('')}
@@ -1611,7 +1632,7 @@ function renderTasksPanel(){
           <div style="display:flex;align-items:flex-start;gap:8px;padding:7px 8px;margin-bottom:4px;border-radius:8px;background:#ECFDF5">
             <i class="ti ti-circle-check-filled" style="font-size:15px;color:#065F46;flex-shrink:0;margin-top:1px"></i>
             <div style="flex:1">
-              <span style="font-size:12.5px;color:#065F46;text-decoration:line-through;font-weight:500">${t.text}</span>
+              <span style="font-size:12.5px;color:#065F46;text-decoration:line-through;font-weight:500">${linkifyTaskText(t)}</span>
               ${(prop||broker)?`<div style="font-size:10.5px;color:#065F46;opacity:0.75;margin-top:3px;display:flex;gap:8px;flex-wrap:wrap">${prop?`<span onclick="event.stopPropagation();scrollToProperty('${t.propertyId}')" style="display:flex;align-items:center;gap:3px;cursor:pointer;text-decoration:underline;text-underline-offset:2px"><i class="ti ti-building" style="font-size:11px"></i>${prop.address}</span>`:''}${broker?`<span onclick="event.stopPropagation();scrollToBroker('${t.brokerId}')" style="display:flex;align-items:center;gap:3px;cursor:pointer;text-decoration:underline;text-underline-offset:2px"><i class="ti ti-user" style="font-size:11px"></i>${broker.name}</span>`:''}</div>`:''}
             </div>
             <i class="ti ti-x" style="font-size:13px;color:#065F46;cursor:pointer;margin-top:1px;flex-shrink:0" onclick="deleteTask('${t.id}')" title="Remove"></i>
@@ -1804,7 +1825,7 @@ function renderStats(){
   const br=bArr(),pr=pArr();
   const ov=br.filter(b=>rStatus(b)==='overdue').length,td=br.filter(b=>rStatus(b)==='today').length;
   document.getElementById('stats-row').innerHTML=`
-    <div class="stat"><div class="stat-icon si-green"><i class="ti ti-users"></i></div><div><div class="stat-val">${br.length}</div><div class="stat-lbl">Brokers</div><div class="stat-sub">${br.filter(b=>b.status==='active').length} active</div></div></div>
+    <div class="stat"><div class="stat-icon si-green"><i class="ti ti-users"></i></div><div><div class="stat-val">${br.length}</div><div class="stat-lbl">Agents</div><div class="stat-sub">${br.filter(b=>b.status==='active').length} active</div></div></div>
     <div class="stat"><div class="stat-icon si-blue"><i class="ti ti-building-estate"></i></div><div><div class="stat-val">${pr.length}</div><div class="stat-lbl">Properties</div><div class="stat-sub">${pr.filter(p=>p.status==='active').length} active</div></div></div>
     <div class="stat"><div class="stat-icon si-amber"><i class="ti ti-bell"></i></div><div><div class="stat-val" style="color:${td>0?'var(--green)':'inherit'}">${td}</div><div class="stat-lbl">Today's calls</div><div class="stat-sub">due today</div></div></div>
     <div class="stat"><div class="stat-icon si-red"><i class="ti ti-alert-circle"></i></div><div><div class="stat-val" style="color:${ov>0?'#EF4444':'inherit'}">${ov}</div><div class="stat-lbl">Overdue</div><div class="stat-sub">missed follow-ups</div></div></div>
@@ -1900,7 +1921,7 @@ function renderBrokers(){
   const list=bArr().filter(b=>((b.name||'').toLowerCase().includes(search)||(b.area||'').toLowerCase().includes(search))&&(!filter||b.status===filter))
     .sort((a,b)=>({'overdue':0,'today':1,'upcoming':2,'null':3}[rStatus(a)||'null']??3)-({'overdue':0,'today':1,'upcoming':2,'null':3}[rStatus(b)||'null']??3));
   const el=document.getElementById('brokers-list');
-  if(!list.length){el.innerHTML='<div class="empty"><i class="ti ti-users-off"></i><p>No brokers found</p><small>Click "Add Broker" to get started</small></div>';return;}
+  if(!list.length){el.innerHTML='<div class="empty"><i class="ti ti-users-off"></i><p>No brokers found</p><small>Click "Add Agent" to get started</small></div>';return;}
   el.innerHTML=list.map(b=>{try{return(()=>{
     const s=rStatus(b),d=daysUntil(b.reminder);
     const cc=s==='overdue'?'chip-red':s==='today'?'chip-green':'chip-amber';
@@ -2311,6 +2332,7 @@ function openSellerModal(id){
   document.getElementById('sl-wls-profit').value=s?.wlsProfit||'';
   document.getElementById('sl-arv-brrr').value=s?.arvBrrr||'';
   document.getElementById('sl-reno-brrr').value=s?.renoBrrr||'';
+  const catEl=document.getElementById('sl-category');if(catEl)catEl.value=s?.category||(!id?currentSellerCat:'')||'';
   const stEl=document.getElementById('sl-status');if(stEl)stEl.value=s?.pipelineStatus||'new';
   const owEl=document.getElementById('sl-owner');if(owEl)owEl.value=s?.addedBy||'Alon';
   const tyEl=document.getElementById('sl-type');if(tyEl)tyEl.value=s?.propType||'SFR';
@@ -2337,6 +2359,7 @@ function saveSeller(){
     wlsProfit:Number(document.getElementById('sl-wls-profit').value)||0,
     arvBrrr:Number(document.getElementById('sl-arv-brrr').value)||0,
     renoBrrr:Number(document.getElementById('sl-reno-brrr').value)||0,
+    category:(document.getElementById('sl-category')||{}).value||'',
     pipelineStatus:document.getElementById('sl-status').value||'new',
     addedBy:document.getElementById('sl-owner').value||'Alon',
   };
@@ -2477,6 +2500,8 @@ function toggleSellerNotes(sellerId){
 }
 
 function renderSellers(){
+  const _t=document.getElementById('sellers-title');
+  if(_t){_t.textContent=currentSellerCat?sellerCatLabel(currentSellerCat):'Sellers - All';}
   const search=(document.getElementById('seller-search')||{}).value?.toLowerCase()||'';
   const statusFilter=(document.getElementById('seller-status-filter')||{}).value||'';
   const ownerFilter=(document.getElementById('seller-owner-filter')||{}).value||'';
@@ -2484,11 +2509,13 @@ function renderSellers(){
     const matchSearch=!search||(s.name||'').toLowerCase().includes(search)||(s.address||'').toLowerCase().includes(search)||(s.area||'').toLowerCase().includes(search);
     const matchStatus=!statusFilter||(s.pipelineStatus||'new')===statusFilter;
     const matchOwner=!ownerFilter||s.addedBy===ownerFilter;
-    return matchSearch&&matchStatus&&matchOwner;
+    const matchCat=!currentSellerCat||sellerCat(s)===currentSellerCat;
+    return matchSearch&&matchStatus&&matchOwner&&matchCat;
   }).sort((a,b)=>b.createdAt-a.createdAt);
   const el=document.getElementById('sellers-list');
   if(!el)return;
-  if(!list.length){el.innerHTML='<div class="empty"><i class="ti ti-home-off"></i><p>No sellers yet. Add your first off-market lead.</p></div>';return;}
+  const _sub=document.getElementById('sellers-sub');if(_sub)_sub.textContent=list.length+' seller'+(list.length===1?'':'s');
+  if(!list.length){el.innerHTML='<div class="empty"><i class="ti ti-home-off"></i><p>No sellers here yet.</p></div>';return;}
   el.innerHTML=list.map(s=>{
     const statusCls=sellerStatusClass[s.pipelineStatus||'new']||'sps-new';
     const statusLbl=sellerStatusLabel[s.pipelineStatus||'new']||'New lead';
@@ -2502,7 +2529,7 @@ function renderSellers(){
     const maoBrrr=s.arvBrrr&&s.renoBrrr?Math.round(s.arvBrrr*0.62-s.renoBrrr):0;
     return`<div class="card" id="seller-card-${s.id}">
       <div class="card-top">
-        <div class="av" style="background:#FEF9C3;color:#713F12;border-color:rgba(202,138,4,0.2)">${initials(s.name)}</div>
+        <div class="av">${initials(s.name)}</div>
         <div style="min-width:0">
           <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
             <span style="font-weight:600;font-size:14px">${s.name}</span>
@@ -2510,6 +2537,7 @@ function renderSellers(){
               ${Object.entries(sellerStatusLabel).map(([v,l])=>`<option value="${v}"${(s.pipelineStatus||'new')===v?' selected':''}>${l}</option>`).join('')}
             </select>
             ${s.addedBy?`<span style="font-size:11px;background:${s.addedBy==='Alon'?'#E4EFD0':'#EFF6FF'};color:${s.addedBy==='Alon'?'#7BA337':'#1E40AF'};padding:2px 8px;border-radius:100px;font-weight:500;display:inline-flex;align-items:center;gap:3px"><i class="ti ti-user" style="font-size:11px"></i>${s.addedBy}</span>`:''}
+            ${sellerCat(s)?`<span style="font-size:11px;font-weight:600;color:var(--text2);border:1px solid var(--border2);padding:2px 8px;border-radius:100px">${sellerCatLabel(sellerCat(s))}</span>`:''}
             ${hasOverdue?`<span class="chip chip-red"><i class="ti ti-bell" style="font-size:10px"></i>${Math.abs(daysUntil(s.reminder))}d overdue</span>`:''}
           </div>
           <div style="display:flex;align-items:center;gap:14px;margin-top:5px;flex-wrap:wrap;font-size:12px;color:var(--text2)">
@@ -2522,6 +2550,11 @@ function renderSellers(){
             ${s.phone?`<button onclick="event.stopPropagation();toggleSellerMessageBox('${s.id}')" style="display:inline-flex;align-items:center;gap:4px;font-size:11px;font-weight:500;color:#185FA5;background:#E6F1FB;border:1px solid rgba(24,95,165,0.25);border-radius:6px;padding:3px 9px;cursor:pointer;font-family:inherit"><i class="ti ti-message" style="font-size:12px"></i>Message</button>`:''}
             ${s.phone?(s.trackReplies?`<button onclick="event.stopPropagation();toggleSellerTrackReplies('${s.id}',false)" style="display:inline-flex;align-items:center;gap:4px;font-size:11px;font-weight:500;color:#185FA5;background:#E6F1FB;border:1px solid rgba(24,95,165,0.25);border-radius:6px;padding:3px 9px;cursor:pointer;font-family:inherit"><i class="ti ti-bell-check" style="font-size:12px"></i>Tracking · ${(s.trackRepliesDays||7)+'d'}</button>`:`<div style="display:inline-block;position:relative"><button onclick="event.stopPropagation();toggleSellerTrackDaysPopover('${s.id}',this)" style="display:inline-flex;align-items:center;gap:4px;font-size:11px;font-weight:500;color:var(--text2);background:var(--surface2);border:1px solid var(--border2);border-radius:6px;padding:3px 9px;cursor:pointer;font-family:inherit"><i class="ti ti-bell-plus" style="font-size:12px"></i>Track replies</button><div class="reminder-popover" id="seller-track-days-${s.id}" style="display:none;width:180px;padding:12px"><div style="font-size:12px;font-weight:600;color:var(--text1);margin-bottom:10px">Remind me after</div><div style="display:flex;gap:6px;flex-wrap:wrap">${[1,3,5,7].map(d=>`<button onclick="event.stopPropagation();pickSellerTrackDays('${s.id}',${d})" style="flex:1;min-width:36px;padding:6px 0;font-size:12px;font-weight:600;border-radius:6px;border:1px solid var(--border2);background:var(--surface);cursor:pointer;color:var(--text1)">${d}d</button>`).join('')}</div></div></div>`):''}
             ${s.email?`<a href="mailto:${s.email}" style="display:inline-flex;align-items:center;gap:4px;font-size:11px;font-weight:500;color:#1E40AF;background:#EFF6FF;border:1px solid rgba(37,99,235,0.2);border-radius:6px;padding:3px 9px;text-decoration:none"><i class="ti ti-mail" style="font-size:12px"></i>Email</a>`:''}
+            <div style="position:relative"><button class="btn btn-ghost btn-sm" onclick="toggleMoveMenu('${s.id}',event)" style="padding:3px 8px;font-size:11px"><i class="ti ti-arrows-exchange"></i>Move to</button>
+              <div class="move-menu" id="move-menu-${s.id}" style="display:none;position:absolute;left:0;top:30px;min-width:210px;background:var(--surface);border:1px solid var(--border);border-radius:10px;box-shadow:var(--shadow-md);z-index:60;padding:6px 0">
+                <div style="padding:6px 14px 6px;font-size:11px;font-weight:700;letter-spacing:0.06em;text-transform:uppercase;color:var(--text2)">Move to</div>
+                ${SELLER_CATS.map(c=>`<div onclick="event.stopPropagation();moveSellerTo('${s.id}','${c.id}')" style="padding:9px 14px;font-size:13px;cursor:pointer;display:flex;justify-content:space-between;font-weight:${sellerCat(s)===c.id?'500':'600'};color:${sellerCat(s)===c.id?'var(--text2)':'var(--text1)'}" onmouseover="this.style.background='var(--surface2)'" onmouseout="this.style.background=''">${c.label}${sellerCat(s)===c.id?'<span style="font-size:11px">current</span>':''}</div>`).join('')}
+              </div></div>
             <div class="seller-bell-wrap">
               <button class="btn btn-ghost btn-sm" id="seller-bell-btn-${s.id}" onclick="event.stopPropagation();toggleSellerReminderPopover('${s.id}')" title="Set reminder" style="padding:3px 8px;${s.reminder?'color:var(--green-d);border-color:var(--green-m);background:var(--green-l)':''}"><i class="ti ti-bell${s.reminder?'-ringing':''}" style="font-size:13px"></i>${s.reminder?` ${fmtDate(s.reminder)}`:''}</button>
               <div class="reminder-popover" id="srp-${s.id}" style="display:none">
@@ -2602,15 +2635,37 @@ function renderSellers(){
   }).join('');
 }
 
+const SELLER_CATS=[{id:'property-leads',label:'Property Leads',code:'PL'},{id:'speed-to-lead',label:'Speed to Lead',code:'STL'},{id:'jerry-leads',label:'Jerry Leads',code:'JL'},{id:'cold-calling',label:'Cold Calling Leads',code:'CC'}];
+let currentSellerCat='';
+function detectSellerCat(name){
+  const n=' '+String(name||'').toLowerCase().replace(/[^a-z0-9]+/g,' ')+' ';
+  for(const c of SELLER_CATS){if(n.includes(' '+c.code.toLowerCase()+' '))return c.id;}
+  return '';
+}
+function sellerCat(s){return (s&&s.category)||detectSellerCat(s&&s.name)||'';}
+function sellerCatLabel(id){const c=SELLER_CATS.find(x=>x.id===id);return c?c.label:'';}
+function openSellerTab(cat){currentSellerCat=cat||'';switchTab('sellers');renderSellers();}
+function moveSellerTo(id,cat){
+  db.ref('sellers/'+id).update({category:cat}).then(()=>{showToast('Moved to '+sellerCatLabel(cat));closeMoveMenus();});
+}
+function toggleMoveMenu(id,ev){
+  if(ev)ev.stopPropagation();
+  const m=document.getElementById('move-menu-'+id);const open=m&&m.style.display==='block';
+  closeMoveMenus();if(m&&!open)m.style.display='block';
+}
+function closeMoveMenus(){document.querySelectorAll('.move-menu').forEach(m=>m.style.display='none');}
+document.addEventListener('click',closeMoveMenus);
 function switchTab(tab){
   sessionStorage.setItem('crm_tab',tab);
+  document.querySelectorAll('.tab-btn[id^="nav-sellers"]').forEach(b=>b.classList.remove('active'));
+  if(tab==='sellers'){const nb=document.getElementById('nav-sellers'+(currentSellerCat?'-'+currentSellerCat:''));if(nb)nb.classList.add('active');}
   if(tab==='calendar')setTimeout(renderCalendar,50);
   ['dashboard','brokers','properties','reminders','calculator','calendar','sellers'].forEach(t=>{
     const tabEl=document.getElementById('tab-'+t);
     const navEl=document.getElementById('nav-'+t);
     if(!tabEl)return;
     tabEl.classList.toggle('active',t===tab);
-    if(navEl)navEl.classList.toggle('active',t===tab);
+    if(navEl&&t!=='sellers')navEl.classList.toggle('active',t===tab);
     const mn=document.getElementById('mnav-'+t);
     if(mn)mn.classList.toggle('active',t===tab);
   });
@@ -2652,8 +2707,8 @@ function populatePropertySelect(sel){document.getElementById('b-linked-property'
 
 function openBrokerModal(id){
   editingBrokerId=id||null;populatePropertySelect('');
-  if(id){const b=state.brokers[id];document.getElementById('broker-modal-title').textContent='Edit Broker';document.getElementById('b-name').value=b.name||'';document.getElementById('b-phone').value=b.phone||'';document.getElementById('b-email').value=b.email||'';document.getElementById('b-area').value=b.area||'';document.getElementById('b-status').value=b.status||'active';document.getElementById('b-reminder').value=b.reminder||'';document.getElementById('b-reminder-note').value=b.reminderNote||'';populatePropertySelect(b.linkedProperty||'');renderBrokerLinkedProps(id);}
-  else{document.getElementById('broker-modal-title').textContent='Add Broker';['b-name','b-phone','b-email','b-area','b-reminder','b-reminder-note'].forEach(i=>document.getElementById(i).value='');document.getElementById('b-status').value='active';renderBrokerLinkedProps(null);}
+  if(id){const b=state.brokers[id];document.getElementById('broker-modal-title').textContent='Edit Agent';document.getElementById('b-name').value=b.name||'';document.getElementById('b-phone').value=b.phone||'';document.getElementById('b-email').value=b.email||'';document.getElementById('b-area').value=b.area||'';document.getElementById('b-status').value=b.status||'active';document.getElementById('b-reminder').value=b.reminder||'';document.getElementById('b-reminder-note').value=b.reminderNote||'';populatePropertySelect(b.linkedProperty||'');renderBrokerLinkedProps(id);}
+  else{document.getElementById('broker-modal-title').textContent='Add Agent';['b-name','b-phone','b-email','b-area','b-reminder','b-reminder-note'].forEach(i=>document.getElementById(i).value='');document.getElementById('b-status').value='active';renderBrokerLinkedProps(null);}
   document.getElementById('broker-modal').classList.add('open');
 }
 function scrollToProperty(propId){
