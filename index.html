@@ -1446,6 +1446,9 @@ const userColors={alon:{bg:'#E4EFD0',color:'#3A6417'},niv:{bg:'#EFF6FF',color:'#
 
 // ── Tasks
 let openTaskModalFor=null;
+const taskExpanded={};
+function toggleTaskList(key){taskExpanded[key]=!taskExpanded[key];renderTasksPanel();}
+function taskMoreBtn(key,total){if(total<=5)return'';const open=!!taskExpanded[key];return`<button onclick="toggleTaskList('${key}')" style="width:100%;display:flex;align-items:center;justify-content:center;gap:6px;margin-top:4px;padding:7px;background:none;border:1px dashed var(--border2);border-radius:8px;cursor:pointer;font-family:inherit;font-size:12px;font-weight:600;color:var(--text2)">${open?'Show less':'Show all '+total}<i class="ti ti-chevron-${open?'up':'down'}" style="font-size:15px"></i></button>`;}
 let taskFixedPropertyId=null;
 function tArr(){return Object.entries(state.tasks).map(([id,v])=>({id,...v}));}
 
@@ -1538,6 +1541,8 @@ function renderTasksPanel(){
   el.innerHTML=people.map((person,idx)=>{
     const todo=tArr().filter(t=>t.assignedTo===person.name&&t.status==='pending').sort((a,b)=>(b.createdAt||0)-(a.createdAt||0));
     const done=tArr().filter(t=>t.createdBy===person.name&&t.status==='done').sort((a,b)=>(b.doneAt||0)-(a.doneAt||0));
+    const todoShown=taskExpanded[person.id+'-todo']?todo:todo.slice(0,5);
+    const doneShown=taskExpanded[person.id+'-done']?done:done.slice(0,5);
     const borderStyle=idx===0?'border-right:1px solid var(--border)':'';
     return`<div style="${borderStyle}">
       <div style="padding:12px 16px;background:${person.bg};display:flex;align-items:center;gap:8px;border-bottom:1px solid var(--border)">
@@ -1547,7 +1552,7 @@ function renderTasksPanel(){
       </div>
       <div style="padding:12px 16px">
         <div style="font-size:10px;font-weight:700;color:var(--text2);text-transform:uppercase;letter-spacing:0.05em;margin-bottom:8px">To do</div>
-        ${todo.length===0?'<div style="font-size:12px;color:var(--text3);padding-bottom:4px">Nothing pending</div>':todo.map(t=>{
+        ${todo.length===0?'<div style="font-size:12px;color:var(--text3);padding-bottom:4px">Nothing pending</div>':todoShown.map(t=>{
           const prop=t.propertyId?state.properties[t.propertyId]:null;
           const broker=t.brokerId?state.brokers[t.brokerId]:null;
           const linkParts=[];
@@ -1562,8 +1567,9 @@ function renderTasksPanel(){
             ${linkStr?`<span style="font-size:12px;color:var(--text1);font-weight:600">${linkStr}</span>`:''}
           </div>`;
         }).join('')}
+        ${taskMoreBtn(person.id+'-todo',todo.length)}
         <div style="font-size:10px;font-weight:700;color:var(--text2);text-transform:uppercase;letter-spacing:0.05em;margin:14px 0 8px;padding-top:10px;border-top:1px solid var(--border)">Done for you</div>
-        ${done.length===0?'<div style="font-size:12px;color:var(--text3)">Nothing yet</div>':done.map(t=>{
+        ${done.length===0?'<div style="font-size:12px;color:var(--text3)">Nothing yet</div>':doneShown.map(t=>{
           const prop=t.propertyId?state.properties[t.propertyId]:null;
           const broker=t.brokerId?state.brokers[t.brokerId]:null;
           return`
@@ -1576,6 +1582,7 @@ function renderTasksPanel(){
             <i class="ti ti-x" style="font-size:13px;color:#065F46;cursor:pointer;margin-top:1px;flex-shrink:0" onclick="deleteTask('${t.id}')" title="Remove"></i>
           </div>`;
         }).join('')}
+        ${taskMoreBtn(person.id+'-done',done.length)}
       </div>
     </div>`;
   }).join('');
@@ -1855,11 +1862,11 @@ function renderDashboard(){setTimeout(()=>{renderDashCalendar();renderDashUpcomi
 function renderBrokers(){
   const search=(document.getElementById('broker-search')||{}).value?.toLowerCase()||'';
   const filter=(document.getElementById('broker-filter')||{}).value||'';
-  const list=bArr().filter(b=>(b.name.toLowerCase().includes(search)||(b.area||'').toLowerCase().includes(search))&&(!filter||b.status===filter))
+  const list=bArr().filter(b=>((b.name||'').toLowerCase().includes(search)||(b.area||'').toLowerCase().includes(search))&&(!filter||b.status===filter))
     .sort((a,b)=>({'overdue':0,'today':1,'upcoming':2,'null':3}[rStatus(a)||'null']??3)-({'overdue':0,'today':1,'upcoming':2,'null':3}[rStatus(b)||'null']??3));
   const el=document.getElementById('brokers-list');
   if(!list.length){el.innerHTML='<div class="empty"><i class="ti ti-users-off"></i><p>No brokers found</p><small>Click "Add Broker" to get started</small></div>';return;}
-  el.innerHTML=list.map(b=>{
+  el.innerHTML=list.map(b=>{try{return(()=>{
     const s=rStatus(b),d=daysUntil(b.reminder);
     const cc=s==='overdue'?'chip-red':s==='today'?'chip-green':'chip-amber';
     const cl=s==='overdue'?`${Math.abs(d)}d overdue`:s==='today'?'Follow-up today!':s?`In ${d} days`:'';
@@ -1941,7 +1948,7 @@ function renderBrokers(){
               ${isSms&&n.smsBody?`<div class="note-text" style="font-style:italic;color:var(--text2)">"${n.smsBody.replace(/\n/g,'<br>')}"</div>`:(!isCall?`<div class="note-text">${(n.text||'').replace(/\n/g,'<br>')}</div>`:'')}
               ${n.summary?`<div class="note-text" style="margin-top:6px;padding:6px 10px;background:var(--surface2);border-radius:7px;border-left:2px solid var(--green-m);font-size:12px;color:var(--text2)"><span style="font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:0.05em;color:var(--text3);display:block;margin-bottom:3px">AI Summary</span>${n.summary}</div>`:''}${n.transcript?`<details style="margin-top:6px"><summary style="cursor:pointer;font-size:11px;font-weight:600;color:var(--text3)">Transcript</summary><div class="note-text" style="margin-top:4px;padding:6px 10px;background:var(--surface2);border-radius:7px;font-size:12px;color:var(--text2)">${String(n.transcript).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/\n/g,'<br>')}</div></details>`:''}
               ${isAutoLogged?`<div style="margin-top:6px">
-                ${childNotes.map(cn=>`<div style="margin-bottom:5px;padding:6px 10px;background:var(--surface2);border-radius:7px;border-left:2px solid var(--green-m);font-size:12px;color:var(--text2);line-height:1.5" id="child-note-view-${cn.id}">${cn.text.replace(/\n/g,'<br>')}<div style="display:flex;align-items:center;justify-content:space-between;margin-top:4px"><span style="font-size:10px;color:var(--text3)">${cn.createdBy} · ${fmtDateTime(cn.createdAt)}</span>${currentUser.id===cn.createdById?`<div style="display:flex;gap:4px"><button onclick="startEditCallNote('${cn.id}','${b.id}')" style="background:none;border:none;cursor:pointer;font-size:11px;color:var(--text3);padding:1px 4px;border-radius:4px;font-family:inherit"><i class=\"ti ti-edit\" style=\"font-size:11px\"></i></button><button onclick="deleteNote('${cn.id}')" style="background:none;border:none;cursor:pointer;font-size:11px;color:#DC2626;padding:1px 4px;border-radius:4px;font-family:inherit"><i class=\"ti ti-trash\" style=\"font-size:11px\"></i></button></div>`:''}</div></div><div id="child-note-edit-${cn.id}" style="display:none;margin-bottom:5px;gap:6px;align-items:flex-end"><textarea id="child-note-edit-input-${cn.id}" style="flex:1;font-size:12px;min-height:40px;resize:vertical">${cn.text}</textarea><div style="display:flex;gap:4px"><button class="btn btn-primary btn-sm" onclick="saveEditCallNote('${cn.id}')"><i class=\"ti ti-check\"></i></button><button class="btn btn-ghost btn-sm" onclick="cancelEditCallNote('${cn.id}')"><i class=\"ti ti-x\"></i></button></div></div>`).join('')}
+                ${childNotes.map(cn=>`<div style="margin-bottom:5px;padding:6px 10px;background:var(--surface2);border-radius:7px;border-left:2px solid var(--green-m);font-size:12px;color:var(--text2);line-height:1.5" id="child-note-view-${cn.id}">${(cn.text||'').replace(/\n/g,'<br>')}<div style="display:flex;align-items:center;justify-content:space-between;margin-top:4px"><span style="font-size:10px;color:var(--text3)">${cn.createdBy} · ${fmtDateTime(cn.createdAt)}</span>${currentUser.id===cn.createdById?`<div style="display:flex;gap:4px"><button onclick="startEditCallNote('${cn.id}','${b.id}')" style="background:none;border:none;cursor:pointer;font-size:11px;color:var(--text3);padding:1px 4px;border-radius:4px;font-family:inherit"><i class=\"ti ti-edit\" style=\"font-size:11px\"></i></button><button onclick="deleteNote('${cn.id}')" style="background:none;border:none;cursor:pointer;font-size:11px;color:#DC2626;padding:1px 4px;border-radius:4px;font-family:inherit"><i class=\"ti ti-trash\" style=\"font-size:11px\"></i></button></div>`:''}</div></div><div id="child-note-edit-${cn.id}" style="display:none;margin-bottom:5px;gap:6px;align-items:flex-end"><textarea id="child-note-edit-input-${cn.id}" style="flex:1;font-size:12px;min-height:40px;resize:vertical">${cn.text||''}</textarea><div style="display:flex;gap:4px"><button class="btn btn-primary btn-sm" onclick="saveEditCallNote('${cn.id}')"><i class=\"ti ti-check\"></i></button><button class="btn btn-ghost btn-sm" onclick="cancelEditCallNote('${cn.id}')"><i class=\"ti ti-x\"></i></button></div></div>`).join('')}
                 <button onclick="(function(){const el=document.getElementById('call-note-${n.id}');el.style.display=el.style.display==='none'?'flex':'none';})()" style="background:none;border:none;cursor:pointer;color:var(--text3);display:inline-flex;align-items:center;padding:2px 0;font-family:inherit" title="Add note to this call"><i class="ti ti-plus" style="font-size:15px;font-weight:700"></i></button>
                 ${isSms&&n.direction==='incoming'?`<button onclick="(function(){const el=document.getElementById('sms-reply-${n.id}');el.style.display=el.style.display==='none'?'flex':'none';})()" style="background:none;border:none;cursor:pointer;color:var(--blue-d,#185FA5);display:inline-flex;align-items:center;padding:2px 0 2px 8px;font-family:inherit" title="Reply by SMS"><i class="ti ti-arrow-back-up" style="font-size:15px;font-weight:700"></i></button>`:''}
                 <div id="call-note-${n.id}" style="display:none;margin-top:6px;gap:8px;align-items:flex-end">
@@ -1962,7 +1969,7 @@ function renderBrokers(){
         </div>
       </div>
     </div>`;
-  }).join('');
+  })();}catch(err){console.error('Broker card failed:',b&&b.id,b&&b.name,err);return'';}}).join('');
 }
 
 function renderProperties(){
@@ -1970,7 +1977,7 @@ function renderProperties(){
   const filter=(document.getElementById('prop-filter')||{}).value||'';
   const zipFilter=(document.getElementById('prop-zip-filter')||{}).value?.trim()||'';
   const tf=(document.getElementById('prop-type-filter')||{}).value||'';
-  const list=pArr().filter(p=>p.address.toLowerCase().includes(search)&&(!filter||p.status===filter)&&(!tf||p.type===tf)&&(!zipFilter||( p.zip||'').includes(zipFilter)))
+  const list=pArr().filter(p=>(p.address||'').toLowerCase().includes(search)&&(!filter||p.status===filter)&&(!tf||p.type===tf)&&(!zipFilter||( p.zip||'').includes(zipFilter)))
     .sort((a,b)=>{
       const za=(a.zip||'zzzzz').toLowerCase(), zb=(b.zip||'zzzzz').toLowerCase();
       if(za!==zb)return za.localeCompare(zb);
@@ -1984,7 +1991,7 @@ function renderProperties(){
   const sortedZips=Object.keys(groups).sort((a,b)=>{if(!a)return 1;if(!b)return -1;return a.localeCompare(b);});
   el.innerHTML=sortedZips.map(zip=>{
     const header=zip?`<div style="font-size:13px;font-weight:700;color:var(--text1);margin:${zip===sortedZips[0]?'0':'24px'} 0 10px;display:flex;align-items:center;gap:8px;padding:8px 12px;background:var(--surface);border:1px solid var(--border);border-radius:var(--r);border-left:3px solid var(--green)"><i class="ti ti-map-pin" style="font-size:15px;color:var(--green)"></i>${zip} <span style="font-size:12px;font-weight:400;color:var(--text2)">&nbsp;·&nbsp;${groups[zip].length} propert${groups[zip].length===1?'y':'ies'}</span></div>`:'';
-    return header+groups[zip].map(p=>{
+    return header+groups[zip].map(p=>{try{return(()=>{
     const broker=p.brokerId?state.brokers[p.brokerId]:null;
     const hp=p.listPrice||p.askingPrice||p.arv||p.renoCost;
     const pNotes=notesForProperty(p.id);
@@ -2102,7 +2109,7 @@ function renderProperties(){
               ${pIsSms&&n.smsBody?`<div class="note-text" style="font-style:italic;color:var(--text2)">"${n.smsBody.replace(/\n/g,'<br>')}"</div>`:(!pIsCall?`<div class="note-text">${(n.text||'').replace(/\n/g,'<br>')}</div>`:'')}
               ${n.summary?`<div class="note-text" style="margin-top:6px;padding:6px 10px;background:var(--surface2);border-radius:7px;border-left:2px solid var(--green-m);font-size:12px;color:var(--text2)"><span style="font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:0.05em;color:var(--text3);display:block;margin-bottom:3px">AI Summary</span>${n.summary}</div>`:''}${n.transcript?`<details style="margin-top:6px"><summary style="cursor:pointer;font-size:11px;font-weight:600;color:var(--text3)">Transcript</summary><div class="note-text" style="margin-top:4px;padding:6px 10px;background:var(--surface2);border-radius:7px;font-size:12px;color:var(--text2)">${String(n.transcript).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/\n/g,'<br>')}</div></details>`:''}
               ${pIsAuto?`<div style="margin-top:6px">
-                ${pChildNotes.map(cn=>`<div style="margin-bottom:5px;padding:6px 10px;background:var(--surface2);border-radius:7px;border-left:2px solid var(--green-m);font-size:12px;color:var(--text2);line-height:1.5">${cn.text.replace(/\n/g,'<br>')}<div style="display:flex;align-items:center;justify-content:space-between;margin-top:4px"><span style="font-size:10px;color:var(--text3)">${cn.createdBy} · ${fmtDateTime(cn.createdAt)}</span>${currentUser.id===cn.createdById?`<div style="display:flex;gap:4px"><button onclick="startEditPropCallNote('${cn.id}')" style="background:none;border:none;cursor:pointer;font-size:11px;color:var(--text3);padding:1px 4px;border-radius:4px"><i class=\"ti ti-edit\" style=\"font-size:11px\"></i></button><button onclick="deleteNote('${cn.id}')" style="background:none;border:none;cursor:pointer;font-size:11px;color:#DC2626;padding:1px 4px;border-radius:4px"><i class=\"ti ti-trash\" style=\"font-size:11px\"></i></button></div>`:''}</div></div><div id="pcn-edit-${cn.id}" style="display:none;margin-bottom:5px;gap:6px;align-items:flex-end"><textarea id="pcn-edit-input-${cn.id}" style="flex:1;font-size:12px;min-height:40px;resize:vertical">${cn.text}</textarea><div style="display:flex;gap:4px"><button class="btn btn-primary btn-sm" onclick="savePropCallNote('${cn.id}')"><i class=\"ti ti-check\"></i></button><button class="btn btn-ghost btn-sm" onclick="cancelPropCallNote('${cn.id}')"><i class=\"ti ti-x\"></i></button></div></div>`).join('')}
+                ${pChildNotes.map(cn=>`<div style="margin-bottom:5px;padding:6px 10px;background:var(--surface2);border-radius:7px;border-left:2px solid var(--green-m);font-size:12px;color:var(--text2);line-height:1.5">${(cn.text||'').replace(/\n/g,'<br>')}<div style="display:flex;align-items:center;justify-content:space-between;margin-top:4px"><span style="font-size:10px;color:var(--text3)">${cn.createdBy} · ${fmtDateTime(cn.createdAt)}</span>${currentUser.id===cn.createdById?`<div style="display:flex;gap:4px"><button onclick="startEditPropCallNote('${cn.id}')" style="background:none;border:none;cursor:pointer;font-size:11px;color:var(--text3);padding:1px 4px;border-radius:4px"><i class=\"ti ti-edit\" style=\"font-size:11px\"></i></button><button onclick="deleteNote('${cn.id}')" style="background:none;border:none;cursor:pointer;font-size:11px;color:#DC2626;padding:1px 4px;border-radius:4px"><i class=\"ti ti-trash\" style=\"font-size:11px\"></i></button></div>`:''}</div></div><div id="pcn-edit-${cn.id}" style="display:none;margin-bottom:5px;gap:6px;align-items:flex-end"><textarea id="pcn-edit-input-${cn.id}" style="flex:1;font-size:12px;min-height:40px;resize:vertical">${cn.text||''}</textarea><div style="display:flex;gap:4px"><button class="btn btn-primary btn-sm" onclick="savePropCallNote('${cn.id}')"><i class=\"ti ti-check\"></i></button><button class="btn btn-ghost btn-sm" onclick="cancelPropCallNote('${cn.id}')"><i class=\"ti ti-x\"></i></button></div></div>`).join('')}
                 <div style="margin-top:6px;display:flex;gap:8px;align-items:flex-end">
                   <textarea id="pp-call-note-input-${n.id}" placeholder="Add a note about this call..." rows="1" style="flex:1;font-size:12px;min-height:36px;resize:vertical;background:var(--surface);border:1px solid var(--border2);border-radius:8px;padding:6px 10px;font-family:inherit;color:var(--text1)"></textarea>
                   <button class="btn btn-primary btn-sm" onclick="addPropCallNote('${n.id}','${p.id}',this)"><i class="ti ti-check"></i></button>
@@ -2117,7 +2124,7 @@ function renderProperties(){
         </div>
       </div>
     </div>`;
-    }).join('');
+    })();}catch(err){console.error('Property card failed:',p&&p.id,p&&p.address,err);return'';}}).join('');
   }).join('');
 }
 
@@ -2180,7 +2187,7 @@ function rCard(b){
       </div>
       <div class="r-date"><i class="ti ti-calendar" style="font-size:12px"></i>${fmtDate(b.reminder)} · ${lbl}</div>
       ${b.reminderNote?`<div class="r-note">${b.reminderNote}</div>`:''}
-      ${lastNote?`<div class="r-note" style="margin-top:5px"><i class="ti ti-notes" style="font-size:12px;margin-right:3px;vertical-align:-2px"></i><strong>${lastNote.createdBy}:</strong> ${lastNote.text.slice(0,100)}${lastNote.text.length>100?'...':''}</div>`:''}
+      ${lastNote?`<div class="r-note" style="margin-top:5px"><i class="ti ti-notes" style="font-size:12px;margin-right:3px;vertical-align:-2px"></i><strong>${lastNote.createdBy}:</strong> ${(lastNote.text||'').slice(0,100)}${(lastNote.text||'').length>100?'...':''}</div>`:''}
       ${assignedProps.length?`<div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:8px">${assignedProps.map(p=>`<div onclick="scrollToProperty('${p.id}')" style="display:flex;align-items:center;gap:5px;background:var(--surface2);border-radius:8px;padding:5px 10px;cursor:pointer" title="View property"><i class="ti ti-building" style="font-size:12px;color:var(--text2)"></i><span style="font-size:11.5px;font-weight:500;color:var(--text1)">${p.address}</span></div>`).join('')}</div>`:''}
     </div>
     <div style="display:flex;flex-direction:column;gap:6px;position:relative">
