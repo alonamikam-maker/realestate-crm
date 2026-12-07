@@ -206,6 +206,7 @@ module.exports = async (req, res) => {
   try {
     const event = req.body;
     const type = event?.type;
+    console.log('WEBHOOK EVENT:', type, JSON.stringify(event?.data || {}).slice(0, 600));
     const data = event?.data?.object;
 
     if (!type || !data) return res.status(400).json({ error: 'Invalid payload' });
