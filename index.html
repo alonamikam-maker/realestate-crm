@@ -592,6 +592,117 @@ span[style*="border-radius:100px"]:not(.chip) i{font-size:13px !important;}
 @keyframes pipp{50%{opacity:.55}}
 .dash-brand{padding:20px 32px 0;}@media(max-width:900px){.dash-brand{padding:12px 14px 0;}}.dash-brand>div{margin-bottom:0 !important;}
 .brand-icon{width:44px !important;height:44px !important;border-radius:999px !important;background:#fff !important;flex-shrink:0;}
+/* ===== Portfolio (MHG / AH) ===== */
+.pf-group{display:flex;flex-direction:column;}
+.pf-gbtn .pf-chev{margin-left:auto;font-size:15px;transition:transform .15s;}
+.pf-group.open .pf-gbtn .pf-chev{transform:rotate(180deg);}
+.pf-list{display:none;flex-direction:column;gap:1px;margin:2px 0 6px;}
+.pf-group.open .pf-list{display:flex;}
+.pf-item{border:0;background:none;text-align:left;cursor:pointer;font-family:inherit;font-size:13px;font-weight:500;color:#B5B5B5;padding:7px 12px 7px 40px;border-radius:8px;}
+.pf-item:hover{background:#303030;color:#fff;}
+.pf-item.active{background:#303030;color:#fff;font-weight:700;}
+.pf-empty-nav{font-size:12px;color:#8A8A8A;padding:6px 12px 6px 40px;}
+#tab-portfolio .pf-wrap{padding:24px 32px 60px;max-width:1500px;}
+.pf-crumb{font-size:13px;color:var(--text2);font-weight:600;}
+.pf-hd{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap;margin-bottom:16px;}
+.pf-hd h1{font-size:28px;font-weight:800;margin:2px 0 0;color:#1A1A1A;}
+.pf-sub{font-size:14px;color:var(--text2);}
+.pf-hd-btns{display:flex;gap:10px;}
+.pf-btn{padding:9px 16px;border:1px solid var(--border);border-radius:8px;background:#fff;font-weight:700;font-size:14px;cursor:pointer;font-family:inherit;color:#1A1A1A;}
+.pf-btn:hover{background:#F6F6F6;}
+.pf-btn.pri{background:var(--green);border-color:var(--green);color:#14210A;font-weight:800;}
+.pf-btn.pri:hover{background:#6E9430;}
+.pf-btn.sm{padding:5px 12px;font-size:12px;border-radius:8px;}
+.pf-kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:16px;}
+.pf-kpi{background:#fff;border:1px solid var(--border);border-radius:12px;padding:14px 18px;}
+.pf-kpi .l{font-size:12px;font-weight:700;color:var(--text2);}
+.pf-kpi .v{font-size:26px;font-weight:800;color:#1A1A1A;}
+.pf-kpi .s{font-size:12px;color:var(--text2);}
+.pf-tabs{display:flex;gap:6px;border-bottom:1px solid var(--border);margin-bottom:16px;}
+.pf-tab{padding:10px 16px;font-size:14px;font-weight:800;border:0;border-bottom:3px solid transparent;color:var(--text2);background:none;cursor:pointer;font-family:inherit;}
+.pf-tab.on{border-bottom-color:var(--green);color:#1A1A1A;}
+.pf-cols{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:14px;align-items:start;}
+.pf-col{display:flex;flex-direction:column;gap:14px;min-width:0;}
+.pf-panel{background:#fff;border:1px solid var(--border);border-radius:12px;overflow:hidden;}
+.pf-ph{padding:13px 18px;background:#1A1A1A;color:#F2F2EE;font-weight:700;font-size:16px;display:flex;justify-content:space-between;align-items:center;gap:10px;}
+.pf-ph .pf-add{background:var(--green);color:#14210A;font-size:12px;font-weight:800;padding:4px 12px;border-radius:8px;border:0;cursor:pointer;font-family:inherit;}
+.pf-ph select{width:auto;padding:4px 8px;font-size:12px;font-weight:700;background:#2A2A2A;color:#fff;border:1px solid #444;border-radius:8px;}
+.pf-th,.pf-tr{display:grid;grid-template-columns:1.2fr 1fr 1fr 1fr .8fr 76px;padding:10px 18px;align-items:center;font-size:14px;}
+.pf-th{font-size:12px;font-weight:800;color:var(--text2);background:#F6F6F6;}
+.pf-tr{border-top:1px solid var(--border);font-weight:700;cursor:pointer;padding:12px 18px;}
+.pf-tr:hover{background:#FAFAFA;}
+.pf-neg{color:#B03A2E;}.pf-pos{color:#3F6B10;}
+.pf-badge{display:inline-block;font-size:12px;font-weight:800;padding:3px 10px;border-radius:999px;cursor:pointer;border:0;font-family:inherit;}
+.pf-b-draft,.pf-b-due,.pf-b-pending{background:#FBF3D0;color:#1A1A1A;}
+.pf-b-final,.pf-b-paid{background:#E4EFD0;color:#3F6B10;}
+.pf-b-over{background:#FBE3E0;color:#B03A2E;}
+.pf-file{display:flex;gap:8px;align-items:center;}
+.pf-file a,.pf-file button{color:#3F6B10;background:none;border:0;cursor:pointer;font-size:18px;padding:0;display:inline-flex;}
+.pf-file .x{color:#9CA3AF;font-size:14px;}
+.pf-body{padding:6px 18px 14px 40px;background:#FAFAFA;border-top:1px solid var(--border);}
+.pf-ln{display:flex;justify-content:space-between;align-items:center;font-size:13px;padding:8px 10px;font-weight:700;border-top:1px solid #D4D4D4;margin:0 -10px;gap:10px;}
+.pf-ln:first-child{border-top:0;}
+.pf-ln.grp{font-weight:800;background:#F1F1F1;}
+.pf-ln.sub{font-size:12.5px;padding:6px 10px 6px 26px;font-weight:600;color:#4B4B4B;border-top:1px dotted #D4D4D4;}
+.pf-ln .r{display:flex;align-items:center;gap:6px;flex:0 0 auto;}
+.pf-ln .nm{min-width:0;overflow:hidden;text-overflow:ellipsis;}
+.pf-ln .nm small{font-weight:500;color:var(--text2);}
+.pf-amt{width:76px !important;text-align:left;padding:3px 6px !important;border:1px solid transparent !important;background:transparent !important;font-weight:inherit;font-size:inherit !important;border-radius:6px;}
+.pf-amt:hover{border-color:var(--border2) !important;}
+.pf-amt:focus{background:#fff !important;border-color:var(--green) !important;}
+.pf-del{border:0;background:none;color:#B5B5B5;cursor:pointer;font-size:14px;padding:2px 4px;}
+.pf-del:hover{color:#B03A2E;}
+.pf-addln{display:grid;grid-template-columns:1.2fr 1.4fr 110px auto;gap:8px;margin-top:10px;align-items:center;}
+.pf-addln input,.pf-addln select{padding:7px 10px;font-size:13px;}
+.pf-addln .newcat{grid-column:1/-1;display:none;}
+.pf-foot{display:flex;justify-content:space-between;margin-top:10px;font-size:12px;}
+.pf-foot button{border:0;background:none;color:#B03A2E;cursor:pointer;font-family:inherit;font-size:12px;font-weight:700;}
+.pf-donut-wrap{display:grid;grid-template-columns:220px 1fr;gap:24px;padding:20px 22px;align-items:center;}
+.pf-donut{position:relative;width:200px;height:200px;margin:0 auto;}
+.pf-donut svg{width:200px;height:200px;}
+.pf-dc{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;}
+.pf-dc .a{font-size:10.5px;font-weight:800;color:var(--text2);letter-spacing:.05em;}
+.pf-dc .b{font-size:22px;font-weight:800;}
+.pf-dc .c{font-size:11px;color:var(--text2);}
+.pf-leg{display:flex;flex-direction:column;}
+.pf-lg{display:flex;align-items:center;gap:8px;padding:9px 0;border-top:1px solid var(--border);font-size:14px;font-weight:700;}
+.pf-lg:first-child{border-top:0;}
+.pf-lg .dot{width:11px;height:11px;border-radius:3px;flex:0 0 auto;}
+.pf-lg .p{margin-left:auto;color:var(--text2);font-weight:600;font-size:13px;}
+.pf-lg .v{min-width:80px;text-align:right;}
+.pf-lg.tot{justify-content:space-between;}
+.pf-note{font-size:11.5px;color:var(--text2);margin-top:8px;line-height:1.5;}
+.pf-hud{padding:14px 16px;}
+.pf-thumb{height:170px;border:1px solid var(--border);border-radius:10px;background:#F6F6F6;display:flex;align-items:center;justify-content:center;overflow:hidden;flex-direction:column;gap:6px;color:var(--text2);font-size:13px;text-align:center;padding:10px;}
+.pf-thumb img{max-width:100%;max-height:100%;object-fit:contain;}
+.pf-thumb i{font-size:38px;color:#B5B5B5;}
+.pf-hud-btns{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap;}
+.pf-hud-txt{font-size:12.5px;color:var(--text2);margin-top:10px;}
+.pf-dr{display:flex;justify-content:space-between;gap:12px;padding:9px 18px;border-top:1px solid var(--border);font-size:13.5px;}
+.pf-dr:first-of-type{border-top:0;}
+.pf-dr .k{color:var(--text2);font-weight:700;}
+.pf-dr .v{font-weight:700;text-align:right;}
+.pf-blank{color:#B5B5B5;}
+.pf-emp{padding:28px 18px;text-align:center;color:var(--text2);font-size:14px;}
+.pf-lth,.pf-ltr{display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr 90px;padding:10px 18px;align-items:center;font-size:14px;}
+.pf-lth{font-size:12px;font-weight:800;color:var(--text2);background:#F6F6F6;}
+.pf-ltr{border-top:1px solid var(--border);font-weight:700;}
+.pf-lform{display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr auto auto;gap:8px;padding:12px 18px;border-top:1px solid var(--border);background:#FAFAFA;align-items:center;}
+.pf-lform input,.pf-lform select{padding:7px 10px;font-size:13px;}
+.pf-docs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;padding:16px;}
+.pf-dc2{border:1px solid var(--border);border-radius:10px;overflow:hidden;background:#fff;}
+.pf-dh{display:flex;justify-content:space-between;align-items:center;padding:10px 14px;background:#F6F6F6;font-weight:800;font-size:14px;}
+.pf-dh button{background:var(--green);color:#14210A;border:0;border-radius:8px;font-size:12px;font-weight:800;padding:4px 10px;cursor:pointer;font-family:inherit;}
+.pf-df{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:9px 14px;border-top:1px solid var(--border);font-size:13px;font-weight:600;}
+.pf-df a{color:inherit;text-decoration:none;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.pf-df a:hover{text-decoration:underline;}
+.pf-none{padding:14px;font-size:13px;color:var(--text3);}
+#pf-viewer .modal{max-width:1000px;}
+#pf-viewer iframe{width:100%;height:78vh;border:0;}
+#pf-viewer img{max-width:100%;max-height:78vh;display:block;margin:0 auto;}
+@media(max-width:1100px){.pf-cols{grid-template-columns:1fr;}.pf-docs{grid-template-columns:1fr 1fr;}.pf-kpis{grid-template-columns:1fr 1fr;}.pf-donut-wrap{grid-template-columns:1fr;}}
+@media(max-width:768px){#tab-portfolio .pf-wrap{padding:16px;}}
+
 </style>
 </head>
 <body>
@@ -659,6 +770,8 @@ span[style*="border-radius:100px"]:not(.chip) i{font-size:13px !important;}
       <button class="tab-btn" onclick="openSellerTab('jerry-leads')" id="nav-sellers-jerry-leads"><i class="ti ti-user-star"></i>Jerry Leads</button>
       <button class="tab-btn" onclick="openSellerTab('cold-calling')" id="nav-sellers-cold-calling"><i class="ti ti-phone-outgoing"></i>Cold Calling Leads</button>
       <button class="tab-btn" onclick="openSellerTab('')" id="nav-sellers"><i class="ti ti-home-dollar"></i>Sellers - All</button>
+      <div class="pf-group" id="pf-group-MHG"><button class="tab-btn pf-gbtn" onclick="pfToggleGroup('MHG')"><i class="ti ti-building-community"></i>MHG<i class="ti ti-chevron-down pf-chev"></i></button><div class="pf-list" id="pf-list-MHG"></div></div>
+      <div class="pf-group" id="pf-group-AH"><button class="tab-btn pf-gbtn" onclick="pfToggleGroup('AH')"><i class="ti ti-home-2"></i>AH<i class="ti ti-chevron-down pf-chev"></i></button><div class="pf-list" id="pf-list-AH"></div></div>
       <button class="tab-btn" onclick="switchTab('calculator')" id="nav-calculator"><i class="ti ti-calculator"></i>Calculator</button>
     <div style="position:relative;width:100%">
       <button class="tab-btn" onclick="toggleCalDropdown()" id="cal-dropdown-btn" style="gap:5px;position:relative">
@@ -856,6 +969,8 @@ span[style*="border-radius:100px"]:not(.chip) i{font-size:13px !important;}
 </div>
 
 <!-- Calculator Tab -->
+<div class="tab-content" id="tab-portfolio"></div>
+
 <div class="tab-content" id="tab-calculator">
   <div class="page">
     <div class="page-hd" style="margin-top:0"><div><div class="page-title">Calculator</div><div class="page-sub">Green-outlined boxes are inputs. Percentages and price per sq ft are fixed.</div></div></div>
@@ -1166,16 +1281,20 @@ span[style*="border-radius:100px"]:not(.chip) i{font-size:13px !important;}
   </div>
 </div>
 
+<div class="overlay" id="pf-modal" onclick="if(event.target===this)pfCloseModal()"><div class="modal" id="pf-modal-box"></div></div>
+<div class="overlay" id="pf-viewer" onclick="if(event.target===this)this.classList.remove('open')"><div class="modal"><div class="modal-hd"><span>HUD-1</span><button class="btn btn-ghost" onclick="document.getElementById('pf-viewer').classList.remove('open')">&#10005;</button></div><div id="pf-viewer-body"></div></div></div>
 <div id="toast"></div>
 
 <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-database-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-storage-compat.js"></script>
 <script>
 firebase.initializeApp({
   databaseURL:"https://maple-holdings-group-default-rtdb.firebaseio.com/",
   apiKey:"AIzaSyBCFSyCwhKvhdRbQpqxgaSc0gRVxsA1ExU",
-  authDomain:"maple-holdings-group.firebaseapp.com"
+  authDomain:"maple-holdings-group.firebaseapp.com",
+  storageBucket:"maple-holdings-group.firebasestorage.app"
 });
 const db=firebase.database();
 
@@ -2827,7 +2946,7 @@ function switchTab(tab){
   document.querySelectorAll('.tab-btn[id^="nav-sellers"]').forEach(b=>b.classList.remove('active'));
   if(tab==='sellers'){const nb=document.getElementById('nav-sellers'+(currentSellerCat?'-'+currentSellerCat:''));if(nb)nb.classList.add('active');}
   if(tab==='calendar')setTimeout(renderCalendar,50);
-  ['dashboard','brokers','properties','reminders','calculator','calendar','sellers'].forEach(t=>{
+  ['dashboard','brokers','properties','reminders','calculator','calendar','sellers','portfolio'].forEach(t=>{
     const tabEl=document.getElementById('tab-'+t);
     const navEl=document.getElementById('nav-'+t);
     if(!tabEl)return;
@@ -3416,6 +3535,300 @@ function checkUpcomingMeetings(){
 }
 setInterval(checkUpcomingMeetings, 60000);
 // ── End Calendar ──────────────────────────────
+
+/* ===== Portfolio (MHG / AH) ===== */
+const PF_FIELDS=[['type','Type'],['bb','Beds / baths'],['sqft','Sq ft'],['price','Purchase price'],['closing','Closing date'],['rent','Rent'],['tenant','Tenant'],['leaseEnd','Lease ends'],['mgmtCo','Management co.'],['mgmtFee','Mgmt fee'],['lender','Mortgage lender'],['loanBal','Loan balance'],['rate','Interest rate'],['mortgage','Monthly mortgage'],['ins','Insurance / yr'],['tax','Property tax / yr']];
+const PF_EXP_ORDER=['Repairs','Management','Utilities','Insurance','Taxes','Supplies'];
+const PF_UTIL=['Gas','Water & Sewer','Electric','Trash','Internet'];
+const PF_DOC_CATS=[['insurance','Insurance'],['lease','Lease agreements'],['loan','Loan agreements'],['mortgage','Mortgage'],['contracts','Purchase / Sale contracts'],['other','Other']];
+const PF_SEED=[
+['MHG','5095 E 86th St',{type:'SFR',bb:'3 / 1',sqft:'1443',price:'102500',closing:'10/06/2025',rent:'1925',mgmtCo:'Alpha RE Solutions',mgmtFee:'10%',tax:'4000'}],
+['MHG','5165 Lee Rd',{type:'SFR',bb:'3 / 1',sqft:'1268',price:'105000',closing:'02/06/2026',rent:'1995',mgmtCo:'Alpha RE Solutions',mgmtFee:'10%',tax:'2740'}],
+['MHG','20571 Naumann Ave',{type:'SFR',bb:'3 / 2',sqft:'1200',price:'105000',closing:'12/01/2025',mgmtCo:'Alpha RE Solutions',mgmtFee:'10%',tax:'3040'}],
+['MHG','26471 Shoreview Ave',{type:'SFR',bb:'3 / 1.5',price:'90000',closing:'01/29/2026',rent:'1310',mgmtCo:'Alpha RE Solutions',mgmtFee:'10%',tax:'2700'}],
+['MHG','16206 Turney Rd',{type:'SFR',bb:'3 / 2',sqft:'1092',price:'85000',rent:'2200',mgmtCo:'Alpha RE Solutions',mgmtFee:'10%',tax:'3131'}],
+['AH','19870 Pasnow Ave',{type:'SFR',bb:'3 / 2',sqft:'1264',price:'77500',mgmtCo:'Alpha RE Solutions',mgmtFee:'10%',tax:'2800'}],
+['AH','19716 Mohawk Ave',{type:'SFR',bb:'3 / 1',sqft:'1340',price:'90000',closing:'12/29/2025',rent:'1725',mgmtCo:'Alpha RE Solutions',mgmtFee:'10%',tax:'1900'}]
+];
+state.portfolio={};state.portfolioMeta={};
+let pfCur=sessionStorage.getItem('crm_pf')||'',pfTab='statements',pfOpen={},pfDM='',pfDY='',pfLoanForm=false,pfStarted=false,pfLoaded=false;
+const pfOpenGroups={MHG:false,AH:false};
+const pfEsc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pfNum=v=>{const n=parseFloat(String(v==null?'':v).replace(/[^0-9.\-]/g,''));return isFinite(n)?n:0;};
+const pfR2=n=>Math.round(n*100)/100;
+const pfMoney=n=>{n=pfR2(n);const a=Math.abs(n);const s='$'+(Number.isInteger(a)?a.toLocaleString('en-US'):a.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2}));return n<0?'-'+s:s;};
+const pfPct=(a,b)=>b>0?Math.round(a/b*100)+'%':'-';
+const pfMonthLbl=ym=>{const[y,m]=ym.split('-').map(Number);return new Date(y,m-1,1).toLocaleString('en-US',{month:'short',year:'numeric'});};
+const pfSlug=s=>s.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+function pfFmt(k,v){
+  if(v===undefined||v===null||String(v).trim()==='')return '<span class="pf-blank">-</span>';
+  v=String(v).trim();
+  if(['price','loanBal','ins','tax'].includes(k))return pfMoney(pfNum(v));
+  if(['rent','mortgage'].includes(k))return pfMoney(pfNum(v))+' / mo';
+  if(k==='sqft')return pfNum(v).toLocaleString('en-US');
+  if(k==='rate'||k==='mgmtFee')return pfEsc(/^[\d.]+$/.test(v)?v+'%':v);
+  return pfEsc(v);
+}
+function pfProps(g){return Object.entries(state.portfolio).map(([id,p])=>({id,...p})).filter(p=>p.group===g).sort((a,b)=>(a.order||0)-(b.order||0)||a.address.localeCompare(b.address));}
+function pfTotals(s){let inc=0,exp=0;Object.values((s&&s.lines)||{}).forEach(l=>{const a=pfNum(l.amount);if(l.type==='inc')inc+=a;else exp+=a;});return{inc:pfR2(inc),exp:pfR2(exp),net:pfR2(inc-exp)};}
+function pfStmts(p){return Object.entries(p.statements||{}).map(([ym,s])=>({ym,...s,...pfTotals(s)})).sort((a,b)=>b.ym.localeCompare(a.ym));}
+
+/* ---------- data + nav ---------- */
+function pfStart(){
+  if(pfStarted)return;pfStarted=true;
+  db.ref('portfolioMeta').on('value',s=>{state.portfolioMeta=s.val()||{};pfRenderIfActive();});
+  db.ref('portfolio').on('value',snap=>{
+    state.portfolio=snap.val()||{};
+    if(!pfLoaded){pfLoaded=true;if(!snap.exists())pfSeed();}
+    pfRenderNav();pfRenderIfActive();
+  },e=>{console.error('portfolio read',e);showToast('Portfolio: no permission to read data',4000);});
+}
+firebase.auth().onAuthStateChanged(u=>{if(u)pfStart();});
+function pfSeed(){
+  db.ref('meta/portfolio_seeded').once('value').then(s=>{
+    if(s.val())return;
+    const up={};
+    PF_SEED.forEach(([g,addr,d],i)=>{up[pfSlug(addr)]={group:g,address:addr,order:i,details:d};});
+    return db.ref('portfolio').update(up).then(()=>db.ref('meta/portfolio_seeded').set(true));
+  }).catch(e=>{console.error('seed',e);showToast('Could not create portfolio: '+(e.code||e.message),5000);});
+}
+function pfIsActive(){const t=document.getElementById('tab-portfolio');return t&&t.classList.contains('active');}
+function pfRenderIfActive(){if(!pfIsActive())return;const a=document.activeElement;if(a&&a.classList&&a.classList.contains('pf-draft'))return;pfRender();}
+function pfRenderNav(){
+  const on=pfIsActive();
+  ['MHG','AH'].forEach(g=>{
+    const list=document.getElementById('pf-list-'+g),grp=document.getElementById('pf-group-'+g);
+    if(!list||!grp)return;
+    const items=pfProps(g);
+    if(on&&items.some(p=>p.id===pfCur))pfOpenGroups[g]=true;
+    grp.classList.toggle('open',!!pfOpenGroups[g]);
+    list.innerHTML=items.length?items.map(p=>`<button class="pf-item${on&&p.id===pfCur?' active':''}" onclick="pfOpenProp('${p.id}')">${pfEsc(p.address)}</button>`).join(''):'<div class="pf-empty-nav">No properties</div>';
+  });
+}
+function pfToggleGroup(g){pfOpenGroups[g]=!pfOpenGroups[g];pfRenderNav();}
+function pfOpenProp(id){pfCur=id;sessionStorage.setItem('crm_pf',id);pfTab='statements';pfDM='';pfDY='';pfLoanForm=false;switchTab('portfolio');}
+(function(){const o=switchTab;switchTab=function(t){o(t);pfRenderNav();if(t==='portfolio')pfRender();};})();
+
+/* ---------- uploads ---------- */
+function pfPick(cb,multiple){const i=document.createElement('input');i.type='file';i.multiple=!!multiple;i.onchange=()=>{const f=[...i.files];if(f.length)cb(f);};i.click();}
+async function pfUploadFile(pid,folder,file){
+  if(file.size>25*1024*1024){showToast('File too large (max 25 MB)',4000);return null;}
+  try{
+    showToast('Uploading...',30000);
+    const path=`portfolio/${pid}/${folder}/${Date.now()}_${file.name.replace(/[^\w.\-]+/g,'_')}`;
+    const ref=firebase.storage().ref(path);
+    await ref.put(file);
+    const url=await ref.getDownloadURL();
+    showToast('Uploaded');
+    return{url,name:file.name,path,type:file.type||''};
+  }catch(e){console.error(e);showToast('Upload failed: '+(e.code||e.message),6000);return null;}
+}
+function pfRmFile(path){if(path)try{firebase.storage().ref(path).delete().catch(()=>{});}catch(e){}}
+
+/* ---------- page ---------- */
+function pfSetTab(t){pfTab=t;pfRender();}
+function pfRender(){
+  const el=document.getElementById('tab-portfolio');if(!el)return;
+  const p=state.portfolio[pfCur];
+  if(!p){el.innerHTML='<div class="pf-wrap"><div class="pf-emp">'+(pfLoaded?'Pick a property from the sidebar (MHG or AH).':'Loading...')+'</div></div>';return;}
+  const d=p.details||{};
+  const st=pfStmts(p);
+  const yr=String(new Date().getFullYear());
+  const ytd=st.filter(s=>s.ym.startsWith(yr));
+  const iy=pfR2(ytd.reduce((a,s)=>a+s.inc,0)),ey=pfR2(ytd.reduce((a,s)=>a+s.exp,0)),ny=pfR2(iy-ey);
+  const sub=[d.type,d.bb?d.bb+' bd/ba':'',d.sqft?pfNum(d.sqft).toLocaleString('en-US')+' sq ft':''].filter(Boolean).join(' · ');
+  el.innerHTML=`<div class="pf-wrap">
+  <div class="pf-hd"><div><div class="pf-crumb">${pfEsc(p.group)} / Properties</div><h1>${pfEsc(p.address)}</h1><div class="pf-sub">${pfEsc(sub)||'&nbsp;'}</div></div>
+  <div class="pf-hd-btns"><button class="pf-btn" onclick="pfEditDetails()">Edit details</button><button class="pf-btn pri" onclick="pfAddStmtModal()">+ Add statement</button></div></div>
+  <div class="pf-kpis">
+   <div class="pf-kpi"><div class="l">Income YTD</div><div class="v">${pfMoney(iy)}</div><div class="s">${ytd.length} month${ytd.length===1?'':'s'}</div></div>
+   <div class="pf-kpi"><div class="l">Expenses YTD</div><div class="v">${pfMoney(ey)}</div><div class="s">${iy>0?pfPct(ey,iy)+' of income':'-'}</div></div>
+   <div class="pf-kpi"><div class="l">Net income YTD</div><div class="v" style="color:${ny<0?'#B03A2E':'#3F6B10'}">${pfMoney(ny)}</div><div class="s">${ytd.length?pfMoney(ny/ytd.length)+' / month':'-'}</div></div>
+   <div class="pf-kpi"><div class="l">Occupancy</div><div class="v">${d.tenant?'Occupied':'-'}</div><div class="s">${d.tenant?pfEsc(d.tenant)+(d.leaseEnd?' · lease ends '+pfEsc(d.leaseEnd):''):'Tenant not set'}</div></div>
+  </div>
+  <div class="pf-tabs"><button class="pf-tab${pfTab==='statements'?' on':''}" onclick="pfSetTab('statements')">Statements</button><button class="pf-tab${pfTab==='documents'?' on':''}" onclick="pfSetTab('documents')">Documents</button></div>
+  ${pfTab==='statements'?pfStatementsTab(p,st):pfDocumentsTab(p)}
+  </div>`;
+}
+
+/* ---------- statements tab ---------- */
+function pfStatementsTab(p,st){
+  const d=p.details||{};
+  let rows='';
+  if(!st.length)rows='<div class="pf-emp">No statements yet. Click + Add statement.</div>';
+  st.forEach(s=>{
+    const open=!!pfOpen[s.ym];
+    const stc=(s.status||'Draft').toLowerCase()==='final'?'final':'draft';
+    rows+=`<div class="pf-tr" onclick="pfTog('${s.ym}')"><span>${open?'&#9662;':'&#9656;'} ${pfMonthLbl(s.ym)}</span><span>${pfMoney(s.inc)}</span><span class="pf-neg">${pfMoney(s.exp)}</span><span class="${s.net<0?'pf-neg':'pf-pos'}" style="font-weight:800">${pfMoney(s.net)}</span><span><button class="pf-badge pf-b-${stc}" title="Click to change" onclick="event.stopPropagation();pfToggleStatus('${s.ym}')">${stc==='final'?'Final':'Draft'}</button></span><span class="pf-file" onclick="event.stopPropagation()">${s.file&&s.file.url?`<a href="${pfEsc(s.file.url)}" target="_blank" rel="noopener" title="${pfEsc(s.file.name)}"><i class="ti ti-file-text"></i></a><button class="x" title="Remove file" onclick="pfRemoveStmtFile('${s.ym}')">&#10005;</button>`:`<button title="Upload statement file" onclick="pfUploadStmtFile('${s.ym}')"><i class="ti ti-upload"></i></button>`}</span></div>`;
+    if(open)rows+=pfStmtBody(p,s);
+  });
+  const months=st.map(s=>s.ym),years=[...new Set(st.map(s=>s.ym.slice(0,4)))].sort().reverse();
+  const dm=months.includes(pfDM)?pfDM:(months[0]||'');
+  const dy=years.includes(pfDY)?pfDY:(years.includes(String(new Date().getFullYear()))?String(new Date().getFullYear()):(years[0]||''));
+  const mort=pfNum(d.mortgage);
+  const ms=st.find(s=>s.ym===dm);
+  const ys=st.filter(s=>s.ym.startsWith(dy));
+  const mDon=pfDonutPanel('Where the rent goes - '+(dm?pfMonthLbl(dm):'no data'),
+    months.length?`<select onchange="pfDM=this.value;pfRender()">${months.map(m=>`<option value="${m}"${m===dm?' selected':''}>${pfMonthLbl(m)}</option>`).join('')}</select>`:'',
+    ms?ms.inc:0,ms?ms.exp:0,ms?mort:0);
+  const yInc=pfR2(ys.reduce((a,s)=>a+s.inc,0)),yExp=pfR2(ys.reduce((a,s)=>a+s.exp,0));
+  const yDon=pfDonutPanel('Where the rent goes - year to date',
+    years.length?`<select onchange="pfDY=this.value;pfRender()">${years.map(y=>`<option value="${y}"${y===dy?' selected':''}>${y}</option>`).join('')}</select>`:'',
+    yInc,yExp,pfR2(mort*ys.length));
+  const hud=p.hud1&&p.hud1.url?p.hud1:null;
+  const isImg=hud&&(/^image\//.test(hud.type||'')||/\.(png|jpe?g|gif|webp)$/i.test(hud.name||''));
+  const thumb=hud?(isImg?`<img src="${pfEsc(hud.url)}" alt="HUD-1">`:`<i class="ti ti-file-text"></i><div>${pfEsc(hud.name)}</div>`):'<i class="ti ti-file-upload"></i><div>No HUD-1 uploaded yet</div>';
+  const hudCard=`<div class="pf-panel"><div class="pf-ph"><span>HUD-1 (closing statement)</span></div><div class="pf-hud"><div class="pf-thumb">${thumb}</div>
+   <div class="pf-hud-btns">${hud?`<button class="pf-btn sm" onclick="pfEnlarge()">&#8599; Enlarge</button><a class="pf-btn sm" style="text-decoration:none" href="${pfEsc(hud.url)}" target="_blank" rel="noopener">Open</a><button class="pf-btn sm" onclick="pfUploadHud()">Replace</button>`:`<button class="pf-btn sm pri" onclick="pfUploadHud()">+ Upload HUD-1</button>`}</div>
+   <div class="pf-hud-txt">${d.closing?'Closed '+pfEsc(d.closing):'Closing date not set'}${d.price?' · Purchase '+pfMoney(pfNum(d.price)):''}</div></div></div>`;
+  const det=`<div class="pf-panel"><div class="pf-ph"><span>Property details</span><button class="pf-add" onclick="pfEditDetails()">Edit</button></div>${PF_FIELDS.map(([k,l])=>`<div class="pf-dr"><span class="k">${l}</span><span class="v">${pfFmt(k,d[k])}</span></div>`).join('')}</div>`;
+  return `<div class="pf-cols"><div class="pf-col">
+   <div class="pf-panel"><div class="pf-ph"><span>Monthly statements</span><button class="pf-add" onclick="pfAddStmtModal()">+ Add</button></div>
+    <div class="pf-th"><span>Month</span><span>Income</span><span>Expenses</span><span>Net</span><span>Status</span><span>File</span></div>${rows}</div>
+   ${mDon}${yDon}</div><div class="pf-col">${hudCard}${det}</div></div>`;
+}
+function pfDonutPanel(title,sel,inc,exp,mort){
+  const net=pfR2(inc-exp-mort),noi=pfR2(inc-exp);
+  const base=Math.max(inc,exp+mort),C=2*Math.PI*70;
+  let arcs='';
+  if(base>0){
+    let off=0;
+    [[exp,'#C0392B'],[mort,'#1A1A1A'],[Math.max(net,0),'#7BA337']].forEach(([v,c])=>{
+      if(v<=0)return;const len=v/base*C;
+      arcs+=`<circle cx="90" cy="90" r="70" fill="none" stroke="${c}" stroke-width="26" stroke-dasharray="${len.toFixed(2)} ${(C-len).toFixed(2)}" stroke-dashoffset="${(-off).toFixed(2)}" transform="rotate(-90 90 90)"/>`;
+      off+=len;
+    });
+  }
+  const has=inc>0||exp>0||mort>0;
+  return `<div class="pf-panel"><div class="pf-ph"><span>${pfEsc(title)}</span>${sel}</div><div class="pf-donut-wrap">
+   <div class="pf-donut"><svg viewBox="0 0 180 180"><circle cx="90" cy="90" r="70" fill="none" stroke="#EEE" stroke-width="26"/>${arcs}</svg>
+   <div class="pf-dc"><div class="a">NET CASH FLOW</div><div class="b" style="color:${net<0?'#B03A2E':'#1A1A1A'}">${has?pfMoney(net):'-'}</div><div class="c">after mortgage</div></div></div>
+   <div class="pf-leg">
+    <div class="pf-lg tot"><span>Income</span><span>${pfMoney(inc)}</span></div>
+    <div class="pf-lg"><span class="dot" style="background:#C0392B"></span><span>Expenses</span><span class="p">${pfPct(exp,inc)}</span><span class="v">${exp?'-':''}${pfMoney(exp)}</span></div>
+    <div class="pf-lg tot"><span>Net operating income (NOI)</span><span>${pfMoney(noi)}</span></div>
+    <div class="pf-lg"><span class="dot" style="background:#1A1A1A"></span><span>Mortgage</span><span class="p">${pfPct(mort,inc)}</span><span class="v">${mort?'-':''}${pfMoney(mort)}</span></div>
+    <div class="pf-lg"><span class="dot" style="background:#7BA337"></span><span>Net cash flow</span><span class="p">${pfPct(Math.max(net,0),inc)}</span><span class="v" style="color:${net<0?'#B03A2E':'#3F6B10'}">${pfMoney(net)}</span></div>
+    <div class="pf-note">NOI = income minus operating expenses, before mortgage. Net cash flow = what is left after the mortgage.${mort?'':' Add the monthly mortgage in Edit details to include it.'}</div>
+   </div></div></div>`;
+}
+function pfCatOptions(){
+  const custom=Object.values(state.portfolioMeta.cats||{});
+  return `<optgroup label="Income"><option value="inc|Rent">Rent</option><option value="inc|Other income">Other income</option></optgroup>
+  <optgroup label="Expenses">${['Repairs','Management','Insurance','Taxes','Supplies'].concat(custom).map(c=>`<option value="exp|${pfEsc(c)}">${pfEsc(c)}</option>`).join('')}</optgroup>
+  <optgroup label="Utilities">${PF_UTIL.map(u=>`<option value="exp|Utilities|${pfEsc(u)}">Utilities - ${pfEsc(u)}</option>`).join('')}</optgroup>
+  <option value="__new">+ New category</option>`;
+}
+function pfLineRow(pid,ym,l,cls,label,amountHtml){
+  return `<div class="pf-ln ${cls}"><span class="nm">${label}</span><span class="r">${amountHtml}<button class="pf-del" title="Delete line" onclick="pfDelLine('${ym}','${l.id}')">&#10005;</button></span></div>`;
+}
+function pfAmtInput(ym,l,sign){return `<span style="color:${l.type==='inc'?'#3F6B10':'#B03A2E'}">${sign}$</span><input class="pf-amt" style="color:${l.type==='inc'?'#3F6B10':'#B03A2E'}" value="${pfEsc(pfNum(l.amount).toLocaleString('en-US',{minimumFractionDigits:Number.isInteger(pfNum(l.amount))?0:2,maximumFractionDigits:2}))}" onchange="pfLineAmt('${ym}','${l.id}',this.value)">`;}
+function pfStmtBody(p,s){
+  const lines=Object.entries(s.lines||{}).map(([id,l])=>({id,...l}));
+  let h='';
+  lines.filter(l=>l.type==='inc').forEach(l=>{h+=pfLineRow(p.id,s.ym,l,'',`${pfEsc(l.cat)}${l.note?' - <small>'+pfEsc(l.note)+'</small>':''}`,pfAmtInput(s.ym,l,'+'));});
+  const exp=lines.filter(l=>l.type!=='inc');
+  const cats=[...new Set(exp.map(l=>l.cat))].sort((a,b)=>{const ia=PF_EXP_ORDER.indexOf(a),ib=PF_EXP_ORDER.indexOf(b);return (ia<0?99:ia)-(ib<0?99:ib)||a.localeCompare(b);});
+  cats.forEach(c=>{
+    const ls=exp.filter(l=>l.cat===c),tot=pfR2(ls.reduce((a,l)=>a+pfNum(l.amount),0));
+    if(ls.length===1&&!ls[0].sub){const l=ls[0];h+=pfLineRow(p.id,s.ym,l,'grp',`${pfEsc(c)}${l.note?' - <small>'+pfEsc(l.note)+'</small>':''}`,pfAmtInput(s.ym,l,'-'));}
+    else{
+      h+=`<div class="pf-ln grp"><span class="nm">${pfEsc(c)}</span><span class="r pf-neg"><span style="width:76px;padding-left:6px">-${pfMoney(tot)}</span><span style="width:22px"></span></span></div>`;
+      ls.forEach(l=>{h+=pfLineRow(p.id,s.ym,l,'sub',`&#8627; ${pfEsc(l.sub||l.note||'Item')}${l.sub&&l.note?' - <small>'+pfEsc(l.note)+'</small>':''}`,pfAmtInput(s.ym,l,'-'));});
+    }
+  });
+  if(!lines.length)h='<div class="pf-none" style="padding:10px 0">No lines yet. Add income and expenses below.</div>';
+  return `<div class="pf-body">${h}
+   <div class="pf-addln"><select class="pf-draft" id="pf-sel-${s.ym}" onchange="pfSelChg('${s.ym}')">${pfCatOptions()}</select><input class="pf-draft" id="pf-note-${s.ym}" placeholder="Note (optional)"><input class="pf-draft" id="pf-amt-${s.ym}" placeholder="Amount" inputmode="decimal" onkeydown="if(event.key==='Enter')pfAddLine('${s.ym}')"><button class="pf-btn pri sm" onclick="pfAddLine('${s.ym}')">Add</button><input class="pf-draft newcat" id="pf-new-${s.ym}" placeholder="New category name"></div>
+   <div class="pf-foot"><span style="color:var(--text3)">Click an amount to edit it.</span><button onclick="pfDelStmt('${s.ym}')">Delete statement</button></div></div>`;
+}
+function pfSelChg(ym){const v=document.getElementById('pf-sel-'+ym).value,n=document.getElementById('pf-new-'+ym);n.style.display=v==='__new'?'block':'none';if(v==='__new')n.focus();}
+function pfTog(ym){pfOpen[ym]=!pfOpen[ym];pfRender();}
+const pfRef=(sub)=>db.ref('portfolio/'+pfCur+(sub?'/'+sub:''));
+function pfAddLine(ym){
+  const sel=document.getElementById('pf-sel-'+ym).value,note=document.getElementById('pf-note-'+ym).value.trim(),amt=pfNum(document.getElementById('pf-amt-'+ym).value);
+  if(!amt){showToast('Enter an amount');return;}
+  let type,cat,sub='';
+  if(sel==='__new'){
+    const nm=document.getElementById('pf-new-'+ym).value.trim();if(!nm){showToast('Enter a category name');return;}
+    type='exp';cat=nm;
+    if(!Object.values(state.portfolioMeta.cats||{}).includes(nm)&&!PF_EXP_ORDER.includes(nm))db.ref('portfolioMeta/cats').push(nm);
+  }else{[type,cat,sub]=sel.split('|');sub=sub||'';}
+  const l={type,cat,note,amount:Math.abs(amt)};if(sub)l.sub=sub;
+  pfRef(`statements/${ym}/lines`).push(l).catch(e=>showToast('Save failed: '+(e.code||e.message),4000));
+}
+function pfLineAmt(ym,id,v){pfRef(`statements/${ym}/lines/${id}/amount`).set(Math.abs(pfNum(v)));}
+function pfDelLine(ym,id){pfRef(`statements/${ym}/lines/${id}`).remove();}
+function pfToggleStatus(ym){const s=(state.portfolio[pfCur].statements||{})[ym]||{};pfRef(`statements/${ym}/status`).set((s.status||'Draft')==='Final'?'Draft':'Final');}
+function pfDelStmt(ym){
+  if(!confirm('Delete the '+pfMonthLbl(ym)+' statement and all its lines?'))return;
+  const s=(state.portfolio[pfCur].statements||{})[ym];if(s&&s.file)pfRmFile(s.file.path);
+  pfRef('statements/'+ym).remove();
+}
+function pfUploadStmtFile(ym){pfPick(async f=>{const r=await pfUploadFile(pfCur,'statements/'+ym,f[0]);if(r)pfRef(`statements/${ym}/file`).set(r);});}
+function pfRemoveStmtFile(ym){if(!confirm('Remove this file?'))return;const s=state.portfolio[pfCur].statements[ym];if(s.file)pfRmFile(s.file.path);pfRef(`statements/${ym}/file`).remove();}
+function pfUploadHud(){pfPick(async f=>{const r=await pfUploadFile(pfCur,'hud1',f[0]);if(r){const old=state.portfolio[pfCur].hud1;if(old)pfRmFile(old.path);pfRef('hud1').set(r);}});}
+function pfEnlarge(){
+  const h=state.portfolio[pfCur].hud1;if(!h)return;
+  const img=/^image\//.test(h.type||'')||/\.(png|jpe?g|gif|webp)$/i.test(h.name||'');
+  document.getElementById('pf-viewer-body').innerHTML=img?`<img src="${pfEsc(h.url)}">`:`<iframe src="${pfEsc(h.url)}"></iframe>`;
+  document.getElementById('pf-viewer').classList.add('open');
+}
+/* ---------- modals ---------- */
+function pfModal(html){document.getElementById('pf-modal-box').innerHTML=html;document.getElementById('pf-modal').classList.add('open');}
+function pfCloseModal(){document.getElementById('pf-modal').classList.remove('open');}
+function pfAddStmtModal(){
+  const n=new Date(),def=n.getFullYear()+'-'+String(n.getMonth()+1).padStart(2,'0');
+  pfModal(`<div class="modal-hd"><span>Add statement</span><button class="btn btn-ghost" onclick="pfCloseModal()">&#10005;</button></div>
+  <div class="form-g"><label class="form-lbl">Month</label><input type="month" id="pf-new-month" value="${def}"></div>
+  <div class="modal-foot"><button class="btn btn-ghost" onclick="pfCloseModal()">Cancel</button><button class="btn btn-primary" onclick="pfCreateStmt()">Create</button></div>`);
+}
+function pfCreateStmt(){
+  const ym=document.getElementById('pf-new-month').value;if(!/^\d{4}-\d{2}$/.test(ym)){showToast('Pick a month');return;}
+  const p=state.portfolio[pfCur];pfOpen[ym]=true;pfTab='statements';
+  if((p.statements||{})[ym]){pfCloseModal();pfRender();return;}
+  const rent=pfNum((p.details||{}).rent),lines={};
+  if(rent)lines[db.ref().push().key]={type:'inc',cat:'Rent',note:'',amount:rent};
+  pfRef('statements/'+ym).set({status:'Draft',lines}).then(()=>{pfCloseModal();pfRender();}).catch(e=>showToast('Save failed: '+(e.code||e.message),4000));
+}
+function pfEditDetails(){
+  const p=state.portfolio[pfCur],d=p.details||{};
+  pfModal(`<div class="modal-hd"><span>Edit details</span><button class="btn btn-ghost" onclick="pfCloseModal()">&#10005;</button></div>
+  <div class="form-g"><label class="form-lbl">Address</label><input id="pfe-address" value="${pfEsc(p.address)}"></div>
+  <div class="form-row">${PF_FIELDS.map(([k,l])=>`<div class="form-g"><label class="form-lbl">${l}</label><input id="pfe-${k}" value="${pfEsc(d[k]||'')}"></div>`).join('')}</div>
+  <div class="modal-foot"><button class="btn btn-ghost" onclick="pfCloseModal()">Cancel</button><button class="btn btn-primary" onclick="pfSaveDetails()">Save</button></div>`);
+}
+function pfSaveDetails(){
+  const det={};PF_FIELDS.forEach(([k])=>{const v=document.getElementById('pfe-'+k).value.trim();if(v)det[k]=v;});
+  const addr=document.getElementById('pfe-address').value.trim()||state.portfolio[pfCur].address;
+  pfRef().update({address:addr,details:det}).then(()=>{pfCloseModal();showToast('Saved');}).catch(e=>showToast('Save failed: '+(e.code||e.message),4000));
+}
+/* ---------- documents tab ---------- */
+function pfStatusBadge(cls,txt,onclick){return `<button class="pf-badge pf-b-${cls}" onclick="${onclick}">${txt}</button>`;}
+function pfDocumentsTab(p){
+  const loans=Object.entries(p.loans||{}).map(([id,l])=>({id,...l})).sort((a,b)=>(b.month||'').localeCompare(a.month||''));
+  const stc={Paid:'paid',Due:'due',Overdue:'over',Pending:'pending'};
+  let lr=loans.map(l=>`<div class="pf-ltr"><span>${pfEsc(l.company)}</span><span>${l.month?pfMonthLbl(l.month):'-'}</span><span>${pfMoney(pfNum(l.amount))}</span><span>${pfStatusBadge(stc[l.status]||'pending',pfEsc(l.status||'Pending'),`pfLoanStatus('${l.id}')`)}</span><span class="pf-file">${l.file&&l.file.url?`<a href="${pfEsc(l.file.url)}" target="_blank" rel="noopener" title="${pfEsc(l.file.name)}"><i class="ti ti-file-text"></i></a>`:`<button title="Upload file" onclick="pfLoanFile('${l.id}')"><i class="ti ti-upload"></i></button>`}<button class="x" title="Delete" onclick="pfDelLoan('${l.id}')">&#10005;</button></span></div>`).join('');
+  if(!loans.length&&!pfLoanForm)lr='<div class="pf-emp">No loans or obligations yet.</div>';
+  const form=pfLoanForm?`<div class="pf-lform"><input class="pf-draft" id="pfl-company" placeholder="Company"><input class="pf-draft" type="month" id="pfl-month"><input class="pf-draft" id="pfl-amount" placeholder="Amount" inputmode="decimal"><select class="pf-draft" id="pfl-status"><option>Paid</option><option>Due</option><option>Overdue</option><option>Pending</option></select><button class="pf-btn sm" onclick="pfLoanForm=false;pfRender()">Cancel</button><button class="pf-btn pri sm" onclick="pfSaveLoan()">Save</button></div>`:'';
+  const docs=PF_DOC_CATS.map(([k,l])=>{
+    const fs=Object.entries((p.docs||{})[k]||{}).map(([id,f])=>({id,...f})).sort((a,b)=>(b.at||0)-(a.at||0));
+    return `<div class="pf-dc2"><div class="pf-dh"><span>${l}</span><button onclick="pfUploadDoc('${k}')">+ Upload</button></div>${fs.length?fs.map(f=>`<div class="pf-df"><a href="${pfEsc(f.url)}" target="_blank" rel="noopener" title="${pfEsc(f.name)}"><i class="ti ti-paperclip"></i> ${pfEsc(f.name)}</a><button class="pf-del" title="Delete" onclick="pfDelDoc('${k}','${f.id}')">&#10005;</button></div>`).join(''):'<div class="pf-none">No files yet</div>'}</div>`;
+  }).join('');
+  return `<div class="pf-col"><div class="pf-panel"><div class="pf-ph"><span>Loans, mortgage and other obligations</span><button class="pf-add" onclick="pfLoanForm=true;pfRender()">+ Add</button></div>
+   <div class="pf-lth"><span>Company</span><span>Month</span><span>Amount</span><span>Status</span><span>File</span></div>${form}${lr}</div>
+   <div class="pf-panel"><div class="pf-ph"><span>Documents</span></div><div class="pf-docs">${docs}</div></div></div>`;
+}
+function pfSaveLoan(){
+  const company=document.getElementById('pfl-company').value.trim();if(!company){showToast('Enter a company');return;}
+  pfRef('loans').push({company,month:document.getElementById('pfl-month').value,amount:pfNum(document.getElementById('pfl-amount').value),status:document.getElementById('pfl-status').value}).then(()=>{pfLoanForm=false;});
+}
+function pfLoanStatus(id){const o=['Paid','Due','Overdue','Pending'],c=(state.portfolio[pfCur].loans[id].status||'Pending');pfRef(`loans/${id}/status`).set(o[(o.indexOf(c)+1)%4]);}
+function pfLoanFile(id){pfPick(async f=>{const r=await pfUploadFile(pfCur,'loans',f[0]);if(r)pfRef(`loans/${id}/file`).set(r);});}
+function pfDelLoan(id){if(!confirm('Delete this entry?'))return;const l=state.portfolio[pfCur].loans[id];if(l&&l.file)pfRmFile(l.file.path);pfRef('loans/'+id).remove();}
+function pfUploadDoc(k){pfPick(async fs=>{for(const f of fs){const r=await pfUploadFile(pfCur,'docs/'+k,f);if(r)await pfRef(`docs/${k}`).push({...r,at:Date.now()});}},true);}
+function pfDelDoc(k,id){if(!confirm('Delete this file?'))return;const f=state.portfolio[pfCur].docs[k][id];if(f)pfRmFile(f.path);pfRef(`docs/${k}/${id}`).remove();}
+if(sessionStorage.getItem('crm_tab')==='portfolio'&&pfCur)setTimeout(()=>{switchTab('portfolio');},0);
 
 // auth handled by onAuthStateChanged
 const _savedTab=sessionStorage.getItem('crm_tab');
