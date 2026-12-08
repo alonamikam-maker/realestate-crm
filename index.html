@@ -687,7 +687,7 @@ span[style*="border-radius:100px"]:not(.chip) i{font-size:13px !important;}
 .pf-lth,.pf-ltr{display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr 90px;padding:10px 18px;align-items:center;font-size:14px;}
 .pf-lth{font-size:12px;font-weight:800;color:var(--text2);background:#F6F6F6;}
 .pf-ltr{border-top:1px solid var(--border);font-weight:700;}
-.pf-lform{display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr auto auto;gap:8px;padding:12px 18px;border-top:1px solid var(--border);background:#FAFAFA;align-items:center;}
+.pf-lform{display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr auto auto auto;gap:8px;padding:12px 18px;border-top:1px solid var(--border);background:#FAFAFA;align-items:center;}
 .pf-lform input,.pf-lform select{padding:7px 10px;font-size:13px;}
 .pf-docs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;padding:16px;}
 .pf-dc2{border:1px solid var(--border);border-radius:10px;overflow:hidden;background:#fff;}
@@ -3551,7 +3551,7 @@ const PF_SEED=[
 ['AH','19716 Mohawk Ave',{type:'SFR',bb:'3 / 1',sqft:'1340',price:'90000',closing:'12/29/2025',rent:'1725',mgmtCo:'Alpha RE Solutions',mgmtFee:'10%',tax:'1900'}]
 ];
 state.portfolio={};state.portfolioMeta={};
-let pfCur=sessionStorage.getItem('crm_pf')||'',pfTab='statements',pfOpen={},pfDM='',pfDY='',pfLoanForm=false,pfStarted=false,pfLoaded=false;
+let pfCur=sessionStorage.getItem('crm_pf')||'',pfTab='statements',pfOpen={},pfDM='',pfDY='',pfLoanForm=false,pfLoanFile_=null,pfStarted=false,pfLoaded=false;
 const pfOpenGroups={MHG:false,AH:false};
 const pfEsc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const pfNum=v=>{const n=parseFloat(String(v==null?'':v).replace(/[^0-9.\-]/g,''));return isFinite(n)?n:0;};
@@ -3810,18 +3810,25 @@ function pfDocumentsTab(p){
   const stc={Paid:'paid',Due:'due',Overdue:'over',Pending:'pending'};
   let lr=loans.map(l=>`<div class="pf-ltr"><span>${pfEsc(l.company)}</span><span>${l.month?pfMonthLbl(l.month):'-'}</span><span>${pfMoney(pfNum(l.amount))}</span><span>${pfStatusBadge(stc[l.status]||'pending',pfEsc(l.status||'Pending'),`pfLoanStatus('${l.id}')`)}</span><span class="pf-file">${l.file&&l.file.url?`<a href="${pfEsc(l.file.url)}" target="_blank" rel="noopener" title="${pfEsc(l.file.name)}"><i class="ti ti-file-text"></i></a>`:`<button title="Upload file" onclick="pfLoanFile('${l.id}')"><i class="ti ti-upload"></i></button>`}<button class="x" title="Delete" onclick="pfDelLoan('${l.id}')">&#10005;</button></span></div>`).join('');
   if(!loans.length&&!pfLoanForm)lr='<div class="pf-emp">No loans or obligations yet.</div>';
-  const form=pfLoanForm?`<div class="pf-lform"><input class="pf-draft" id="pfl-company" placeholder="Company"><input class="pf-draft" type="month" id="pfl-month"><input class="pf-draft" id="pfl-amount" placeholder="Amount" inputmode="decimal"><select class="pf-draft" id="pfl-status"><option>Paid</option><option>Due</option><option>Overdue</option><option>Pending</option></select><button class="pf-btn sm" onclick="pfLoanForm=false;pfRender()">Cancel</button><button class="pf-btn pri sm" onclick="pfSaveLoan()">Save</button></div>`:'';
+  const form=pfLoanForm?`<div class="pf-lform"><input class="pf-draft" id="pfl-company" placeholder="Company"><input class="pf-draft" type="month" id="pfl-month"><input class="pf-draft" id="pfl-amount" placeholder="Amount" inputmode="decimal"><select class="pf-draft" id="pfl-status"><option>Paid</option><option>Due</option><option>Overdue</option><option>Pending</option></select><button class="pf-btn sm" onclick="pfPickLoanFile()" id="pfl-filebtn">&#128206; ${pfLoanFile_?pfEsc(pfLoanFile_.name.slice(0,16)):'Attach file'}</button><button class="pf-btn sm" onclick="pfLoanForm=false;pfLoanFile_=null;pfRender()">Cancel</button><button class="pf-btn pri sm" onclick="pfSaveLoan()">Save</button></div>`:'';
   const docs=PF_DOC_CATS.map(([k,l])=>{
     const fs=Object.entries((p.docs||{})[k]||{}).map(([id,f])=>({id,...f})).sort((a,b)=>(b.at||0)-(a.at||0));
     return `<div class="pf-dc2"><div class="pf-dh"><span>${l}</span><button onclick="pfUploadDoc('${k}')">+ Upload</button></div>${fs.length?fs.map(f=>`<div class="pf-df"><a href="${pfEsc(f.url)}" target="_blank" rel="noopener" title="${pfEsc(f.name)}"><i class="ti ti-paperclip"></i> ${pfEsc(f.name)}</a><button class="pf-del" title="Delete" onclick="pfDelDoc('${k}','${f.id}')">&#10005;</button></div>`).join(''):'<div class="pf-none">No files yet</div>'}</div>`;
   }).join('');
-  return `<div class="pf-col"><div class="pf-panel"><div class="pf-ph"><span>Loans, mortgage and other obligations</span><button class="pf-add" onclick="pfLoanForm=true;pfRender()">+ Add</button></div>
+  return `<div class="pf-col"><div class="pf-panel"><div class="pf-ph"><span>Loans, mortgage and other obligations</span><button class="pf-add" onclick="pfLoanForm=true;pfLoanFile_=null;pfRender()">+ Add</button></div>
    <div class="pf-lth"><span>Company</span><span>Month</span><span>Amount</span><span>Status</span><span>File</span></div>${form}${lr}</div>
    <div class="pf-panel"><div class="pf-ph"><span>Documents</span></div><div class="pf-docs">${docs}</div></div></div>`;
 }
-function pfSaveLoan(){
+function pfPickLoanFile(){
+  const v={c:document.getElementById('pfl-company').value,m:document.getElementById('pfl-month').value,a:document.getElementById('pfl-amount').value,s:document.getElementById('pfl-status').value};
+  pfPick(f=>{pfLoanFile_=f[0];pfRender();document.getElementById('pfl-company').value=v.c;document.getElementById('pfl-month').value=v.m;document.getElementById('pfl-amount').value=v.a;document.getElementById('pfl-status').value=v.s;});
+}
+async function pfSaveLoan(){
   const company=document.getElementById('pfl-company').value.trim();if(!company){showToast('Enter a company');return;}
-  pfRef('loans').push({company,month:document.getElementById('pfl-month').value,amount:pfNum(document.getElementById('pfl-amount').value),status:document.getElementById('pfl-status').value}).then(()=>{pfLoanForm=false;});
+  const rec={company,month:document.getElementById('pfl-month').value,amount:pfNum(document.getElementById('pfl-amount').value),status:document.getElementById('pfl-status').value};
+  if(pfLoanFile_){const r=await pfUploadFile(pfCur,'loans',pfLoanFile_);if(!r)return;rec.file=r;}
+  pfLoanFile_=null;pfLoanForm=false;
+  pfRef('loans').push(rec).catch(e=>showToast('Save failed: '+(e.code||e.message),4000));
 }
 function pfLoanStatus(id){const o=['Paid','Due','Overdue','Pending'],c=(state.portfolio[pfCur].loans[id].status||'Pending');pfRef(`loans/${id}/status`).set(o[(o.indexOf(c)+1)%4]);}
 function pfLoanFile(id){pfPick(async f=>{const r=await pfUploadFile(pfCur,'loans',f[0]);if(r)pfRef(`loans/${id}/file`).set(r);});}
