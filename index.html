@@ -712,6 +712,19 @@ span[style*="border-radius:100px"]:not(.chip) i{font-size:13px !important;}
 .pf-newcat{border:2px dashed var(--green);border-radius:10px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;color:#3F6B10;font-weight:800;font-size:15px;min-height:96px;cursor:pointer;}
 .pf-newcat:hover{background:#F3F8EA;}
 @media(max-width:1100px){.pf-two,.pf-hls{grid-template-columns:1fr;}}
+.pf-prev{position:relative;height:250px;border-radius:10px;background:#EDEDE8;display:flex;align-items:center;justify-content:center;cursor:pointer;overflow:hidden;}
+.pf-paper{max-height:220px;max-width:78%;border-radius:3px;background:#fff;box-shadow:0 4px 12px rgba(0,0,0,.12),0 1px 3px rgba(0,0,0,.08);transition:transform .18s,box-shadow .18s;}
+.pf-prev:hover .pf-paper{transform:translateY(-3px);box-shadow:0 10px 24px rgba(0,0,0,.18),0 2px 6px rgba(0,0,0,.08);}
+.pf-prov{position:absolute;inset:0;background:rgba(26,26,26,.45);display:flex;align-items:center;justify-content:center;opacity:0;transition:opacity .18s;}
+.pf-prev:hover .pf-prov{opacity:1;}
+.pf-prov span{background:#1A1A1A;color:#fff;border-radius:8px;padding:8px 16px;font-weight:800;font-size:13px;}
+.pf-prev.fb{background:#fff;border:1px solid var(--border);box-shadow:0 2px 8px rgba(0,0,0,.05);}
+.pf-prev.fb:hover{background:#FAFAFA;}
+.pf-fb{display:flex;flex-direction:column;align-items:center;gap:10px;padding:0 16px;text-align:center;}
+.pf-fbico{width:56px;height:68px;border-radius:6px;background:#FBE3E0;display:flex;align-items:flex-end;justify-content:center;padding-bottom:8px;}
+.pf-fbico span{background:#C0392B;color:#fff;font-size:11px;font-weight:800;border-radius:4px;padding:2px 7px;}
+.pf-fbn{font-weight:800;font-size:14px;word-break:break-word;}
+.pf-fbm{font-size:12px;color:var(--text2);font-weight:600;}
 @media(max-width:1100px){.pf-cols{grid-template-columns:1fr;}.pf-docs{grid-template-columns:1fr 1fr;}.pf-kpis{grid-template-columns:1fr 1fr;}.pf-donut-wrap{grid-template-columns:1fr;}}
 @media(max-width:768px){#tab-portfolio .pf-wrap{padding:16px;}}
 
@@ -3633,7 +3646,7 @@ async function pfUploadFile(pid,folder,file){
     await ref.put(file);
     const url=await ref.getDownloadURL();
     showToast('Uploaded');
-    return{url,name:file.name,path,type:file.type||''};
+    return{url,name:file.name,path,type:file.type||'',size:file.size,at:Date.now()};
   }catch(e){console.error(e);showToast('Upload failed: '+(e.code||e.message),6000);return null;}
 }
 function pfRmFile(path){if(path)try{firebase.storage().ref(path).delete().catch(()=>{});}catch(e){}}
@@ -3694,8 +3707,8 @@ function pfStatementsTab(p,st){
   const yDon=pfDonutPanel('Where the rent goes - '+ylabel,ysel,yInc,yExp,pfR2(mort*ys.length));
   const hud=p.hud1&&p.hud1.url?p.hud1:null;
   const isImg=hud&&(/^image\//.test(hud.type||'')||/\.(png|jpe?g|gif|webp)$/i.test(hud.name||''));
-  const thumb=hud?(isImg?`<img src="${pfEsc(hud.url)}" alt="HUD-1">`:`<i class="ti ti-file-text"></i><div>${pfEsc(hud.name)}</div>`):'<i class="ti ti-file-upload"></i><div>No HUD-1 uploaded yet</div>';
-  const hudCard=`<div class="pf-panel"><div class="pf-ph"><span>HUD-1 (closing statement)</span></div><div class="pf-hud"><div class="pf-thumb">${thumb}</div>
+  const thumb=hud?pfHudThumb(hud,isImg):'<div class="pf-thumb"><i class="ti ti-file-upload"></i><div>No HUD-1 uploaded yet</div></div>';
+  const hudCard=`<div class="pf-panel"><div class="pf-ph"><span>HUD-1 (closing statement)</span></div><div class="pf-hud">${thumb}
    <div class="pf-hud-btns">${hud?`<button class="pf-btn sm" onclick="pfEnlarge()">&#8599; Enlarge</button><a class="pf-btn sm" style="text-decoration:none" href="${pfEsc(hud.url)}" target="_blank" rel="noopener">Open</a><button class="pf-btn sm" onclick="pfUploadHud()">Replace</button>`:`<button class="pf-btn sm pri" onclick="pfUploadHud()">+ Upload HUD-1</button>`}</div>
    <div class="pf-hud-txt">${d.closing?'Closed '+pfEsc(d.closing):'Closing date not set'}${d.price?' · Purchase '+pfMoney(pfNum(d.price)):''}</div></div></div>`;
   const det=`<div class="pf-panel"><div class="pf-ph"><span>Property details</span><button class="pf-add" onclick="pfEditDetails()">Edit</button></div>${PF_FIELDS.map(([k,l])=>`<div class="pf-dr"><span class="k">${l}</span><span class="v">${pfFmt(k,d[k])}</span></div>`).join('')}</div>`;
@@ -3923,6 +3936,37 @@ async function pfCoSaveDoc(g){
   const r=await pfUploadFile('_company/'+g,k,pfCoFile);if(!r)return;
   await db.ref(`portfolioMeta/companyDocs/${g}/${k}`).push({...r,at:Date.now()});
   pfCoFile=null;pfCloseModal();
+}
+
+
+/* ---------- HUD-1 preview ---------- */
+const pfThumbCache={};
+function pfHudFallback(h){
+  const ext=((h.name||'').split('.').pop()||'file').toUpperCase().slice(0,4);
+  const meta=[h.size?(h.size>1048576?(h.size/1048576).toFixed(1)+' MB':Math.max(1,Math.round(h.size/1024))+' KB'):'',h.at?'Uploaded '+new Date(h.at).toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'}):''].filter(Boolean).join(' · ');
+  return `<div class="pf-fb"><div class="pf-fbico"><span>${pfEsc(ext)}</span></div><div class="pf-fbn">${pfEsc(h.name)}</div>${meta?'<div class="pf-fbm">'+meta+'</div>':''}</div>`;
+}
+function pfHudThumb(h,isImg){
+  const paper=src=>`<div class="pf-prev" onclick="pfEnlarge()"><img class="pf-paper" src="${pfEsc(src)}" alt="HUD-1"><div class="pf-prov"><span>&#8599; Enlarge</span></div></div>`;
+  if(isImg)return paper(h.url);
+  const c=pfThumbCache[h.url];
+  if(c&&c!=='fail')return paper(c);
+  if(c==='fail')return `<div class="pf-prev fb" onclick="pfEnlarge()">${pfHudFallback(h)}</div>`;
+  setTimeout(()=>pfRenderPdfThumb(h),0);
+  return `<div class="pf-prev fb" id="pf-prev-slot" onclick="pfEnlarge()">${pfHudFallback(h)}</div>`;
+}
+function pfLoadPdfJs(){return new Promise((res,rej)=>{if(window.pdfjsLib)return res();const sc=document.createElement('script');sc.src='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js';sc.onload=()=>{pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';res();};sc.onerror=()=>rej(new Error('pdfjs'));document.head.appendChild(sc);});}
+async function pfRenderPdfThumb(h){
+  if(pfThumbCache[h.url]==='loading')return;pfThumbCache[h.url]='loading';
+  try{
+    await pfLoadPdfJs();
+    const pdf=await pdfjsLib.getDocument({url:h.url}).promise;
+    const page=await pdf.getPage(1),vp0=page.getViewport({scale:1}),vp=page.getViewport({scale:520/vp0.width});
+    const cv=document.createElement('canvas');cv.width=vp.width;cv.height=vp.height;
+    await page.render({canvasContext:cv.getContext('2d'),viewport:vp}).promise;
+    pfThumbCache[h.url]=cv.toDataURL('image/jpeg',0.85);
+  }catch(e){console.warn('HUD preview unavailable',e);pfThumbCache[h.url]='fail';}
+  if(pfIsActive()&&state.portfolio[pfCur]&&(state.portfolio[pfCur].hud1||{}).url===h.url)pfRender();
 }
 
 /* ---------- download loan files ---------- */
