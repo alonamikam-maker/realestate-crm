@@ -800,7 +800,13 @@ span[style*="border-radius:100px"]:not(.chip) i{font-size:13px !important;}
       <button class="tab-btn" onclick="openSellerTab('property-leads')" id="nav-sellers-property-leads"><i class="ti ti-home-search"></i>Property Leads</button>
       <button class="tab-btn" onclick="openSellerTab('speed-to-lead')" id="nav-sellers-speed-to-lead"><i class="ti ti-bolt"></i>Speed to Lead</button>
       <button class="tab-btn" onclick="openSellerTab('jerry-leads')" id="nav-sellers-jerry-leads"><i class="ti ti-user-star"></i>Jerry Leads</button>
-      <button class="tab-btn" onclick="openSellerTab('cold-calling')" id="nav-sellers-cold-calling"><i class="ti ti-phone-outgoing"></i>Cold Calling Leads</button>
+      <div class="pf-group" id="cc-group"><button class="tab-btn pf-gbtn" onclick="ccToggle()" id="nav-sellers-cc-grp"><i class="ti ti-phone-outgoing"></i>Cold Calling Leads<i class="ti ti-chevron-down pf-chev"></i></button><div class="pf-list" id="cc-list">
+        <button class="pf-item" data-cat="cold-calling" onclick="openSellerTab('cold-calling')">All Cold Calling</button>
+        <button class="pf-item" data-cat="cc-code-violations" onclick="openSellerTab('cc-code-violations')">Code Violations</button>
+        <button class="pf-item" data-cat="cc-district-clerk" onclick="openSellerTab('cc-district-clerk')">District Clerk Office</button>
+        <button class="pf-item" data-cat="cc-county-tax" onclick="openSellerTab('cc-county-tax')">County Tax Office</button>
+        <button class="pf-item" data-cat="cc-county-clerk" onclick="openSellerTab('cc-county-clerk')">County Clerk Office</button>
+      </div></div>
       <button class="tab-btn" onclick="openSellerTab('')" id="nav-sellers"><i class="ti ti-home-dollar"></i>Sellers - All</button>
       <div class="pf-group" id="pf-group-MHG"><button class="tab-btn pf-gbtn" onclick="pfToggleGroup('MHG')"><i class="ti ti-building-community"></i>MHG<i class="ti ti-chevron-down pf-chev"></i></button><div class="pf-list" id="pf-list-MHG"></div></div>
       <div class="pf-group" id="pf-group-AH"><button class="tab-btn pf-gbtn" onclick="pfToggleGroup('AH')"><i class="ti ti-home-2"></i>AH<i class="ti ti-chevron-down pf-chev"></i></button><div class="pf-list" id="pf-list-AH"></div></div>
@@ -945,7 +951,7 @@ span[style*="border-radius:100px"]:not(.chip) i{font-size:13px !important;}
     </div>
     <div style="display:grid;gap:14px">
       <div class="form-g"><label class="form-lbl">Name <span style="color:#EF4444">*</span></label><input type="text" id="sl-name" placeholder="First Last (add STL / PL / JL / CC to auto-categorize)" /></div>
-      <div class="form-g"><label class="form-lbl">Category</label><select id="sl-category" style="width:100%"><option value="">Auto (from name code)</option><option value="property-leads">Property Leads</option><option value="speed-to-lead">Speed to Lead</option><option value="jerry-leads">Jerry Leads</option><option value="cold-calling">Cold Calling Leads</option></select></div>
+      <div class="form-g"><label class="form-lbl">Category</label><select id="sl-category" style="width:100%"><option value="">Auto (from name code)</option><option value="property-leads">Property Leads</option><option value="speed-to-lead">Speed to Lead</option><option value="jerry-leads">Jerry Leads</option><option value="cold-calling">Cold Calling Leads</option><option value="cc-code-violations">Cold Calling - Code Violations</option><option value="cc-district-clerk">Cold Calling - District Clerk Office</option><option value="cc-county-tax">Cold Calling - County Tax Office</option><option value="cc-county-clerk">Cold Calling - County Clerk Office</option></select></div>
       <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
         <div class="form-g"><label class="form-lbl">Phone</label><input type="text" id="sl-phone" placeholder="(216) 555-0100" /></div>
         <div class="form-g"><label class="form-lbl">Email</label><input type="text" id="sl-email" placeholder="owner@email.com" /></div>
@@ -2827,7 +2833,7 @@ function renderSellers(){
     const matchSearch=!search||(s.name||'').toLowerCase().includes(search)||(s.address||'').toLowerCase().includes(search)||(s.area||'').toLowerCase().includes(search);
     const matchStatus=!statusFilter||(s.pipelineStatus||'new')===statusFilter;
     const matchOwner=!ownerFilter||s.addedBy===ownerFilter;
-    const matchCat=!currentSellerCat||sellerCat(s)===currentSellerCat;
+    const matchCat=!currentSellerCat||sellerCat(s)===currentSellerCat||sellerCatParent(sellerCat(s))===currentSellerCat;
     return matchSearch&&matchStatus&&matchOwner&&matchCat;
   }).sort((a,b)=>b.createdAt-a.createdAt);
   const el=document.getElementById('sellers-list');
@@ -2953,7 +2959,10 @@ function renderSellers(){
   }).join('');
 }
 
-const SELLER_CATS=[{id:'property-leads',label:'Property Leads',code:'PL'},{id:'speed-to-lead',label:'Speed to Lead',code:'STL'},{id:'jerry-leads',label:'Jerry Leads',code:'JL'},{id:'cold-calling',label:'Cold Calling Leads',code:'CC'}];
+const SELLER_CATS=[{id:'property-leads',label:'Property Leads',code:'PL'},{id:'speed-to-lead',label:'Speed to Lead',code:'STL'},{id:'jerry-leads',label:'Jerry Leads',code:'JL'},{id:'cold-calling',label:'Cold Calling Leads',code:'CC'},{id:'cc-code-violations',label:'Cold Calling - Code Violations',code:'CCV',parent:'cold-calling'},{id:'cc-district-clerk',label:'Cold Calling - District Clerk Office',code:'CCD',parent:'cold-calling'},{id:'cc-county-tax',label:'Cold Calling - County Tax Office',code:'CCT',parent:'cold-calling'},{id:'cc-county-clerk',label:'Cold Calling - County Clerk Office',code:'CCK',parent:'cold-calling'}];
+function sellerCatParent(id){const c=SELLER_CATS.find(x=>x.id===id);return c&&c.parent||'';}
+function ccToggle(){document.getElementById('cc-group').classList.toggle('open');}
+function ccSyncNav(){const g=document.getElementById('cc-group');if(!g)return;const on=document.getElementById('tab-sellers').classList.contains('active');g.querySelectorAll('.pf-item').forEach(b=>b.classList.toggle('active',on&&b.dataset.cat===currentSellerCat));if(on&&(currentSellerCat==='cold-calling'||sellerCatParent(currentSellerCat)==='cold-calling'))g.classList.add('open');}
 let currentSellerCat='';
 function detectSellerCat(name){
   const n=' '+String(name||'').toLowerCase().replace(/[^a-z0-9]+/g,' ')+' ';
@@ -2962,7 +2971,7 @@ function detectSellerCat(name){
 }
 function sellerCat(s){return (s&&s.category)||detectSellerCat(s&&s.name)||'';}
 function sellerCatLabel(id){const c=SELLER_CATS.find(x=>x.id===id);return c?c.label:'';}
-function openSellerTab(cat){currentSellerCat=cat||'';switchTab('sellers');renderSellers();}
+function openSellerTab(cat){currentSellerCat=cat||'';switchTab('sellers');renderSellers();ccSyncNav();}
 function moveSellerTo(id,cat){
   db.ref('sellers/'+id).update({category:cat}).then(()=>{showToast('Moved to '+sellerCatLabel(cat));closeMoveMenus();});
 }
@@ -2978,6 +2987,7 @@ function switchTab(tab){
   document.querySelectorAll('.tab-btn[id^="nav-sellers"]').forEach(b=>b.classList.remove('active'));
   if(tab==='sellers'){const nb=document.getElementById('nav-sellers'+(currentSellerCat?'-'+currentSellerCat:''));if(nb)nb.classList.add('active');}
   if(tab==='calendar')setTimeout(renderCalendar,50);
+  setTimeout(()=>{try{ccSyncNav();}catch(e){}},0);
   ['dashboard','brokers','properties','reminders','calculator','calendar','sellers','portfolio'].forEach(t=>{
     const tabEl=document.getElementById('tab-'+t);
     const navEl=document.getElementById('nav-'+t);
