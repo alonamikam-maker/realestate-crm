@@ -62,16 +62,21 @@ function matchBrokerByPhone(brokers, phoneNumber) {
   const clean = cleanPhone(phoneNumber);
   if (clean.length !== 10) return null;
   for (const [id, broker] of Object.entries(brokers)) {
-    if (!broker.phone) continue;
-    const brokerClean = cleanPhone(broker.phone);
-    if (brokerClean.length !== 10) continue;
-    if (brokerClean === clean) return { id, ...broker };
+    const nums = [broker.phone];
+    const extra = broker.phones ? (Array.isArray(broker.phones) ? broker.phones : Object.values(broker.phones)) : [];
+    for (const x of extra) if (x && x.num) nums.push(x.num);
+    for (const n of nums) {
+      if (!n) continue;
+      const brokerClean = cleanPhone(n);
+      if (brokerClean.length !== 10) continue;
+      if (brokerClean === clean) return { id, ...broker };
+    }
   }
   return null;
 }
 
 // Seller category codes in a contact name, e.g. "Dave seller STL"
-const SELLER_CODES = { STL: 'speed-to-lead', PL: 'property-leads', JL: 'jerry-leads', CC: 'cold-calling' };
+const SELLER_CODES = { STL: 'speed-to-lead', PL: 'property-leads', JL: 'jerry-leads', CC: 'cold-calling', CCV: 'cc-code-violations', CCD: 'cc-district-clerk', CCT: 'cc-county-tax', CCK: 'cc-county-clerk' };
 function detectSellerCat(name) {
   const words = String(name || '').toUpperCase().replace(/[^A-Z0-9]+/g, ' ').split(' ');
   for (const w of words) { if (SELLER_CODES[w]) return SELLER_CODES[w]; }
