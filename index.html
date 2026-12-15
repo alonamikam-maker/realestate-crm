@@ -79,6 +79,7 @@ select{width:auto;cursor:pointer;}
 .card{background:var(--surface);border:1px solid var(--border);border-radius:var(--r-lg);margin-bottom:10px;box-shadow:var(--shadow);transition:box-shadow 0.15s,border-color 0.15s;overflow:hidden;}
 .card:hover{box-shadow:var(--shadow-md);border-color:var(--border2);}
 .card-top{padding:16px 20px;display:grid;grid-template-columns:auto 1fr auto;gap:14px;align-items:start;}
+.av.av-num{width:auto;min-width:44px;height:44px;padding:0 7px;box-sizing:border-box;background:#1A1A1A;border-color:transparent;color:#F2F2EE;font-weight:800;font-size:15px;}
 .av{width:40px;height:40px;border-radius:50%;background:var(--green-l);border:2px solid rgba(123,163,55,0.15);display:flex;align-items:center;justify-content:center;font-weight:600;font-size:13px;color:var(--green-d);flex-shrink:0;}
 .badge{display:inline-flex;align-items:center;padding:3px 9px;border-radius:100px;font-size:11px;font-weight:500;}
 .bg-green{background:#ECFDF5;color:#065F46;}.bg-amber{background:#FFFBEB;color:#92400E;}
@@ -2880,6 +2881,8 @@ function toggleSellerNotes(sellerId){
 window._slNotesOpen=window._slNotesOpen||new Set();
 
 function renderSellers(){
+  // lead number: newest seller across all categories = #1
+  const _rank={};sArr().sort((a,b)=>(b.createdAt||0)-(a.createdAt||0)||(a.id<b.id?-1:1)).forEach((x,i)=>{_rank[x.id]=i+1;});
   const _t=document.getElementById('sellers-title');
   if(_t){_t.textContent=currentSellerCat?sellerCatLabel(currentSellerCat):'Sellers - All';}
   const search=(document.getElementById('seller-search')||{}).value?.toLowerCase()||'';
@@ -2909,7 +2912,7 @@ function renderSellers(){
     const maoBrrr=s.arvBrrr&&s.renoBrrr?Math.round(s.arvBrrr*0.62-s.renoBrrr):0;
     return`<div class="card" id="seller-card-${s.id}">
       <div class="card-top">
-        <div class="av">${initials(s.name)}</div>
+        <div class="av av-num" title="Lead number (newest = #1)">#${_rank[s.id]||''}</div>
         <div style="min-width:0">
           <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
             <span style="font-weight:600;font-size:14px">${s.name}</span>
