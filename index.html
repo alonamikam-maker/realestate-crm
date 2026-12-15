@@ -2881,8 +2881,8 @@ function toggleSellerNotes(sellerId){
 window._slNotesOpen=window._slNotesOpen||new Set();
 
 function renderSellers(){
-  // lead number: newest seller across all categories = #1
-  const _rank={};sArr().sort((a,b)=>(b.createdAt||0)-(a.createdAt||0)||(a.id<b.id?-1:1)).forEach((x,i)=>{_rank[x.id]=i+1;});
+  // lead number: newest seller in its own category = #1 (each category counts separately)
+  const _rank={},_cnt={};sArr().sort((a,b)=>(b.createdAt||0)-(a.createdAt||0)||(a.id<b.id?-1:1)).forEach(x=>{const k=sellerCat(x)||'';_cnt[k]=(_cnt[k]||0)+1;_rank[x.id]=_cnt[k];});
   const _t=document.getElementById('sellers-title');
   if(_t){_t.textContent=currentSellerCat?sellerCatLabel(currentSellerCat):'Sellers - All';}
   const search=(document.getElementById('seller-search')||{}).value?.toLowerCase()||'';
@@ -2912,7 +2912,7 @@ function renderSellers(){
     const maoBrrr=s.arvBrrr&&s.renoBrrr?Math.round(s.arvBrrr*0.62-s.renoBrrr):0;
     return`<div class="card" id="seller-card-${s.id}">
       <div class="card-top">
-        <div class="av av-num" title="Lead number (newest = #1)">#${_rank[s.id]||''}</div>
+        <div class="av av-num" title="Lead number in this category (newest = #1)">#${_rank[s.id]||''}</div>
         <div style="min-width:0">
           <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
             <span style="font-weight:600;font-size:14px">${s.name}</span>
