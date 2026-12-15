@@ -2994,6 +2994,12 @@ function renderSellers(){
         <i class="ti ti-chevron-down chevron"></i>
       </button>
       <div class="notes-panel ${window._slNotesOpen.has(s.id)?'open':''}" id="seller-notes-panel-${s.id}">
+        <div style="padding:12px 20px;border-bottom:0.5px solid var(--border)">
+          <textarea id="seller-note-input-${s.id}" placeholder="Add a note..." style="width:100%;min-height:64px;margin-bottom:8px;font-size:13px"></textarea>
+          <div style="display:flex;justify-content:flex-end">
+            <button class="btn btn-primary btn-sm" onclick="addSellerNote('${s.id}')"><i class="ti ti-plus"></i>Add note</button>
+          </div>
+        </div>
         <div class="notes-list">
           ${Object.entries(s.notesList||{}).sort((a,b)=>b[1].createdAt-a[1].createdAt).map(([nid,n])=>`
             <div style="padding:10px 0;border-bottom:0.5px solid var(--border)">
@@ -3004,12 +3010,6 @@ function renderSellers(){
               <div id="sn-view-${nid}" style="font-size:13px;color:var(--text1);line-height:1.5">${(n.text||'').replace(/\n/g,'<br>')}</div>
               <div id="sn-edit-${nid}" style="display:none"><textarea id="sn-input-${nid}" style="width:100%;min-height:60px;font-size:13px;margin-bottom:6px">${(n.text||'').replace(/&/g,'&amp;').replace(/</g,'&lt;')}</textarea><div style="display:flex;gap:6px;justify-content:flex-end"><button class="btn btn-ghost btn-sm" onclick="sellerNoteEdit('${s.id}','${nid}',false)">Cancel</button><button class="btn btn-primary btn-sm" onclick="sellerNoteSave('${s.id}','${nid}')">Save</button></div></div>
             </div>`).join('')}
-        </div>
-        <div style="padding:12px 20px;border-top:0.5px solid var(--border)">
-          <textarea id="seller-note-input-${s.id}" placeholder="Add a note..." style="width:100%;min-height:64px;margin-bottom:8px;font-size:13px"></textarea>
-          <div style="display:flex;justify-content:flex-end">
-            <button class="btn btn-primary btn-sm" onclick="addSellerNote('${s.id}')"><i class="ti ti-plus"></i>Add note</button>
-          </div>
         </div>
       </div>
       <div style="display:flex;justify-content:flex-end;gap:8px;padding:8px 16px 12px">
