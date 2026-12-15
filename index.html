@@ -79,6 +79,9 @@ select{width:auto;cursor:pointer;}
 .card{background:var(--surface);border:1px solid var(--border);border-radius:var(--r-lg);margin-bottom:10px;box-shadow:var(--shadow);transition:box-shadow 0.15s,border-color 0.15s;overflow:hidden;}
 .card:hover{box-shadow:var(--shadow-md);border-color:var(--border2);}
 .card-top{padding:16px 20px;display:grid;grid-template-columns:auto 1fr auto;gap:14px;align-items:start;}
+.card.sel-on{outline:2px solid #7BA337;outline-offset:-1px;}
+.sel-box{position:absolute;right:14px;top:14px;width:22px;height:22px;border-radius:6px;background:#fff;border:2px solid #B5B5B5;box-sizing:border-box;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:900;z-index:3;color:#14210A;}
+.sel-box.on{background:#7BA337;border-color:#7BA337;}
 .av.av-num{width:auto;min-width:44px;height:44px;padding:0 7px;box-sizing:border-box;background:#1A1A1A;border-color:transparent;color:#F2F2EE;font-weight:800;font-size:15px;}
 .av{width:40px;height:40px;border-radius:50%;background:var(--green-l);border:2px solid rgba(123,163,55,0.15);display:flex;align-items:center;justify-content:center;font-weight:600;font-size:13px;color:var(--green-d);flex-shrink:0;}
 .badge{display:inline-flex;align-items:center;padding:3px 9px;border-radius:100px;font-size:11px;font-weight:500;}
@@ -925,8 +928,9 @@ span[style*="border-radius:100px"]:not(.chip) i{font-size:13px !important;}
   <div class="page">
     <div class="page-hd">
       <div><div class="page-title" id="sellers-title">Sellers - All</div><div class="page-sub" id="sellers-sub">Direct seller leads pipeline</div></div>
-      <button class="btn btn-primary" onclick="openSellerModal()"><i class="ti ti-plus"></i>Add Seller</button>
+      <div style="display:flex;gap:8px"><button class="btn btn-ghost" id="sel-toggle-btn" onclick="slSelToggleMode()"><i class="ti ti-checkbox"></i>Select</button><button class="btn btn-primary" onclick="openSellerModal()"><i class="ti ti-plus"></i>Add Seller</button></div>
     </div>
+    <div id="sel-bar" style="display:none"></div>
     <div class="filter-bar">
       <div class="search-box"><i class="ti ti-search"></i><input type="text" id="seller-search" placeholder="Search by name or address..." oninput="renderSellers()" /><i class="ti ti-x search-clear" title="Clear" onclick="clearSearch('seller-search',renderSellers)"></i></div>
       <select id="seller-status-filter" onchange="renderSellers()">
@@ -2880,6 +2884,44 @@ function toggleSellerNotes(sellerId){
 }
 window._slNotesOpen=window._slNotesOpen||new Set();
 
+window._slSel=window._slSel||new Set();window._slSelMode=false;window._slVisible=[];
+function slSelToggleMode(){
+  window._slSelMode=!window._slSelMode;window._slSel.clear();
+  const b=document.getElementById('sel-toggle-btn');if(b)b.style.display=window._slSelMode?'none':'';
+  renderSellers();
+}
+function slSelClick(id,ev){
+  if(ev&&ev.target.closest&&ev.target.closest('button,a,select,textarea,input,.move-menu'))return;
+  if(window._slSel.has(id))window._slSel.delete(id);else window._slSel.add(id);
+  renderSellers();
+}
+function slSelAll(){
+  const all=window._slVisible.length&&window._slVisible.every(id=>window._slSel.has(id));
+  window._slSel.clear();if(!all)window._slVisible.forEach(id=>window._slSel.add(id));
+  renderSellers();
+}
+function slSelRenderBar(){
+  const bar=document.getElementById('sel-bar');if(!bar)return;
+  if(!window._slSelMode){bar.style.display='none';bar.innerHTML='';return;}
+  const n=window._slSel.size,tot=window._slVisible.length,allOn=tot>0&&n===tot;
+  const where=currentSellerCat?sellerCatLabel(currentSellerCat):'Sellers - All';
+  bar.style.display='flex';
+  bar.style.cssText='display:flex;align-items:center;gap:14px;background:#1A1A1A;color:#F2F2EE;border-radius:12px;padding:10px 16px;margin-bottom:12px;font-size:14px;flex-wrap:wrap';
+  bar.innerHTML=`<span onclick="slSelAll()" style="display:inline-flex;align-items:center;gap:8px;cursor:pointer;font-weight:700"><span style="width:20px;height:20px;border-radius:5px;display:inline-flex;align-items:center;justify-content:center;font-size:13px;font-weight:900;box-sizing:border-box;${allOn?'background:#7BA337;color:#14210A':'border:2px solid #B5B5B5'}">${allOn?'&#10003;':''}</span>${allOn?'All '+tot+' selected':'Select all '+tot}</span><span style="color:#B5B5B5">in ${where}</span><span style="flex:1"></span><b style="color:${n?'#7BA337':'#B5B5B5'}">${n} selected</b><button onclick="slSelDelete()" ${n?'':'disabled'} style="border:none;border-radius:8px;padding:7px 14px;font-size:13px;font-weight:700;font-family:inherit;cursor:${n?'pointer':'default'};background:${n?'#C0392B':'#3A3A3A'};color:${n?'#fff':'#8A8A8A'}"><i class="ti ti-trash"></i> Delete${n?' '+n:''}</button><button onclick="slSelToggleMode()" style="background:transparent;border:1px solid #5A5A5A;color:#F2F2EE;border-radius:8px;padding:7px 14px;font-size:13px;font-weight:700;font-family:inherit;cursor:pointer">Cancel</button>`;
+}
+function slSelDelete(){
+  const ids=[...window._slSel];if(!ids.length)return;
+  const names=ids.map(id=>((state.sellers||{})[id]&&state.sellers[id].name)||'Unnamed');
+  const esc=v=>String(v).replace(/&/g,'&amp;').replace(/</g,'&lt;');
+  const list=names.length<=3?names.map(esc).join(', ').replace(/, ([^,]*)$/,' and $1'):esc(names.slice(0,2).join(', '))+' and '+(names.length-2)+' more';
+  const o=document.createElement('div');o.id='sel-confirm';o.style.cssText='position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:9999;display:flex;align-items:center;justify-content:center;padding:16px';
+  o.innerHTML=`<div style="width:420px;max-width:100%;background:#fff;border-radius:16px;box-shadow:0 20px 50px rgba(0,0,0,.25);padding:24px"><div style="width:44px;height:44px;border-radius:999px;background:#FEF2F2;color:#C0392B;display:flex;align-items:center;justify-content:center;font-size:20px"><i class="ti ti-trash"></i></div><div style="font-size:18px;font-weight:800;margin-top:14px">Delete ${ids.length} seller${ids.length===1?'':'s'}?</div><div style="font-size:14px;color:#6B6B6B;margin-top:6px;line-height:1.5">${list} will be removed with their notes and history. This cannot be undone.</div><div style="display:flex;gap:10px;justify-content:flex-end;margin-top:20px"><button class="btn btn-ghost" onclick="document.getElementById('sel-confirm').remove()">Cancel</button><button id="sel-confirm-go" class="btn" style="background:#C0392B;color:#fff;border-color:#C0392B">Delete ${ids.length}</button></div></div>`;
+  document.body.appendChild(o);
+  document.getElementById('sel-confirm-go').onclick=()=>{
+    const upd={};ids.forEach(id=>{upd['sellers/'+id]=null;});
+    db.ref().update(upd).then(()=>{o.remove();window._slSel.clear();showToast(ids.length+' seller'+(ids.length===1?'':'s')+' deleted');slSelToggleMode();}).catch(()=>{o.remove();showToast('Error deleting');});
+  };
+}
 function renderSellers(){
   // lead number: newest seller in its own category = #1 (each category counts separately)
   const _rank={},_cnt={};sArr().sort((a,b)=>(b.createdAt||0)-(a.createdAt||0)||(a.id<b.id?-1:1)).forEach(x=>{const k=sellerCat(x)||'';_cnt[k]=(_cnt[k]||0)+1;_rank[x.id]=_cnt[k];});
@@ -2895,6 +2937,9 @@ function renderSellers(){
     const matchCat=!currentSellerCat||sellerCat(s)===currentSellerCat||sellerCatParent(sellerCat(s))===currentSellerCat;
     return matchSearch&&matchStatus&&matchOwner&&matchCat;
   }).sort((a,b)=>b.createdAt-a.createdAt);
+  window._slVisible=list.map(x=>x.id);
+  window._slSel.forEach(id=>{if(!window._slVisible.includes(id))window._slSel.delete(id);});
+  slSelRenderBar();
   const el=document.getElementById('sellers-list');
   if(!el)return;
   const _sub=document.getElementById('sellers-sub');if(_sub)_sub.textContent=list.length+' seller'+(list.length===1?'':'s');
@@ -2910,7 +2955,8 @@ function renderSellers(){
     const maoFlip=s.arvFlip&&s.renoFlip?Math.round(s.arvFlip*0.7-s.renoFlip):0;
     const maoWls=maoFlip&&s.wlsProfit?Math.round(maoFlip-s.wlsProfit):0;
     const maoBrrr=s.arvBrrr&&s.renoBrrr?Math.round(s.arvBrrr*0.62-s.renoBrrr):0;
-    return`<div class="card" id="seller-card-${s.id}">
+    const _sel=window._slSelMode&&window._slSel.has(s.id);
+    return`<div class="card${_sel?' sel-on':''}" id="seller-card-${s.id}"${window._slSelMode?` onclick="slSelClick('${s.id}',event)" style="position:relative;cursor:pointer"`:''}>${window._slSelMode?`<div class="sel-box${_sel?' on':''}">${_sel?'&#10003;':''}</div>`:''}
       <div class="card-top">
         <div class="av av-num" title="Lead number in this category (newest = #1)">#${_rank[s.id]||''}</div>
         <div style="min-width:0">
