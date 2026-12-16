@@ -2931,7 +2931,7 @@ function renderSellers(){
   const statusFilter=(document.getElementById('seller-status-filter')||{}).value||'';
   const ownerFilter=(document.getElementById('seller-owner-filter')||{}).value||'';
   const list=sArr().filter(s=>{
-    const matchSearch=!search||(s.name||'').toLowerCase().includes(search)||(s.address||'').toLowerCase().includes(search)||(s.area||'').toLowerCase().includes(search);
+    const _sd=search.replace(/\D/g,'');const matchSearch=!search||(s.name||'').toLowerCase().includes(search)||(s.address||'').toLowerCase().includes(search)||(s.area||'').toLowerCase().includes(search)||(_sd.length>=3&&sellerPhones(s).some(p=>String(p.num).replace(/\D/g,'').includes(_sd)));
     const matchStatus=!statusFilter||sellerStatusKey(s)===statusFilter;
     const matchOwner=!ownerFilter||s.addedBy===ownerFilter;
     const matchCat=!currentSellerCat||sellerCat(s)===currentSellerCat||sellerCatParent(sellerCat(s))===currentSellerCat;
