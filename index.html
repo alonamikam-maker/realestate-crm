@@ -740,6 +740,15 @@ span[style*="border-radius:100px"]:not(.chip) i{font-size:13px !important;}
 .pf-strip .h{font-size:12px;font-weight:800;color:var(--text2);margin-bottom:8px;text-transform:uppercase;}
 .pf-strip .r{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;}
 .pf-calc{margin-top:10px;font-size:13px;color:#4B4B4B;font-weight:600;background:#F3F8EA;border:1px solid var(--border);border-radius:8px;padding:10px 14px;}
+.pf-k5{grid-template-columns:repeat(5,1fr);}
+.pf-chips{display:flex;gap:8px;flex-wrap:wrap;align-items:center;padding:14px 18px;border-bottom:1px solid var(--border);}.pf-chl{font-size:12px;font-weight:800;color:var(--text2);margin-right:4px;}
+.pf-chip{padding:6px 12px;border-radius:999px;font-size:12px;font-weight:700;background:#fff;color:#4B4B4B;border:1px solid var(--border);cursor:pointer;font-family:inherit;}.pf-chip.on{background:#1A1A1A;color:#fff;border-color:#1A1A1A;}
+.pf-r4{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;padding:16px 18px;}.pf-r3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;padding:16px 18px;}
+.pf-rb{padding:4px 18px 14px;}.pf-rbh,.pf-rlh{font-size:12px;font-weight:800;color:var(--text2);margin:4px 0;}.pf-rlh{padding:12px 18px 6px;border-top:1px solid var(--border);margin:0;}
+.pf-rbr{display:grid;grid-template-columns:170px 1fr 80px;gap:12px;align-items:center;padding:6px 0;font-size:14px;font-weight:700;}.pf-rbt{height:14px;background:#F2F2EE;border-radius:7px;overflow:hidden;}.pf-rbt div{height:100%;background:#E08A1E;}.pf-rbr .v,.pf-rl .v{text-align:right;font-weight:800;}
+.pf-rl{display:grid;grid-template-columns:90px 1.4fr 2fr 90px;gap:12px;padding:10px 18px;font-size:14px;border-top:1px solid var(--border);}.pf-rl.one{grid-template-columns:90px 2fr 90px;}.pf-rl .v{color:#8A5A12;}
+.pf-rl.hd{font-size:11px;font-weight:800;color:var(--text2);text-transform:uppercase;border-top:none;padding:8px 18px;}.pf-rl.hd .v{color:var(--text2);}.pf-rl.tot{background:#FFF8EC;}
+@media(max-width:1100px){.pf-k5,.pf-r4,.pf-r3{grid-template-columns:1fr 1fr;}}
 .pf-stat{background:#FAFAFA;border:1px solid var(--border);border-radius:10px;padding:12px 16px;}
 .pf-stat .l{font-size:12px;font-weight:800;color:var(--text2);}.pf-stat .v{font-size:22px;font-weight:800;}.pf-stat .s{font-size:12px;color:var(--text2);}
 @media(max-width:700px){.pf-strip .r{grid-template-columns:1fr;}}
@@ -3700,7 +3709,7 @@ const PF_SEED=[
 ['AH','19716 Mohawk Ave',{type:'SFR',bb:'3 / 1',sqft:'1340',price:'90000',closing:'12/29/2025',rent:'1725',mgmtCo:'Alpha RE Solutions',mgmtFee:'10%',tax:'1900'}]
 ];
 state.portfolio={};state.portfolioMeta={};
-let pfCur=sessionStorage.getItem('crm_pf')||'',pfTab='statements',pfOpen={},pfDM='',pfDR='this',pfDFrom='',pfDTo='',pfGR='this',pfGFrom='',pfGTo='',pfLoanForm=false,pfLoanFile_=null,pfStarted=false,pfLoaded=false;
+let pfCur=sessionStorage.getItem('crm_pf')||'',pfTab='statements',pfOpen={},pfDM='',pfDR='this',pfDFrom='',pfDTo='',pfGR='this',pfGFrom='',pfGTo='',pfGProp='',pfLoanForm=false,pfLoanFile_=null,pfStarted=false,pfLoaded=false;
 const pfOpenGroups={MHG:false,AH:false};
 const pfEsc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const pfNum=v=>{const n=parseFloat(String(v==null?'':v).replace(/[^0-9.\-]/g,''));return isFinite(n)?n:0;};
@@ -3754,7 +3763,7 @@ function pfRenderNav(){
     list.innerHTML=`<button class="pf-item${on&&pfCur==='dash:'+g?' active':''}" onclick="pfOpenDash('${g}')">Dashboard</button>`+(items.length?items.map(p=>`<button class="pf-item${on&&p.id===pfCur?' active':''}" onclick="pfOpenProp('${p.id}')">${pfEsc(p.address)}</button>`).join(''):'<div class="pf-empty-nav">No properties</div>');
   });
 }
-function pfOpenDash(g){pfCur='dash:'+g;sessionStorage.setItem('crm_pf',pfCur);pfGR='this';pfGFrom='';pfGTo='';switchTab('portfolio');}
+function pfOpenDash(g){pfCur='dash:'+g;sessionStorage.setItem('crm_pf',pfCur);pfGR='this';pfGFrom='';pfGTo='';pfGProp='';switchTab('portfolio');}
 function pfToggleGroup(g){pfOpenGroups[g]=!pfOpenGroups[g];pfRenderNav();}
 function pfOpenProp(id){pfCur=id;sessionStorage.setItem('crm_pf',id);pfTab='statements';pfDM='';pfDR='this';pfDFrom='';pfDTo='';pfLoanForm=false;switchTab('portfolio');}
 (function(){const o=switchTab;switchTab=function(t){o(t);pfRenderNav();if(t==='portfolio')pfRender();};})();
@@ -3824,9 +3833,10 @@ function pfStatementsTab(p,st){
   let ys,ylabel;
   if(pfDR==='all'){ys=st;ylabel='all time';}
   else if(pfDR==='custom'){ys=st.filter(s=>(!pfDFrom||s.ym>=pfDFrom)&&(!pfDTo||s.ym<=pfDTo));ylabel=(pfDFrom?pfMonthLbl(pfDFrom):'start')+' to '+(pfDTo?pfMonthLbl(pfDTo):'now');}
+  else if(pfDR==='m3'||pfDR==='m6'){ys=pfRangeFilter(st,pfDR);ylabel=pfRangeLabel(pfDR);}
   else if(pfDR==='this'){ys=st.filter(s=>s.ym.startsWith(thisYr));ylabel='this year';}
   else{ys=st.filter(s=>s.ym.startsWith(pfDR));ylabel=pfDR;}
-  const ysel=`<span style="display:flex;gap:6px;align-items:center">${pfDR==='custom'?`<input type="month" value="${pfDFrom}" onchange="pfDFrom=this.value;pfRender()" title="From"><span style="font-size:12px;color:#B5B5B5">to</span><input type="month" value="${pfDTo}" onchange="pfDTo=this.value;pfRender()" title="To">`:''}<select onchange="pfDR=this.value;pfRender()"><option value="this"${pfDR==='this'?' selected':''}>This year</option><option value="all"${pfDR==='all'?' selected':''}>All time</option>${years.filter(y=>y!==thisYr).map(y=>`<option value="${y}"${pfDR===y?' selected':''}>${y}</option>`).join('')}<option value="custom"${pfDR==='custom'?' selected':''}>Custom range...</option></select></span>`;
+  const ysel=`<span style="display:flex;gap:6px;align-items:center">${pfDR==='custom'?`<input type="month" value="${pfDFrom}" onchange="pfDFrom=this.value;pfRender()" title="From"><span style="font-size:12px;color:#B5B5B5">to</span><input type="month" value="${pfDTo}" onchange="pfDTo=this.value;pfRender()" title="To">`:''}<select onchange="pfDR=this.value;pfRender()"><option value="this"${pfDR==='this'?' selected':''}>This year</option><option value="m3"${pfDR==='m3'?' selected':''}>Last 3 months</option><option value="m6"${pfDR==='m6'?' selected':''}>Last 6 months</option><option value="all"${pfDR==='all'?' selected':''}>All time</option>${years.filter(y=>y!==thisYr).map(y=>`<option value="${y}"${pfDR===y?' selected':''}>${y}</option>`).join('')}<option value="custom"${pfDR==='custom'?' selected':''}>Custom range...</option></select></span>`;
   const yInc=pfR2(ys.reduce((a,s)=>a+s.inc,0)),yExp=pfR2(ys.reduce((a,s)=>a+s.exp,0));
   const yRep=pfR2(ys.reduce((a,s)=>a+s.rep,0)),yMort=pfR2(mort*ys.length),yNet=pfR2(yInc-yExp-yMort),nM=ys.length;
   const stat=(l,v,sb,c)=>`<div class="pf-stat"><div class="l">${l}</div><div class="v" style="color:${c||'#1A1A1A'}">${v}</div><div class="s">${sb}</div></div>`;
@@ -4003,14 +4013,16 @@ function pfCoCats(g){
   const custom=Object.entries(((state.portfolioMeta.companyCats||{})[g])||{}).map(([id,n])=>['c_'+id,n]);
   return PF_CO_CATS.concat(custom);
 }
+function pfRecentYm(n){const d=new Date();d.setDate(1);d.setMonth(d.getMonth()-(n-1));return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0');}
 function pfRangeFilter(st,mode,from,to){
   const yr=String(new Date().getFullYear());
   if(mode==='all')return st;
+  if(mode==='m3'||mode==='m6'){const c=pfRecentYm(mode==='m3'?3:6);return st.filter(x=>x.ym>=c);}
   if(mode==='custom')return st.filter(x=>(!from||x.ym>=from)&&(!to||x.ym<=to));
   if(mode==='this')return st.filter(x=>x.ym.startsWith(yr));
   return st.filter(x=>x.ym.startsWith(mode));
 }
-function pfRangeLabel(mode,from,to){return mode==='all'?'all time':mode==='custom'?((from?pfMonthLbl(from):'start')+' to '+(to?pfMonthLbl(to):'now')):mode==='this'?'this year':mode;}
+function pfRangeLabel(mode,from,to){return mode==='m3'?'last 3 months':mode==='m6'?'last 6 months':mode==='all'?'all time':mode==='custom'?((from?pfMonthLbl(from):'start')+' to '+(to?pfMonthLbl(to):'now')):mode==='this'?'this year':mode;}
 function pfRing(parts,a,b,c){
   const C=2*Math.PI*70,tot=parts.reduce((x,p)=>x+p[0],0);let off=0,arcs='';
   if(tot>0)parts.forEach(([v,col])=>{if(v<=0)return;const len=v/tot*C;arcs+=`<circle cx="90" cy="90" r="70" fill="none" stroke="${col}" stroke-width="26" stroke-dasharray="${len.toFixed(2)} ${(C-len).toFixed(2)}" stroke-dashoffset="${(-off).toFixed(2)}" transform="rotate(-90 90 90)"/>`;off+=len;});
@@ -4018,29 +4030,44 @@ function pfRing(parts,a,b,c){
 }
 function pfRenderDash(el,g){
   const props=pfProps(g);
-  const rows=props.map(p=>{const st=pfRangeFilter(pfStmts(p),pfGR,pfGFrom,pfGTo);const inc=pfR2(st.reduce((a,x)=>a+x.inc,0)),exp=pfR2(st.reduce((a,x)=>a+x.exp,0));return{p,inc,exp,mort:pfR2(pfNum((p.details||{}).mortgage)*st.length),rent:pfNum((p.details||{}).rent),n:st.length};});
-  const tinc=pfR2(rows.reduce((a,r)=>a+r.inc,0)),texp=pfR2(rows.reduce((a,r)=>a+r.exp,0)),tmort=pfR2(rows.reduce((a,r)=>a+r.mort,0));
+  const rows=props.map(p=>{const st=pfRangeFilter(pfStmts(p),pfGR,pfGFrom,pfGTo);const inc=pfR2(st.reduce((a,x)=>a+x.inc,0)),exp=pfR2(st.reduce((a,x)=>a+x.exp,0)),rp=pfR2(st.reduce((a,x)=>a+x.rep,0));return{p,inc,exp,rp,mort:pfR2(pfNum((p.details||{}).mortgage)*st.length),rent:pfNum((p.details||{}).rent),n:st.length};});
+  const trep=pfR2(rows.reduce((a,r)=>a+r.rp,0)),tinc=pfR2(rows.reduce((a,r)=>a+r.inc,0)),texp=pfR2(rows.reduce((a,r)=>a+r.exp,0)),tmort=pfR2(rows.reduce((a,r)=>a+r.mort,0));
   const rented=rows.filter(r=>r.rent>0),avg=rented.length?Math.round(rented.reduce((a,r)=>a+r.rent,0)/rented.length):0;
   const net=pfR2(tinc-texp-tmort),lbl=pfRangeLabel(pfGR,pfGFrom,pfGTo);
   const hiInc=rows.filter(r=>r.inc>0).sort((a,b)=>b.inc-a.inc)[0],hiExp=rows.filter(r=>r.exp>0).sort((a,b)=>b.exp-a.exp)[0];
-  const sel=`<span style="display:flex;gap:6px;align-items:center">${pfGR==='custom'?`<input type="month" value="${pfGFrom}" onchange="pfGFrom=this.value;pfRender()" title="From"><span style="font-size:12px;color:#B5B5B5">to</span><input type="month" value="${pfGTo}" onchange="pfGTo=this.value;pfRender()" title="To">`:''}<select onchange="pfGR=this.value;pfRender()"><option value="this"${pfGR==='this'?' selected':''}>This year</option><option value="all"${pfGR==='all'?' selected':''}>All time</option>${[...new Set(props.flatMap(p=>Object.keys(p.statements||{}).map(k=>k.slice(0,4))))].filter(y=>y!==String(new Date().getFullYear())).sort().reverse().map(y=>`<option value="${y}"${pfGR===y?' selected':''}>${y}</option>`).join('')}<option value="custom"${pfGR==='custom'?' selected':''}>Custom range...</option></select></span>`;
+  const sel=`<span style="display:flex;gap:6px;align-items:center">${pfGR==='custom'?`<input type="month" value="${pfGFrom}" onchange="pfGFrom=this.value;pfRender()" title="From"><span style="font-size:12px;color:#B5B5B5">to</span><input type="month" value="${pfGTo}" onchange="pfGTo=this.value;pfRender()" title="To">`:''}<select onchange="pfGR=this.value;pfRender()"><option value="this"${pfGR==='this'?' selected':''}>This year</option><option value="m3"${pfGR==='m3'?' selected':''}>Last 3 months</option><option value="m6"${pfGR==='m6'?' selected':''}>Last 6 months</option><option value="all"${pfGR==='all'?' selected':''}>All time</option>${[...new Set(props.flatMap(p=>Object.keys(p.statements||{}).map(k=>k.slice(0,4))))].filter(y=>y!==String(new Date().getFullYear())).sort().reverse().map(y=>`<option value="${y}"${pfGR===y?' selected':''}>${y}</option>`).join('')}<option value="custom"${pfGR==='custom'?' selected':''}>Custom range...</option></select></span>`;
   const cols=['#7BA337','#A9C97A','#1A1A1A','#8A8A8A','#D2D2D2','#B5D18A','#4B4B4B','#E4EFD0'];
   const lg=(c,n,v,p)=>`<div class="pf-lg"><span class="dot" style="background:${c}"></span><span>${n}</span><span class="p">${p||''}</span><span class="v">${v}</span></div>`;
   const noi=pfR2(tinc-texp);
-  const d1=`<div class="pf-panel"><div class="pf-ph"><span>Where the rent goes - all ${g}</span></div><div class="pf-donut-wrap">${pfRing([[texp,'#C0392B'],[tmort,'#1A1A1A'],[Math.max(net,0),'#7BA337']],'NET CASH FLOW',tinc||texp?pfMoney(net):'-','after mortgage')}<div class="pf-leg"><div class="pf-lg tot"><span>Income</span><span>${pfMoney(tinc)}</span></div>${lg('#C0392B','Expenses',(texp?'-':'')+pfMoney(texp),pfPct(texp,tinc))}<div class="pf-lg tot"><span>Net operating income (NOI)</span><span>${pfMoney(noi)}</span></div>${lg('#1A1A1A','Mortgage',(tmort?'-':'')+pfMoney(tmort),pfPct(tmort,tinc))}${lg('#7BA337','Net cash flow',pfMoney(net),pfPct(Math.max(net,0),tinc))}</div></div></div>`;
+  const d1=pfDonutPanel('Where the rent goes - all '+g,'',tinc,texp,tmort,trep,'');
   const withInc=rows.filter(r=>r.inc>0);
   const d2=`<div class="pf-panel"><div class="pf-ph"><span>Income by property</span></div><div class="pf-donut-wrap">${pfRing(withInc.map((r,i)=>[r.inc,cols[i%cols.length]]),'TOTAL INCOME',pfMoney(tinc),props.length+' properties')}<div class="pf-leg">${withInc.length?withInc.map((r,i)=>lg(cols[i%cols.length],pfEsc(r.p.address),pfMoney(r.inc),pfPct(r.inc,tinc))).join(''):'<div class="pf-none">No income recorded yet</div>'}</div></div></div>`;
   const hl=(label,color,bg,r,val,sub)=>`<div class="pf-hl" style="background:${bg}"><div class="l" style="color:${color}">${label}</div><div class="n">${r?pfEsc(r.p.address):'-'}</div><div class="s">${r?val+' <span>'+sub+'</span>':'No data yet'}</div></div>`;
   const hls=`<div class="pf-hls">${hl('MOST INCOME','#3F6B10','#F3F8EA',hiInc,hiInc?pfMoney(hiInc.inc):'',hiInc?pfPct(hiInc.inc,tinc)+' of total income':'')}${hl('MOST EXPENSES','#B03A2E','#FDF1EF',hiExp,hiExp?pfMoney(hiExp.exp):'',hiExp?pfPct(hiExp.exp,texp)+' of total expenses':'')}</div>`;
-  const trs=rows.map(r=>`<div class="pf-gt pf-tr2" onclick="pfOpenProp('${r.p.id}')"><span>${pfEsc(r.p.address)}${hiInc&&r===hiInc?' <span class="pf-badge pf-b-final" style="cursor:default">Top income</span>':''}${hiExp&&r===hiExp?' <span class="pf-badge pf-b-over" style="cursor:default">Most expenses</span>':''}</span><span>${pfMoney(r.inc)}</span><span class="pf-neg">${pfMoney(r.exp)}</span><span class="pf-pos">${pfMoney(r.inc-r.exp)}</span><span>${r.rent?pfMoney(r.rent):'<span class="pf-blank">-</span>'}</span></div>`).join('');
-  const tbl=`<div class="pf-panel"><div class="pf-ph"><span>By property</span></div><div class="pf-gt pf-th2"><span>Property</span><span>Income</span><span>Expenses</span><span>NOI</span><span>Monthly rent</span></div>${trs||'<div class="pf-emp">No properties</div>'}<div class="pf-gt pf-tr2" style="font-weight:800;cursor:default"><span>Total</span><span>${pfMoney(tinc)}</span><span class="pf-neg">${pfMoney(texp)}</span><span class="pf-pos">${pfMoney(noi)}</span><span>${avg?pfMoney(avg)+' avg':'-'}</span></div></div>`;
+  const trs=rows.map(r=>`<div class="pf-gt pf-tr2" onclick="pfOpenProp('${r.p.id}')"><span>${pfEsc(r.p.address)}${hiInc&&r===hiInc?' <span class="pf-badge pf-b-final" style="cursor:default">Top income</span>':''}${hiExp&&r===hiExp?' <span class="pf-badge pf-b-over" style="cursor:default">Most expenses</span>':''}</span><span>${pfMoney(r.inc)}</span><span style="color:#C77510;font-weight:800">${pfMoney(r.rp)}</span><span class="pf-neg">${pfMoney(pfR2(r.exp-r.rp))}</span><span class="pf-pos">${pfMoney(r.inc-r.exp)}</span></div>`).join('');
+  const tbl=`<div class="pf-panel"><div class="pf-ph"><span>By property</span></div><div class="pf-gt pf-th2"><span>Property</span><span>Income</span><span>Repairs</span><span>Other expenses</span><span>NOI</span></div>${trs||'<div class="pf-emp">No properties</div>'}<div class="pf-gt pf-tr2" style="font-weight:800;cursor:default"><span>Total</span><span>${pfMoney(tinc)}</span><span style="color:#C77510">${pfMoney(trep)}</span><span class="pf-neg">${pfMoney(pfR2(texp-trep))}</span><span class="pf-pos">${pfMoney(noi)}</span></div></div>`;
+  // repairs panel
+  if(pfGProp&&!props.some(p=>p.id===pfGProp))pfGProp='';
+  const selProps=pfGProp?props.filter(p=>p.id===pfGProp):props;
+  const rl=[];const monthsSet=new Set();
+  selProps.forEach(p=>{pfRangeFilter(pfStmts(p),pfGR,pfGFrom,pfGTo).forEach(st=>{monthsSet.add(st.ym);Object.values(st.lines||{}).forEach(l=>{if(l.type!=='inc'&&l.cat==='Repairs'){const t=[l.sub,l.note].filter(Boolean).join(' - ')||'Repair';rl.push({ym:st.ym,addr:p.address,pid:p.id,t,a:pfNum(l.amount)});}});});});
+  rl.sort((x,y)=>y.ym.localeCompare(x.ym)||y.a-x.a);
+  const rTot=pfR2(rl.reduce((a,l)=>a+l.a,0)),nMo=monthsSet.size;
+  const byP=props.map(p=>({p,v:pfR2(rl.filter(l=>l.pid===p.id).reduce((a,l)=>a+l.a,0))})).sort((x,y)=>y.v-x.v);
+  const topP=byP[0]&&byP[0].v>0?byP[0]:null,mxv=topP?topP.v:0;
+  const chips=`<div class="pf-chips"><span class="pf-chl">VIEW</span><button class="pf-chip${pfGProp?'':' on'}" onclick="pfGProp='';pfRender()">All properties</button>${props.map(p=>`<button class="pf-chip${pfGProp===p.id?' on':''}" onclick="pfGProp='${p.id}';pfRender()">${pfEsc(p.address)}</button>`).join('')}</div>`;
+  const rst=(l,v,sb)=>`<div class="pf-stat" style="background:#FFF8EC;border-color:#F3DDB3"><div class="l" style="color:#8A5A12">${l}</div><div class="v">${v}</div><div class="s" style="color:#8A5A12">${sb}</div></div>`;
+  const stats=pfGProp?`<div class="pf-r3">${rst('Repairs on this property',pfMoney(rTot),lbl)}${rst('Number of repairs',String(rl.length),'')}${rst('Share of all '+g+' repairs',trep?pfPct(rTot,trep):'-','')}</div>`:`<div class="pf-r4">${rst('Total repairs',pfMoney(rTot),lbl)}${rst('Number of repairs',String(rl.length),'across '+byP.filter(x=>x.v>0).length+' properties')}${rst('Average / month',nMo?pfMoney(rTot/nMo):'-','over '+nMo+' month'+(nMo===1?'':'s'))}${rst('Most repairs',topP?pfEsc(topP.p.address):'-',topP?pfMoney(topP.v):'')}</div>`;
+  const bars=pfGProp?'':`<div class="pf-rb"><div class="pf-rbh">REPAIRS BY PROPERTY</div>${byP.map(x=>`<div class="pf-rbr"><span>${pfEsc(x.p.address)}</span><div class="pf-rbt"><div style="width:${mxv?Math.round(x.v/mxv*100):0}%"></div></div><span class="v">${pfMoney(x.v)}</span></div>`).join('')}</div>`;
+  const lineRows=rl.length?rl.map(l=>`<div class="pf-rl${pfGProp?' one':''}"><span>${pfMonthLbl(l.ym)}</span>${pfGProp?'':`<span>${pfEsc(l.addr)}</span>`}<span>${pfEsc(l.t)}</span><span class="v">${pfMoney(l.a)}</span></div>`).join('')+`<div class="pf-rl tot${pfGProp?' one':''}"><b>Total</b>${pfGProp?'':'<span></span>'}<span></span><b class="v">${pfMoney(rTot)}</b></div>`:'<div class="pf-emp">No repairs recorded for this selection</div>';
+  const rpanel=`<div class="pf-panel"><div class="pf-ph"><span>Repairs - ${pfGProp?pfEsc((props.find(p=>p.id===pfGProp)||{}).address||''):'all '+g+' properties'}</span></div>${chips}${stats}${bars}<div class="pf-rlh">${pfGProp?'REPAIR LINES':'ALL REPAIR LINES, NEWEST FIRST'}</div><div class="pf-rl hd${pfGProp?' one':''}"><span>Month</span>${pfGProp?'':'<span>Property</span>'}<span>Repair</span><span class="v">Amount</span></div>${lineRows}</div>`;
   const cats=pfCoCats(g),cd=((state.portfolioMeta.companyDocs||{})[g])||{};
   const cards=cats.map(([k,l])=>{const fs=Object.entries(cd[k]||{}).map(([id,f])=>({id,...f})).sort((a,b)=>(b.at||0)-(a.at||0));
     return `<div class="pf-dc2"><div class="pf-dh"><span>${pfEsc(l)}</span><button onclick="pfCoUpload('${g}','${k}')">+ Upload</button></div>${fs.length?fs.map(f=>`<div class="pf-df"><a href="${pfEsc(f.url)}" target="_blank" rel="noopener" title="${pfEsc(f.name)}"><i class="ti ti-paperclip"></i> ${pfEsc(f.name)}</a><button class="pf-del" title="Delete" onclick="pfCoDel('${g}','${k}','${f.id}')">&#10005;</button></div>`).join(''):'<div class="pf-none">No files yet</div>'}</div>`;}).join('');
   el.innerHTML=`<div class="pf-wrap">
    <div class="pf-hd"><div><div class="pf-crumb">${g} / Portfolio</div><h1>${g} Dashboard</h1><div class="pf-sub">${props.length} properties · all numbers combined · ${lbl}</div></div><div class="pf-hd-btns">${sel.replace('<span style="display:flex','<span class="pf-hdsel" style="display:flex')}</div></div>
-   <div class="pf-kpis"><div class="pf-kpi"><div class="l">Total income</div><div class="v">${pfMoney(tinc)}</div><div class="s">${lbl}</div></div><div class="pf-kpi"><div class="l">Total expenses</div><div class="v">${pfMoney(texp)}</div><div class="s">${tinc?pfPct(texp,tinc)+' of income':'-'}</div></div><div class="pf-kpi"><div class="l">Net cash flow</div><div class="v" style="color:${net<0?'#B03A2E':'#3F6B10'}">${pfMoney(net)}</div><div class="s">after mortgage</div></div><div class="pf-kpi"><div class="l">Average monthly rent</div><div class="v">${avg?pfMoney(avg):'-'}</div><div class="s">per property, ${rented.length} with rent set</div></div></div>
-   <div class="pf-two">${d1}${d2}</div>${hls}${tbl}
+   <div class="pf-kpis pf-k5"><div class="pf-kpi"><div class="l">Total income</div><div class="v">${pfMoney(tinc)}</div><div class="s">${lbl}</div></div><div class="pf-kpi"><div class="l">Other expenses</div><div class="v">${pfMoney(pfR2(texp-trep))}</div><div class="s">without repairs${tinc?' · '+pfPct(texp-trep,tinc)+' of income':''}</div></div><div class="pf-kpi" style="background:#FFF8EC;border-color:#F3DDB3"><div class="l">Repairs</div><div class="v" style="color:#C77510">${pfMoney(trep)}</div><div class="s">${texp?pfPct(trep,texp)+' of all expenses':'-'}</div></div><div class="pf-kpi"><div class="l">Net cash flow</div><div class="v" style="color:${net<0?'#B03A2E':'#3F6B10'}">${pfMoney(net)}</div><div class="s">after mortgage</div></div><div class="pf-kpi"><div class="l">Average monthly rent</div><div class="v">${avg?pfMoney(avg):'-'}</div><div class="s">per property, ${rented.length} with rent set</div></div></div>
+   <div class="pf-two">${d1}${d2}</div>${hls}${rpanel}${tbl}
    <div class="pf-panel"><div class="pf-ph"><span>Company documents</span><button class="pf-add" onclick="pfCoAddModal('${g}')">+ Add document</button></div><div class="pf-docs">${cards}<div class="pf-newcat" onclick="pfCoNewCat('${g}')"><span style="font-size:24px;line-height:1">+</span><span>New document category</span></div></div></div></div>`;
 }
 function pfCoUpload(g,k){pfPick(async fs=>{for(const f of fs){const r=await pfUploadFile('_company/'+g,k,f);if(r)await db.ref(`portfolioMeta/companyDocs/${g}/${k}`).push({...r,at:Date.now()});}},true);}
